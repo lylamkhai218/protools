@@ -17,6 +17,27 @@ class ProductionService {
     private function text($p,$key,$max=100) { $v=isset($p[$key])?trim((string)$p[$key]):''; if ($v==='' || strlen($v)>$max) throw new ProductionError('Thiếu hoặc sai trường '.$key,422); return $v; }
     private function role() { return $this->user['role']==='ADMIN'?'ADMIN':(!empty($this->user['workshop_role'])?$this->user['workshop_role']:$this->user['role']); }
     private function allow($roles) { if ($this->role()!=='ADMIN' && !in_array($this->role(),$roles,true)) throw new ProductionError('Không có quyền thực hiện',403); }
+    private function hasColumn($table, $column) {
+        static $cache = array();
+        $key = $table . '.' . $column;
+        if (isset($cache[$key])) return $cache[$key];
+        try {
+            $sqlite = $this->db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite';
+            $cols = $sqlite ? $this->db->query('PRAGMA table_info(' . $table . ')')->fetchAll(PDO::FETCH_ASSOC) : $this->db->query('SHOW COLUMNS FROM ' . $table)->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($cols as $col) {
+                $name = isset($col['Field']) ? $col['Field'] : (isset($col['name']) ? $col['name'] : '');
+                if ($name === $column) return $cache[$key] = true;
+            }
+        } catch (Exception $e) {}
+        return $cache[$key] = false;
+    }
+    private function fetchStaffList() {
+        return $this->db->query("SELECT u.id,u.employee_code,u.full_name,u.email,u.role,u.workshop_role,u.status,u.must_change_password,(SELECT COUNT(*) FROM tt_tool_movements m WHERE m.holder_user_id=u.id AND m.returned_at IS NULL) AS open_tools_count,(SELECT COUNT(*) FROM tt_wip_materials w WHERE w.engineer_user_id=u.id AND w.status='ADVANCED_TO_FLOOR') AS open_wip_count FROM tt_users u ORDER BY u.status DESC, u.full_name ASC")->fetchAll(PDO::FETCH_ASSOC);
+    }
+    public function staffList() {
+        $this->allow(array());
+        return array('ok' => true, 'staff' => $this->fetchStaffList());
+    }
     private function audit($action,$id,$detail) { $this->run('INSERT INTO tt_production_audit(actor_id,action,entity_id,detail_json,created_at) VALUES(?,?,?,?,?)',array($this->user['id'],$action,$id,json_encode($detail),date('Y-m-d H:i:s'))); }
     public static function meters($value) {
         $s=(string)$value;
@@ -77,14 +98,30 @@ class ProductionService {
         if ($role==='ENGINEER') {$wsql.=' WHERE engineer_user_id=?';$wargs[]=$this->user['id'];}
         elseif ($role==='CNC') $wsql.=' WHERE 1=0';
         if($wipBefore>0){$wsql.=(strpos($wsql,' WHERE ')!==false?' AND':' WHERE').' id<?';$wargs[]=$wipBefore;}
-        $tools=$this->db->query('SELECT id,tool_code,tool_name,oem_specs,current_location,current_status,self_checkout_enabled FROM tt_tool_instances ORDER BY tool_code LIMIT 10000')->fetchAll(PDO::FETCH_ASSOC);
-        return array('ok'=>true,'role'=>$role,'user_id'=>$this->user['id'],'people'=>$people,'stock'=>$stock,'tools'=>$tools,'movements'=>$s->fetchAll(PDO::FETCH_ASSOC),'wip'=>$this->run($wsql.' ORDER BY id DESC LIMIT 200',$wargs)->fetchAll(PDO::FETCH_ASSOC));
+        $mfrCol = $this->hasColumn('tt_tool_instances', 'manufacturer_code') ? 'manufacturer_code' : 'NULL AS manufacturer_code';
+        $tools=$this->db->query('SELECT id,tool_code,tool_name,oem_specs,'.$mfrCol.',current_location,current_status,self_checkout_enabled FROM tt_tool_instances ORDER BY tool_code LIMIT 10000')->fetchAll(PDO::FETCH_ASSOC);
+        $staff = ($role === 'ADMIN') ? $this->fetchStaffList() : array();
+        return array('ok'=>true,'role'=>$role,'user_id'=>$this->user['id'],'people'=>$people,'staff'=>$staff,'stock'=>$stock,'tools'=>$tools,'movements'=>$s->fetchAll(PDO::FETCH_ASSOC),'wip'=>$this->run($wsql.' ORDER BY id DESC LIMIT 200',$wargs)->fetchAll(PDO::FETCH_ASSOC));
     }
     public function remnant($code) {
         $this->allow(array('WAREHOUSE','ENGINEER','SUPERVISOR','ACCOUNTANT'));
         $r=$this->row("SELECT id,stock_item_id,remnant_qr_code,available_length_meters,project_code,rack_location FROM tt_wip_materials WHERE remnant_qr_code=? AND status='RETURNED_REMNANT'",array($code));
         if(!$r||$r['remnant_qr_code']!==$code||self::meters((string)$r['available_length_meters'])<=0)throw new ProductionError('Không còn cuộn lẻ phù hợp',404);
         return array('ok'=>true,'remnant'=>$r);
+    }
+    private function bestFitRemnant($stockItemId,$length,$lock=false) {
+        $sql="SELECT id,stock_item_id,remnant_qr_code,available_length_meters,project_code,rack_location FROM tt_wip_materials WHERE stock_item_id=? AND status='RETURNED_REMNANT' AND available_length_meters>=? AND available_length_meters>0 ORDER BY available_length_meters ASC,id ASC LIMIT 1";
+        if ($lock && $this->lock!=='') $sql.=$this->lock;
+        return $this->row($sql,array($stockItemId,$this->decimal($length)));
+    }
+    public function bestRemnant($stockItemId,$length) {
+        $this->allow(array('WAREHOUSE'));
+        if (!is_scalar($stockItemId)||!is_scalar($length)) throw new ProductionError('Nguồn tồn hoặc chiều dài không hợp lệ',422);
+        $stockItemId=(int)$stockItemId;
+        if ($stockItemId<=0) throw new ProductionError('Chọn nguồn tồn thực tế',422);
+        $length=self::meters((string)$length);
+        if ($length<=0) throw new ProductionError('Chiều dài cấp phải lớn hơn 0',422);
+        return array('ok'=>true,'remnant'=>$this->bestFitRemnant($stockItemId,$length));
     }
     private function dispatch($a,$p) {
         $now=date('Y-m-d H:i:s');
@@ -114,12 +151,53 @@ class ProductionService {
             $this->run('UPDATE tt_wip_materials SET return_requested_at=?,return_requested_length=? WHERE id=?',array($now,$this->decimal($length),$id));
             $this->audit($a,$id,array('requested_length'=>$length));return array('message'=>'Đã đề nghị trả; tồn chỉ cập nhật sau khi thủ kho nhận thực tế');
         }
+        if ($a==='production_staff_create') {
+            $this->allow(array());
+            $code=isset($p['employee_code'])?trim((string)$p['employee_code']):'';
+            if (!preg_match('/^[A-Za-z0-9_-]{2,50}$/D',$code)) throw new ProductionError('Mã nhân viên chỉ gồm chữ, số, _, - (2-50 ký tự)',422);
+            $name=$this->text($p,'full_name',100);
+            $wrole=isset($p['workshop_role'])?trim((string)$p['workshop_role']):'';
+            if (!in_array($wrole,array('CNC','ENGINEER','WAREHOUSE','INSPECTOR','SUPERVISOR'),true)) throw new ProductionError('Vai trò xưởng không hợp lệ',422);
+            $password=isset($p['initial_password'])?(string)$p['initial_password']:'';
+            if (strlen($password)<12||strlen($password)>72) throw new ProductionError('Mật khẩu tạm phải dài 12-72 ký tự',422);
+            $reason=$this->text($p,'reason',500);
+            $email=isset($p['email'])&&trim((string)$p['email'])!==''?trim((string)$p['email']):null;
+            if ($email!==null && !filter_var($email,FILTER_VALIDATE_EMAIL)) throw new ProductionError('Email không hợp lệ',422);
+            if ($this->row('SELECT id FROM tt_users WHERE employee_code=?',array($code))) throw new ProductionError('Mã nhân viên đã tồn tại',409);
+            if ($email!==null && $this->row('SELECT id FROM tt_users WHERE email=?',array($email))) throw new ProductionError('Email đã tồn tại',409);
+            $this->run("INSERT INTO tt_users(email,password_hash,full_name,role,status,employee_code,workshop_role,must_change_password) VALUES(?,?,?,'SALES',1,?,?,1)",array($email,password_hash($password,PASSWORD_BCRYPT),$name,$code,$wrole));
+            $id=(int)$this->db->lastInsertId();
+            $this->audit('employee_created',$id,array('employee_code'=>$code,'workshop_role'=>$wrole,'reason'=>$reason));
+            return array('user_id'=>$id,'employee_code'=>$code,'message'=>'Đã tạo tài khoản xưởng; yêu cầu đổi mật khẩu lần đầu');
+        }
+        if ($a==='production_staff_disable') {
+            $this->allow(array());
+            $targetId=isset($p['user_id'])?(int)$p['user_id']:0;
+            $reason=$this->text($p,'reason',500);
+            if ($targetId<=0) throw new ProductionError('Thiếu nhân sự cần khóa',422);
+            if ($targetId===(int)$this->user['id']) throw new ProductionError('Không thể tự khóa tài khoản đang đăng nhập',409);
+            $target=$this->row('SELECT id,employee_code,full_name,role,status FROM tt_users WHERE id=?'.$this->lock,array($targetId));
+            if (!$target) throw new ProductionError('Không tìm thấy nhân sự',404);
+            if ($target['role']==='ADMIN') throw new ProductionError('Không khóa tài khoản Admin từ màn hình xưởng',403);
+            if ((int)$target['status']===0) throw new ProductionError('Tài khoản đã ở trạng thái khóa',409);
+            $this->run('UPDATE tt_users SET status=0,session_version=session_version+1 WHERE id=?',array($targetId));
+            $handover=$this->run('SELECT id,tool_instance_id,drawing_code FROM tt_tool_movements WHERE holder_user_id=? AND returned_at IS NULL',array($targetId))->fetchAll(PDO::FETCH_ASSOC);
+            $wip=$this->run("SELECT id,advance_code,project_code FROM tt_wip_materials WHERE engineer_user_id=? AND status='ADVANCED_TO_FLOOR'",array($targetId))->fetchAll(PDO::FETCH_ASSOC);
+            $this->audit('employee_disabled',$targetId,array('employee_code'=>$target['employee_code'],'reason'=>$reason,'tool_handover_count'=>count($handover),'wip_handover_count'=>count($wip)));
+            return array('disabled'=>true,'user_id'=>$targetId,'tool_handover'=>$handover,'wip_handover'=>$wip,'message'=>'Đã khóa tài khoản và thu hồi phiên đăng nhập');
+        }
         if ($a==='production_tool_create') {
             $this->allow(array());
             $code=$this->text($p,'tool_code',50);$name=$this->text($p,'tool_name',150);$category=$this->text($p,'category_prefix',20);
             if ($this->row('SELECT id FROM tt_tool_instances WHERE tool_code=?',array($code))) throw new ProductionError('Mã cá thể đã tồn tại',409);
-            $this->run("INSERT INTO tt_tool_instances(tool_code,tool_name,oem_specs,category_prefix,current_status,current_location,total_uses,self_checkout_enabled) VALUES(?,?,?,?,'NEW','WAREHOUSE',0,0)",array($code,$name,isset($p['oem_specs'])?$this->text($p,'oem_specs',100):'',$category));
-            $id=$this->db->lastInsertId();$this->audit($a,$id,array('tool_code'=>$code));return array('tool_id'=>$id,'message'=>'Đã thêm cá thể, chưa mở tự nhận');
+            $oem=isset($p['oem_specs'])&&trim((string)$p['oem_specs'])!==''?$this->text($p,'oem_specs',100):'';
+            $mfr=isset($p['manufacturer_code'])&&trim((string)$p['manufacturer_code'])!==''?$this->text($p,'manufacturer_code',100):null;
+            if ($this->hasColumn('tt_tool_instances', 'manufacturer_code')) {
+                $this->run("INSERT INTO tt_tool_instances(tool_code,tool_name,oem_specs,manufacturer_code,category_prefix,current_status,current_location,total_uses,self_checkout_enabled) VALUES(?,?,?,?,?,'NEW','WAREHOUSE',0,0)",array($code,$name,$oem,$mfr,$category));
+            } else {
+                $this->run("INSERT INTO tt_tool_instances(tool_code,tool_name,oem_specs,category_prefix,current_status,current_location,total_uses,self_checkout_enabled) VALUES(?,?,?,?,'NEW','WAREHOUSE',0,0)",array($code,$name,$oem,$category));
+            }
+            $id=$this->db->lastInsertId();$this->audit($a,$id,array('tool_code'=>$code,'manufacturer_code'=>$mfr));return array('tool_id'=>$id,'message'=>'Đã thêm cá thể, chưa mở tự nhận');
         }
         if ($a==='production_tool_eligibility') {
             $this->allow(array());$t=$this->tool($p);$reason=$this->text($p,'reason',500);
@@ -233,13 +311,14 @@ class ProductionService {
             $length=self::meters(isset($p['advance_length_meters'])?$p['advance_length_meters']:'');
             if ($length<=0) throw new ProductionError('Chiều dài cấp phải lớn hơn 0',422);
             $parentId=!empty($p['parent_wip_id'])?(int)$p['parent_wip_id']:null;
+            $bestFit=$this->bestFitRemnant($stockId,$length,true);
             if ($parentId) {
                 $parent=$this->row('SELECT * FROM tt_wip_materials WHERE id=?'.$this->lock,array($parentId));
                 if (!$parent||$parent['status']!=='RETURNED_REMNANT'||(int)$parent['stock_item_id']!==$stockId||self::meters((string)$parent['available_length_meters'])<$length) throw new ProductionError('Cuộn nguồn không đủ số dư hoặc sai vị trí',409);
+                if ($bestFit&&(int)$bestFit['id']!==$parentId) $this->text($p,'remnant_override_reason',500);
                 $this->run('UPDATE tt_wip_materials SET available_length_meters=? WHERE id=?',array($this->decimal(self::meters((string)$parent['available_length_meters'])-$length),$parentId));
             } else {
-                $fit=$this->row("SELECT id FROM tt_wip_materials WHERE stock_item_id=? AND status='RETURNED_REMNANT' AND available_length_meters>=? ORDER BY available_length_meters,id LIMIT 1",array($stockId,$this->decimal($length)));
-                if($fit)$this->text($p,'remnant_override_reason',500);
+                if($bestFit)$this->text($p,'remnant_override_reason',500);
                 // Stock includes remnants already returned; do not double-allocate them as whole rolls.
                 $reserved=$this->row("SELECT COALESCE(SUM(available_length_meters),0) AS n FROM tt_wip_materials WHERE stock_item_id=? AND status='RETURNED_REMNANT'",array($stockId));
                 if (self::meters((string)$stock['qty_on_hand'])-self::meters((string)$stock['qty_reserved'])-self::meters((string)$reserved['n'])<$length) throw new ProductionError('Phải chọn cuộn lẻ hoặc tồn nguyên cuộn không đủ',409);
@@ -249,8 +328,14 @@ class ProductionService {
             if (!$engineer) throw new ProductionError('Chọn kỹ sư thật đang hoạt động',422);
             $code='ADV-'.date('Ymd').'-'.bin2hex(openssl_random_pseudo_bytes(6));
             $this->ledger($stock,-$length,$code,'WIP issue '.$project);
-            $this->run("INSERT INTO tt_wip_materials(advance_code,parent_wip_id,product_id,project_code,engineer_name,advance_length_meters,status,rack_location,issued_at,stock_item_id,engineer_user_id) VALUES(?,?,?,?,?,?,'ADVANCED_TO_FLOOR',?,?,?,?)",array($code,$parentId,$stock['product_id'],$project,$engineer['full_name'],$this->decimal($length),$stock['location_code'],date('Y-m-d H:i:s'),$stockId,$engineerId));
-            $id=$this->db->lastInsertId();$this->audit($action,$id,$p);return array('wip_id'=>$id,'advance_code'=>$code);
+            $unitCost=null;
+            if ($parentId&&array_key_exists('unit_cost_landed_vnd',$parent)&&$parent['unit_cost_landed_vnd']!==null&&is_numeric($parent['unit_cost_landed_vnd'])&&(float)$parent['unit_cost_landed_vnd']>=0) $unitCost=(string)$parent['unit_cost_landed_vnd'];
+            if ($this->hasColumn('tt_wip_materials','unit_cost_landed_vnd')) {
+                $this->run("INSERT INTO tt_wip_materials(advance_code,parent_wip_id,product_id,project_code,engineer_name,advance_length_meters,status,rack_location,issued_at,stock_item_id,engineer_user_id,unit_cost_landed_vnd) VALUES(?,?,?,?,?,?,'ADVANCED_TO_FLOOR',?,?,?,?,?)",array($code,$parentId,$stock['product_id'],$project,$engineer['full_name'],$this->decimal($length),$stock['location_code'],date('Y-m-d H:i:s'),$stockId,$engineerId,$unitCost));
+            } else {
+                $this->run("INSERT INTO tt_wip_materials(advance_code,parent_wip_id,product_id,project_code,engineer_name,advance_length_meters,status,rack_location,issued_at,stock_item_id,engineer_user_id) VALUES(?,?,?,?,?,?,'ADVANCED_TO_FLOOR',?,?,?,?,?)",array($code,$parentId,$stock['product_id'],$project,$engineer['full_name'],$this->decimal($length),$stock['location_code'],date('Y-m-d H:i:s'),$stockId,$engineerId));
+            }
+            $id=$this->db->lastInsertId();$audit=$p;$audit['_unit_cost_status']=$unitCost===null?'UNVERIFIED':'INHERITED_FROM_PARENT_WIP';$this->audit($action,$id,$audit);return array('wip_id'=>$id,'advance_code'=>$code,'unit_cost_status'=>$unitCost===null?'UNVERIFIED':'INHERITED_FROM_PARENT_WIP');
         }
         $id=isset($p['wip_id'])?(int)$p['wip_id']:0;
         // Lock source stock before WIP consistently with advance to avoid inverted lock order.

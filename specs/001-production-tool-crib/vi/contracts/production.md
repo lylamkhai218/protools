@@ -21,6 +21,7 @@ Mọi thao tác yêu cầu phiên đang hoạt động. Ghi dữ liệu phải d
 | `production_wip_return` | Thủ kho, Admin | Lượt cấp WIP đang mở -> ghi nhập kho/phế liệu cân bằng |
 | `production_wip_return_request` | Kỹ sư đang giữ, Thủ kho, Admin | Lượt cấp đang mở -> chỉ tạo đề nghị, không đổi tồn |
 | `production_remnant_resolve` | Người đọc có phạm vi phù hợp | QR khớp chính xác -> trả nguồn và số dư hiện tại, không ghi dữ liệu |
+| `production_remnant_best_fit` | Thủ kho, Admin | Nguồn tồn + chiều dài -> gợi ý cuộn lẻ đủ dùng ngắn nhất, không ghi dữ liệu |
 | `production_runtime` | Admin | Phiên bản PHP/DB và trạng thái sẵn sàng migration, không lộ bí mật |
 
 Sales không được sửa dữ liệu sản xuất; kế toán và giám sát chỉ đọc theo phạm vi. Kỹ sư được đề nghị trả WIP, thủ kho xác nhận. Ghi đè của Admin phải có nhật ký và không được bỏ qua giới hạn tồn kho.

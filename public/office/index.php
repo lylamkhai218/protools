@@ -794,6 +794,26 @@ if ($user && !empty($user['workshop_role'])) { header('Location: /office/san-xua
 
     .login-card { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 32px; width: 100%; max-width: 400px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
 
+    .password-input-wrap { position: relative; display: flex; align-items: center; }
+    .password-input-wrap .form-input { padding-right: 38px; }
+    .password-toggle-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.12s ease, background 0.12s ease;
+    }
+    .password-toggle-btn:hover { color: var(--brand); background: var(--surface-subtle); }
+
   
 
     /* Focus rings for keyboard navigation (WCAG 2.1) */
@@ -1624,7 +1644,13 @@ if ($user && !empty($user['workshop_role'])) { header('Location: /office/san-xua
 
           <label class="form-label">Mật khẩu</label>
 
-          <input type="password" id="login-password" class="form-input" placeholder="Mật khẩu bảo mật" required />
+          <div class="password-input-wrap">
+            <input type="password" id="login-password" class="form-input" placeholder="Mật khẩu bảo mật" autocomplete="current-password" required />
+            <button type="button" id="toggle-login-password" class="password-toggle-btn" onclick="toggleLoginPassword()" aria-label="Hiện mật khẩu" aria-pressed="false" title="Hiện mật khẩu">
+              <svg id="icon-eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="icon-eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+            </button>
+          </div>
 
         </div>
 
@@ -4448,6 +4474,24 @@ async function handleVerify2FA(e) {
 
 
 
+function toggleLoginPassword(forceHide) {
+  const pwdInput = document.getElementById('login-password');
+  const toggleBtn = document.getElementById('toggle-login-password');
+  const eyeOpen = document.getElementById('icon-eye-open');
+  const eyeClosed = document.getElementById('icon-eye-closed');
+  if (!pwdInput || !toggleBtn) return;
+
+  const shouldShow = forceHide ? false : (pwdInput.type === 'password');
+  pwdInput.type = shouldShow ? 'text' : 'password';
+  toggleBtn.setAttribute('aria-pressed', shouldShow ? 'true' : 'false');
+  toggleBtn.setAttribute('aria-label', shouldShow ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+  toggleBtn.setAttribute('title', shouldShow ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+  if (eyeOpen && eyeClosed) {
+    eyeOpen.style.display = shouldShow ? 'none' : 'block';
+    eyeClosed.style.display = shouldShow ? 'block' : 'none';
+  }
+}
+
 async function handleLogin(e) {
 
   e.preventDefault();
@@ -4477,6 +4521,7 @@ async function handleLogin(e) {
     const data = await res.json();
 
     if (data.ok) {
+      toggleLoginPassword(true);
 
       if (data.require_2fa) {
 

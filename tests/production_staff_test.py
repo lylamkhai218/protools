@@ -18,5 +18,5 @@ result=run({'employee_code':'LOCAL-NEW','disable':True,'approved_by_user_id':1,'
 assert result.returncode==0,result.stderr
 with sqlite3.connect(fixture)as db:
  assert db.execute('SELECT status,session_version FROM tt_users WHERE employee_code=?',('LOCAL-NEW',)).fetchone()==(0,2)
- assert db.execute("SELECT COUNT(*) FROM tt_production_audit WHERE action IN ('employee_created','employee_disabled')").fetchone()[0]==2
+ assert db.execute("SELECT COUNT(*) FROM tt_production_audit WHERE action IN ('employee_created','employee_disabled') AND entity_id=(SELECT id FROM tt_users WHERE employee_code=?)",('LOCAL-NEW',)).fetchone()[0]==2
 print('PASS 6 local staff administration assertions: scope, first change, disable, audit')

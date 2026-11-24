@@ -69,3 +69,27 @@ Kiểm tra thêm cho thấy live cũng thiếu `/office/tool-scanner.js`. Trang 
 ### Đã chuẩn bị gói phát hành - 2026-11-05
 
 Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản scanner tắt Blob worker, 22 file runtime Tesseract đã ghim phiên bản và mô hình tiếng Anh đã kiểm tra checksum. `scripts/package_office_scan_test.ps1` đã tạo `scratch/office-scan-test-release-20261105-135003/office-san-xuat-test-20261105-135003.zip`; SHA-256 gói là `310e5d9adeb65a2b62b71ba6cd8b1a95a13fc612222aecfd66473d3e5e04e8e9`. Gói chưa upload.
+
+## Cập nhật 2026-11-25 - E003 chọn remnant theo server (local, chưa nghiệm thu)
+
+- Thêm truy vấn chỉ đọc `production_remnant_best_fit` để tìm cuộn lẻ ngắn nhất đủ chiều dài trên toàn bộ nguồn tồn, không phụ thuộc 200 dòng đang hiển thị ở trình duyệt. API chỉ cho ADMIN/WAREHOUSE; POST cấp WIP kiểm tra lại lựa chọn dưới transaction/row lock. Chọn cuộn khác cuộn ngắn nhất hoặc bỏ qua remnant vẫn cần lý do.
+- Khi cấp tiếp từ remnant đã có `unit_cost_landed_vnd`, WIP con kế thừa giá theo mét và giữ `parent_wip_id`; nguồn cuộn mới hoặc nguồn chưa có giá giữ `NULL`/`UNVERIFIED`. Không tự suy ra giá bình quân hay giá từ lô mua.
+- Giao diện gợi ý qua API server, báo trạng thái tìm kiếm/kết quả bằng vùng status trợ thính; lựa chọn QR/thủ công được giữ để người dùng xác nhận.
+- VERIFIED LOCAL: `C:\xampp\php\php.exe -l` cho `production_service.php`, `production_http.php`, `production_page.php`, `tests/production_domain.php`; `php tests/production_domain.php` -> `PASS 82 domain assertions` (SQLite fixture); `node --check public/office/production-workbench.js`; focused `git diff --check` sạch.
+- E003 vẫn mở: chưa có chính sách/nguồn giá vốn đã xác minh cho cấp từ cuộn mới; chưa chạy MariaDB concurrency, chưa xác minh schema/PHP trên hosting, chưa có kiểm thử vật lý hoặc deploy. Không chạy migration hay ghi dữ liệu thật trong đợt này.
+- Cập nhật số liệu kiểm chứng sau khi bổ sung 2 ca từ chối tham số dạng mảng cho endpoint: lần chạy cuối báo `PASS 84 domain assertions`; kết quả 82 ở dòng trước là lượt chạy trước đó.
+
+## Cập nhật 2026-11-25 - D005 an toàn khi mất mạng (local, chưa nghiệm thu giao diện)
+
+- Thêm trạng thái online/offline, đang gửi, kết quả chưa xác nhận và hết phiên trong workbench. Sự kiện online chỉ cập nhật thông báo, không tự gửi lại request hoặc tải lại dữ liệu.
+- Với POST chưa nhận được phản hồi hoặc lỗi 5xx, giữ một marker trong `sessionStorage` gồm actor, action, SHA-256 payload digest và Idempotency-Key; không lưu dữ liệu form. Gửi lại đúng payload cùng actor dùng lại key; nội dung khác bị chặn để tránh giao dịch trùng. Nếu không lưu được marker thì giao diện yêu cầu giữ tab mở và nhờ quản lý đối chiếu.
+- Offline được phát hiện trước fetch thì báo rõ thao tác chưa gửi. HTTP 401 tiếp tục chuyển về đăng nhập. Nhập mã dao thủ công yêu cầu lý do ở UI và phía service vốn đã xác thực lý do.
+- VERIFIED LOCAL: `node tests/production_recovery.mjs` -> 8 assertions; `node --check` workbench/recovery JS; PHP lint trang/fixture; production domain fixture -> PASS 85 assertions; focused `git diff --check` sạch.
+- D005 vẫn mở cho đến khi kiểm tra browser thật với offline/online, mất phản hồi, reload và bàn phím/mobile. Không deploy hoặc chạy migration; chưa kiểm chứng MariaDB/production.
+
+## Cập nhật 2026-11-25 - F001 hỗ trợ bàn phím và mobile (local, chưa nghiệm thu)
+
+- Ba hộp thoại dao sản xuất khai báo `role="dialog"`, `aria-modal`, tiêu đề và mô tả trợ thính. Modal thao tác và tem QR đóng khi nhấp thật bên ngoài khung; Escape dùng cơ chế `dialog` native. Đóng modal đưa focus về nút mở; scanner đưa focus vào nút chụp khi mở và trả về đúng nút gọi scanner khi đóng.
+- Nâng control và nút thao tác trong bảng lên vùng chạm tối thiểu 48px theo design system; modal cuộn được, giới hạn theo `92dvh`, padding co lại trên mobile.
+- VERIFIED LOCAL: JS syntax cho workbench/scanner; PHP lint cho trang; bộ domain SQLite 85 assertions; recovery 8 assertions; kiểm tra contract tĩnh của ba dialog, focus/dismissal hooks và CSS; `git diff --check` sạch.
+- F001 vẫn mở: chưa chạy kiểm thử bàn phím và viewport trên trình duyệt/điện thoại thực, chưa chạy hồi quy Office cũ theo vai trò, và chưa đánh giá camera trên thiết bị. Không deploy, migration hoặc ghi production.

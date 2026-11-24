@@ -1,6 +1,6 @@
 /* Local-only OCR. No fuzzy matching and no inventory writes from recognition. */
 window.TTVinaScanner = (() => {
-  let stream, worker, timer, busy = false, generation = 0, previous = '', hits = 0, done;
+  let stream, worker, timer, busy = false, generation = 0, previous = '', hits = 0, done, opener;
   const dialog = () => document.getElementById('scanner-dialog');
   const status = text => { document.getElementById('scan-status').textContent = text; };
   const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -15,13 +15,16 @@ window.TTVinaScanner = (() => {
     const video = document.getElementById('scan-video');
     if (video) video.srcObject = null;
     if (dialog().open) dialog().close();
-    document.getElementById('open-scanner')?.focus();
+    const returnFocus=opener;opener=null;
+    if (returnFocus?.isConnected) returnFocus.focus();
   }
   async function open(callback, tools) {
+    const trigger=document.activeElement;
     await stop();
+    opener=trigger?.isConnected?trigger:document.getElementById('open-scanner');
     const session = generation;
     done = callback; previous = ''; hits = 0;
-    dialog().showModal(); status('Đang tải bộ đọc và mở camera…');
+    dialog().showModal(); document.getElementById('scan-capture')?.focus(); status('Đang tải bộ đọc và mở camera…');
     try {
       if (!navigator.mediaDevices?.getUserMedia || !window.Tesseract) throw new Error('Camera hoặc bộ đọc chưa sẵn sàng. Kiểm tra HTTPS và tải lại trang.');
       const media = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });

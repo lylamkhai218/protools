@@ -46,4 +46,7 @@ payload['drawing_code']='CHANGED'
 check(call('production_self_checkout',payload,csrf)[0]==409,'payload mismatch conflict')
 check(call('production_tool_checkin',{'movement_id':result['movement_id']},csrf)[0]==403,'worker cannot receive')
 check(call('activity',{},csrf)[0]==200,'trusted client activity protocol')
+check(call('production_staff_list',{},csrf)[0]==403,'worker cannot list staff')
+check(call('production_staff_create',{'employee_code':'HTTP-X1','full_name':'Test','workshop_role':'CNC','initial_password':'StrongPassword-2026!','reason':'Test'},csrf)[0]==403,'worker cannot create staff')
+check(call('production_staff_disable',{'user_id':1,'reason':'Test'},csrf)[0]==403,'worker cannot disable staff')
 print(f'PASS {count} local HTTP assertions (no production writes)')

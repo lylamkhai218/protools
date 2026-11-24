@@ -1,18 +1,69 @@
 (() => {
-  let state, scan = null, before = 0, wipBefore = 0;
-  const pending = new Map();
+  let state, scan = null, before = 0, wipBefore = 0, bestFitRequest = 0;
   const notice = (message, error = false) => { const n = document.getElementById('notice'); n.textContent = message; n.className = error ? 'error' : 'success'; };
+  const recovery = window.TTVinaProductionRecovery;
+  const setConnectionState = (status, message) => {
+    const node=document.getElementById('connection-state');
+    if(!node)return;
+    node.dataset.state=status;
+    node.textContent=message;
+    node.hidden=!message;
+  };
+  const pendingMessage = persisted => persisted
+    ? 'Kết quả thao tác ghi chưa được xác nhận. Kết nối lại rồi gửi lại đúng cùng nội dung để dùng cùng mã yêu cầu; không tạo thao tác khác trước khi đối chiếu.'
+    : 'Kết quả thao tác ghi chưa được xác nhận. Không thể lưu mã phục hồi trong phiên này; giữ nguyên tab và nhờ quản lý đối chiếu trước khi tiếp tục.';
+  const syncConnectionState = () => {
+    const pendingWrite=recovery?.getPending();
+    if(pendingWrite){setConnectionState('uncertain',pendingMessage(pendingWrite.persisted));return;}
+    if(typeof navigator!=='undefined'&&!navigator.onLine){setConnectionState('offline','Đang ngoại tuyến. Thao tác ghi sẽ không được gửi; khôi phục mạng rồi tải lại dữ liệu trước khi tiếp tục.');return;}
+    setConnectionState('','');
+  };
+  syncConnectionState();
+  window.addEventListener('offline',()=>{
+    const pendingWrite=recovery?.getPending();
+    setConnectionState(pendingWrite?'uncertain':'offline',pendingWrite?pendingMessage(pendingWrite.persisted):'Đang ngoại tuyến. Thao tác ghi sẽ không được gửi; khôi phục mạng rồi tải lại dữ liệu trước khi tiếp tục.');
+  });
+  window.addEventListener('online',()=>{
+    const pendingWrite=recovery?.getPending();
+    setConnectionState(pendingWrite?'uncertain':'restored',pendingWrite?pendingMessage(pendingWrite.persisted):'Mạng đã kết nối lại. Dữ liệu chưa tự làm mới; bấm “Tải lại” trước khi tiếp tục.');
+  });
   window.addEventListener('production-scan-error',event=>notice(event.detail,true));
-  const requestKey = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('');
   async function api(action, payload, parameters = {}) {
-    const fingerprint = action + JSON.stringify(payload);
-    let key = pending.get(fingerprint);
-    if (!key) { key = requestKey(); pending.set(fingerprint, key); }
-    const response = await fetch(`/office/api.php?${new URLSearchParams({action,...parameters})}`, payload === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key }, body: JSON.stringify(payload) });
-    const result = await response.json();
-    if (response.status === 401) { await TTVinaScanner.stop(); location.assign('/office/'); throw new Error('Phiên đã hết hạn. Đăng nhập lại.'); }
-    if (!result.ok) { if(response.status < 500) pending.delete(fingerprint); throw new Error(result.error || 'Không thực hiện được yêu cầu.'); }
-    pending.delete(fingerprint); return result;
+    const isWrite=payload!==undefined;
+    if(isWrite&&typeof navigator!=='undefined'&&!navigator.onLine){
+      setConnectionState('offline','Đang ngoại tuyến. Không gửi thao tác ghi. Khôi phục mạng rồi tải lại dữ liệu trước khi thử tiếp.');
+      throw new Error('Thiết bị đang ngoại tuyến; thao tác chưa được gửi.');
+    }
+    let prepared=null;
+    if(isWrite){
+      if(!recovery)throw new Error('Bộ phục hồi yêu cầu chưa sẵn sàng. Tải lại trang trước khi gửi thao tác ghi.');
+      try{prepared=await recovery.prepare(action,payload,state&&state.user_id);}
+      catch(error){if(error.code==='UNRESOLVED_WRITE')syncConnectionState();throw error;}
+      setConnectionState('sending','Đang gửi thao tác. Chờ xác nhận trước khi gửi thao tác khác.');
+    }
+    let response,result;
+    try{
+      response=await fetch(`/office/api.php?${new URLSearchParams({action,...parameters})}`,isWrite?{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':prepared.key},body:JSON.stringify(payload)}:{});
+      result=await response.json();
+    }catch(error){
+      if(isWrite)setConnectionState('uncertain',pendingMessage(prepared.persisted));
+      else setConnectionState(typeof navigator!=='undefined'&&!navigator.onLine?'offline':'error','Không nhận được dữ liệu từ máy chủ. Kiểm tra kết nối rồi bấm “Tải lại”.');
+      throw new Error(isWrite?'Không nhận được xác nhận từ máy chủ. Giữ nguyên dữ liệu và dùng đúng thao tác đó để thử lại an toàn.':(error.message||'Không tải được dữ liệu.'));
+    }
+    if(response.status===401){
+      if(isWrite)recovery.clear(prepared.key);
+      setConnectionState('session','Phiên làm việc đã hết hạn. Đang chuyển về đăng nhập.');
+      await TTVinaScanner.stop();location.assign('/office/');throw new Error('Phiên đã hết hạn. Đăng nhập lại.');
+    }
+    if(isWrite&&response.status>=500){setConnectionState('uncertain',pendingMessage(prepared.persisted));throw new Error((result.error||'Máy chủ chưa xác nhận thao tác.')+' '+pendingMessage(prepared.persisted));}
+    if(!result.ok){
+      if(isWrite)recovery.clear(prepared.key);
+      syncConnectionState();
+      throw new Error(result.error||'Không thực hiện được yêu cầu.');
+    }
+    if(isWrite)recovery.clear(prepared.key);
+    syncConnectionState();
+    return result;
   }
   const cell = (row, text, cls = '') => { const el = document.createElement('td'); el.textContent = text ?? '—'; el.className = cls; row.append(el); return el; };
   const option = (value, text) => { const o = document.createElement('option'); o.value=value; o.textContent=text; return o; };
@@ -24,13 +75,23 @@
     const image=document.createElement('div');image.innerHTML=qr.createSvgTag(4,8);host.append(image);
     const title=document.createElement('p');title.className='mono';title.textContent=code;host.append(title);
     const detail=document.createElement('p');detail.textContent=description;host.append(detail);
-    document.getElementById('qr-dialog').showModal();
+    const dialog=document.getElementById('qr-dialog'),opener=document.activeElement;
+    dialog.onclose=()=>{if(opener?.isConnected)opener.focus();};
+    dialog.showModal();
+  }
+  function closeOnBackdrop(dialog) {
+    dialog.addEventListener('click',event=>{
+      if(event.target!==dialog)return;
+      const bounds=dialog.getBoundingClientRect();
+      if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close();
+    });
   }
   async function chooseRemnant(code) {
     const result=await api('production_remnant_resolve',undefined,{code});const r=result.remnant;
     const form=document.getElementById('wip-form');
     if(!Array.from(form.elements.stock_item_id.options).some(o=>o.value===String(r.stock_item_id)))form.elements.stock_item_id.append(option(r.stock_item_id,`${r.remnant_qr_code} / ${r.rack_location}`));
     form.elements.stock_item_id.value=r.stock_item_id;form.elements.parent_wip_id.value=r.id;
+    form.elements.parent_wip_id.dataset.autoSuggestedId='';
     document.getElementById('remnant-hint').textContent=`Đã tra cứu ${r.remnant_qr_code}: còn ${r.available_length_meters} m. Chưa cấp vật tư.`;
   }
   function actionButton(cell, text, action, payload, fields = []) {
@@ -43,7 +104,7 @@
     const host = document.getElementById('action-fields'); host.replaceChildren();
     fields.forEach(f => {
       const label = document.createElement('label'); label.textContent=f.label;
-      const input=document.createElement(f.options?'select':'input'); input.name=f.name; input.required=true;
+      const input=document.createElement(f.options?'select':'input'); input.name=f.name; input.required=!f.optional;
       if(f.options) f.options.forEach(([v,t])=>input.append(option(v,t)));
       else {input.type=f.type||'text';if(f.type==='number'){input.min='0';input.step='.01';}}
       label.append(input);host.append(label);
@@ -54,7 +115,7 @@
       try { const result=await api(action,{...payload,...Object.fromEntries(new FormData(form))});dialog.close();notice(result.message||'Đã ghi nhận.');await load(); }
       catch(error){notice(error.message,true);} finally{button.disabled=false;}
     };
-    dialog.onclose=()=>opener?.focus();dialog.showModal();host.querySelector('input,select')?.focus();
+    dialog.onclose=()=>{if(opener?.isConnected)opener.focus();};dialog.showModal();host.querySelector('input,select')?.focus();
   }
   async function load() {
     state = await api('production_workbench',undefined,{before,wip_before:wipBefore});
@@ -66,6 +127,8 @@
     document.getElementById('receive-selected').hidden=!warehouse;
     document.getElementById('catalog-section').hidden=!warehouse;
     document.getElementById('add-tool').hidden=state.role!=='ADMIN';
+    const staffSection=document.getElementById('staff-section');
+    if(staffSection)staffSection.hidden=state.role!=='ADMIN';
     const holder=document.querySelector('[name=holder_user_id]'), engineer=document.querySelector('[name=engineer_user_id]');
     const oldHolder=holder.value, oldEngineer=engineer.value;
     holder.replaceChildren(option('','Chọn nhân sự'));engineer.replaceChildren(option('','Chọn kỹ sư'));
@@ -102,7 +165,7 @@
     document.getElementById('older-movements').disabled=state.movements.length<200;
     document.getElementById('older-wip').disabled=state.wip.length<200;
     const catalog=document.getElementById('tool-catalog');catalog.replaceChildren();
-    if(warehouse)state.tools.forEach(t=>{const row=document.createElement('tr');cell(row,t.tool_code,'mono');cell(row,t.oem_specs||t.tool_name);cell(row,`${locationLabel(t.current_location)} / ${locationLabel(t.current_status)}`);cell(row,Number(t.self_checkout_enabled)?'Đã mở':'Đang khóa');const actions=cell(row,'');
+    if(warehouse)state.tools.forEach(t=>{const row=document.createElement('tr');cell(row,t.tool_code,'mono');cell(row,t.oem_specs||t.tool_name);cell(row,t.manufacturer_code||'-','mono');cell(row,`${locationLabel(t.current_location)} / ${locationLabel(t.current_status)}`);cell(row,Number(t.self_checkout_enabled)?'Đã mở':'Đang khóa');const actions=cell(row,'');
       if(state.role==='ADMIN')actionButton(actions,Number(t.self_checkout_enabled)?'Khóa tự nhận':'Mở tự nhận','production_tool_eligibility',{tool_instance_id:t.id,enabled:Number(t.self_checkout_enabled)?0:1},[{name:'reason',label:'Lý do / xác nhận đã kiểm kê'}]);
       actionButton(actions,'Ghi cấp lại tem','production_tool_relabel',{tool_instance_id:t.id},[{name:'reason',label:'Lý do cấp lại và đối chiếu mã cán'}]);
       const print=document.createElement('button');print.type='button';print.textContent='In mã hiện có';print.onclick=()=>printLabel(t.tool_code,t.oem_specs||t.tool_name);actions.append(print);catalog.append(row);
@@ -117,13 +180,79 @@
     });
   }
   document.addEventListener('DOMContentLoaded',async()=>{
+    closeOnBackdrop(document.getElementById('action-dialog'));
+    closeOnBackdrop(document.getElementById('qr-dialog'));
     document.getElementById('action-close').onclick=()=>document.getElementById('action-dialog').close();
     document.getElementById('qr-close').onclick=()=>document.getElementById('qr-dialog').close();
     document.getElementById('qr-print').onclick=()=>window.print();
     document.getElementById('first-wip').onclick=()=>{wipBefore=0;load().catch(e=>notice(e.message,true));};
     document.getElementById('older-wip').onclick=()=>{wipBefore=Math.min(...state.wip.map(w=>Number(w.id)));load().catch(e=>notice(e.message,true));};
     document.getElementById('scan-remnant').onclick=()=>TTVinaScanner.open(tool=>chooseRemnant(tool.tool_code),state.wip.filter(w=>w.remnant_qr_code&&Number(w.available_length_meters)>0).map(w=>({tool_code:w.remnant_qr_code}))).catch(e=>notice(e.message,true));
-    document.getElementById('add-tool').onclick=event=>openAction('Thêm cá thể dao','production_tool_create',{},[{name:'tool_code',label:'Mã chung trên tem và cán'},{name:'tool_name',label:'Tên dao'},{name:'category_prefix',label:'Nhóm dao'},{name:'oem_specs',label:'Quy cách OEM'}],event.target);
+    document.getElementById('add-tool').onclick=event=>openAction('Thêm cá thể dao','production_tool_create',{},[{name:'tool_code',label:'Mã chung trên tem và cán'},{name:'tool_name',label:'Tên dao'},{name:'category_prefix',label:'Nhóm dao'},{name:'oem_specs',label:'Quy cách OEM',optional:true},{name:'manufacturer_code',label:'Mã NSX / hộp (tùy chọn)',optional:true}],event.target);
+    const staffBody=document.getElementById('staff-list');
+    if(staffBody){
+      staffBody.replaceChildren();
+      const roleMap={ADMIN:'Admin',CNC:'Thợ CNC',WAREHOUSE:'Thủ kho',INSPECTOR:'Kiểm định QC',ENGINEER:'Kỹ sư',SUPERVISOR:'Quản đốc',SALES:'Nhân sự'};
+      if(state.role==='ADMIN')(state.staff||[]).forEach(s=>{
+        const row=document.createElement('tr');
+        cell(row,s.employee_code||'-','mono');
+        cell(row,s.email?`${s.full_name} (${s.email})`:s.full_name);
+        const effRole=s.role==='ADMIN'?'ADMIN':(s.workshop_role||s.role);
+        cell(row,roleMap[effRole]||effRole);
+        const stText=Number(s.status)===1?(Number(s.must_change_password)?'Hoạt động (chờ đổi MK)':'Hoạt động'):'Đã khóa';
+        cell(row,stText);
+        const openTools=Number(s.open_tools_count||0), openWip=Number(s.open_wip_count||0);
+        cell(row,`${openTools} dao / ${openWip} VT`);
+        const actions=cell(row,'');
+        if(s.role!=='ADMIN'&&Number(s.status)===1){
+          actionButton(actions,'Khóa & Bàn giao','production_staff_disable',{user_id:s.id},[{name:'reason',label:`Lý do khóa (đang giữ ${openTools} dao, ${openWip} VT)`}]);
+        }
+        staffBody.append(row);
+      });
+    }
+    const toggleStaffPw=document.getElementById('toggle-staff-password'), staffPwInput=document.getElementById('staff-initial-password');
+    if(toggleStaffPw&&staffPwInput){
+      toggleStaffPw.onclick=()=>{
+        const show=staffPwInput.type==='password';
+        staffPwInput.type=show?'text':'password';
+        toggleStaffPw.setAttribute('aria-pressed',show?'true':'false');
+        const openIcon=toggleStaffPw.querySelector('.eye-open'), closedIcon=toggleStaffPw.querySelector('.eye-closed');
+        if(openIcon)openIcon.hidden=show;
+        if(closedIcon)closedIcon.hidden=!show;
+      };
+    }
+    const staffForm=document.getElementById('staff-form');
+    if(staffForm){
+      staffForm.onsubmit=async event=>{
+        event.preventDefault();
+        const btn=staffForm.querySelector('button[type="submit"]');
+        if(btn)btn.disabled=true;
+        try{
+          const fd=new FormData(staffForm);
+          const payload={
+            employee_code:String(fd.get('employee_code')||'').trim(),
+            full_name:String(fd.get('full_name')||'').trim(),
+            workshop_role:String(fd.get('workshop_role')||'').trim(),
+            initial_password:String(fd.get('initial_password')||''),
+            reason:String(fd.get('reason')||'').trim()
+          };
+          const emailVal=String(fd.get('email')||'').trim();
+          if(emailVal)payload.email=emailVal;
+          const res=await api('production_staff_create',payload);
+          notice(res.message||'Đã tạo tài khoản xưởng');
+          staffForm.reset();
+          if(staffPwInput&&toggleStaffPw){
+            staffPwInput.type='password';
+            toggleStaffPw.setAttribute('aria-pressed','false');
+            const openIcon=toggleStaffPw.querySelector('.eye-open'), closedIcon=toggleStaffPw.querySelector('.eye-closed');
+            if(openIcon)openIcon.hidden=false;
+            if(closedIcon)closedIcon.hidden=true;
+          }
+          await load();
+        }catch(err){notice(err.message,true);}
+        finally{if(btn)btn.disabled=false;}
+      };
+    }
     document.getElementById('receive-selected').onclick=event=>{
       const items=Array.from(document.querySelectorAll('[name=receive-id]:checked'),el=>({movement_id:Number(el.value)}));
       if(!items.length){notice('Chọn ít nhất một phiếu cần nhận.',true);return;}
@@ -138,12 +267,12 @@
         const result=await api('production_scan_create',{tool_code:tool.tool_code,drawing_code:drawing,evidence});
         scan={token:result.scan_token,code:tool.tool_code,drawing,expires:Date.now()+result.expires_in*1000};
         form.elements.tool_code.value=tool.tool_code;form.elements.tool_code.readOnly=true;
-        form.elements.manual_reason.value='';document.getElementById('reason-label').hidden=true;
+        form.elements.manual_reason.value='';form.elements.manual_reason.required=false;document.getElementById('reason-label').hidden=true;document.getElementById('manual-entry-help').hidden=true;
         document.getElementById('tool-detail').textContent=`${tool.tool_code} / ${tool.oem_specs||tool.tool_name}. Kiểm tra hộp trước khi xác nhận.`;
         notice('Đã đọc mã, chưa cấp dao. Kiểm tra và bấm xác nhận.');
       },state.tools);}catch(e){notice(e.message,true);}
     };
-    document.getElementById('manual-entry').onclick=()=>{scan=null;const form=document.getElementById('issue-form');form.elements.tool_code.readOnly=false;document.getElementById('reason-label').hidden=false;form.elements.tool_code.focus();};
+    document.getElementById('manual-entry').onclick=()=>{scan=null;const form=document.getElementById('issue-form');form.elements.tool_code.readOnly=false;form.elements.manual_reason.required=true;document.getElementById('reason-label').hidden=false;document.getElementById('manual-entry-help').hidden=false;form.elements.tool_code.focus();};
     document.getElementById('issue-form').onsubmit=async event=>{
       event.preventDefault();const form=event.target,button=document.getElementById('issue-submit');button.disabled=true;
       try{const p=Object.fromEntries(new FormData(form));
@@ -154,11 +283,26 @@
     };
     document.getElementById('wip-form').onsubmit=async event=>{event.preventDefault();const form=event.target,button=form.querySelector('button');button.disabled=true;try{await api('production_wip_advance',Object.fromEntries(new FormData(form)));notice('Đã ghi nhận cấp vật tư.');await load();}catch(e){notice(e.message,true);}finally{button.disabled=false;}};
     document.getElementById('wip-form').addEventListener('input',event=>{
-      if(!state||!['stock_item_id','advance_length_meters'].includes(event.target.name))return;
+      if(!state)return;
       const f=event.currentTarget,len=Number(f.elements.advance_length_meters.value),source=Number(f.elements.stock_item_id.value);
-      const fit=state.wip.filter(w=>Number(w.stock_item_id)===source&&w.status==='RETURNED_REMNANT'&&Number(w.available_length_meters)>=len&&len>0).sort((a,b)=>Number(a.available_length_meters)-Number(b.available_length_meters)||Number(a.id)-Number(b.id))[0];
-      f.elements.parent_wip_id.value=fit?fit.id:'';
-      document.getElementById('remnant-hint').textContent=fit?`Gợi ý phiếu ${fit.id}: ${fit.available_length_meters} m, ${fit.remnant_qr_code}. Kiểm tra cuộn thực tế trước khi cấp.`:'Không có cuộn lẻ đủ dài trong danh sách đã tải.';
+      const parent=f.elements.parent_wip_id,hint=document.getElementById('remnant-hint');
+      if(event.target.name==='parent_wip_id'){parent.dataset.autoSuggestedId='';return;}
+      if(event.target.name==='stock_item_id'){parent.value='';parent.dataset.autoSuggestedId='';}
+      const request=++bestFitRequest;
+      if(!source||!Number.isFinite(len)||len<=0){if(parent.value===parent.dataset.autoSuggestedId){parent.value='';parent.dataset.autoSuggestedId='';}hint.textContent='Chọn nguồn và chiều dài để tìm cuộn lẻ phù hợp.';return;}
+      const priorAuto=parent.dataset.autoSuggestedId||'';
+      const manualSelection=parent.value!==''&&parent.value!==priorAuto;
+      hint.textContent='Đang tìm cuộn lẻ phù hợp…';
+      api('production_remnant_best_fit',undefined,{stock_item_id:source,advance_length_meters:String(len)}).then(result=>{
+        if(request!==bestFitRequest)return;
+        const fit=result.remnant;
+        if(manualSelection){
+          hint.textContent=fit?`Đã chọn phiếu ${parent.value}. Gợi ý ngắn nhất: ${fit.remnant_qr_code} (${fit.available_length_meters} m); cần ghi lý do nếu chọn phiếu khác.`:`Đã chọn phiếu ${parent.value}; không có cuộn lẻ đủ dài khác trong nguồn này.`;
+          return;
+        }
+        if(fit){parent.value=fit.id;parent.dataset.autoSuggestedId=String(fit.id);hint.textContent=`Gợi ý ngắn nhất: ${fit.remnant_qr_code} còn ${fit.available_length_meters} m. Kiểm tra cuộn thực tế trước khi cấp.`;}
+        else{parent.value='';parent.dataset.autoSuggestedId='';hint.textContent='Không có cuộn lẻ đủ dài; kiểm tra tồn nguyên cuộn.';}
+      }).catch(error=>{if(request===bestFitRequest)hint.textContent=error.message;});
     });
     document.getElementById('password-form').onsubmit=async event=>{event.preventDefault();try{await api('production_change_password',Object.fromEntries(new FormData(event.target)));location.assign('/office/');}catch(e){notice(e.message,true);}};
     if(document.body.dataset.passwordChange==='1'){document.getElementById('password-section').hidden=false;notice('Đổi mật khẩu ban đầu để tiếp tục.');return;}

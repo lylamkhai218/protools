@@ -60,8 +60,30 @@ function handle_auth_action($action) {
         }
         
         $pdo = get_db();
-        $stmt = $pdo->prepare("SELECT * FROM tt_users WHERE (email = :email OR employee_code = :employee) AND status = 1 LIMIT 1");
-        $stmt->execute(array(':email' => $email, ':employee' => $email));
+        $hasEmployeeCode = false;
+        try {
+            $driver = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
+            $cols = ($driver === 'sqlite')
+                ? $pdo->query("PRAGMA table_info(tt_users)")->fetchAll(PDO::FETCH_ASSOC)
+                : $pdo->query("SHOW COLUMNS FROM tt_users")->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($cols as $col) {
+                $colName = isset($col['Field']) ? $col['Field'] : (isset($col['name']) ? $col['name'] : '');
+                if ($colName === 'employee_code') {
+                    $hasEmployeeCode = true;
+                    break;
+                }
+            }
+        } catch (Exception $e) {
+            $hasEmployeeCode = false;
+        }
+
+        if ($hasEmployeeCode) {
+            $stmt = $pdo->prepare("SELECT * FROM tt_users WHERE (email = :email OR employee_code = :employee) AND status = 1 LIMIT 1");
+            $stmt->execute(array(':email' => $email, ':employee' => $email));
+        } else {
+            $stmt = $pdo->prepare("SELECT * FROM tt_users WHERE email = :email AND status = 1 LIMIT 1");
+            $stmt->execute(array(':email' => $email));
+        }
         $user = $stmt->fetch();
         
         if (!$user || !password_verify($password, $user['password_hash'])) {
