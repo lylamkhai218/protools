@@ -153,3 +153,9 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Thêm `aria-label="Đóng cửa sổ"` cho nút đóng dialog xác nhận thao tác và dialog tem QR; nút đóng scanner đã có nhãn này.
 - VERIFIED LOCAL: `tests/production_dialog_accessibility.mjs` -> PASS 20 assertions về role/modal/title, nhãn nút đóng, mở và khôi phục focus, Escape cleanup, backdrop, focus-visible và kích thước mobile; PHP lint, syntax workbench/scanner JS và `git diff --check` đạt.
 - F001 vẫn mở: chưa kiểm tra bàn phím/viewport trên browser và thiết bị thật, hồi quy Office theo vai trò hoặc camera thật. Không deploy, migration hay ghi production.
+
+## Cập nhật 2026-11-26 - F001 hợp đồng modal ERP chính (local)
+
+- Thêm regression contract cho các modal báo giá, nhập kho và xuất kho trong `public/office/index.php`: role/aria-modal/title, nhãn nút đóng, mở modal, focus SKU, đóng bằng Escape và nhấp backdrop.
+- VERIFIED LOCAL: `node tests/office_core_modal_contract.mjs` -> PASS 21 assertions; chỉ đọc markup/source, không khởi tạo phiên hay gọi API.
+- F001 vẫn mở: chưa kiểm tra bàn phím, viewport và hồi quy Office theo vai trò trên browser/thiết bị thật. Không deploy, migration hay ghi production.
