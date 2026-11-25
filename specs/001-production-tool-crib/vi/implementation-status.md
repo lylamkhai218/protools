@@ -112,3 +112,10 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Body của response khác 401 không hợp lệ hoặc không phải object: thao tác đọc báo lỗi tải lại; thao tác ghi giữ idempotency marker ở trạng thái chưa xác nhận để đối chiếu, không báo thành công và không tự gửi lại.
 - VERIFIED LOCAL: `node tests/production_recovery.mjs` -> PASS 14 assertions gồm 401 body lỗi, JSON hợp lệ/sai dạng và thứ tự xử lý workbench; `node --check` workbench/recovery/test; domain SQLite -> PASS 85 assertions; `git diff --check` sạch.
 - D005 vẫn mở cho kiểm thử browser offline/online, mất phản hồi sau commit, reload, và hồi quy theo vai trò. Không deploy, migration hoặc ghi production.
+
+## Cập nhật 2026-11-25 - D001 giải phóng tài nguyên khi lỗi vòng đời OCR (local)
+
+- Tách giải phóng camera/worker khỏi thao tác đóng dialog và dùng chung cho đóng bình thường lẫn lỗi khởi tạo. Khi canvas OCR không khả dụng, stream được dừng, worker bị terminate, `video.srcObject` được xóa và lỗi vẫn hiển thị trong dialog.
+- Thêm test lifecycle giả lập: đóng khi quyền camera còn pending thì dừng stream đến muộn; đóng giữa lượt OCR thì hủy callback/lịch poll; thiếu canvas context thì giải phóng stream/worker.
+- VERIFIED LOCAL: `node tests/tool_scanner_lifecycle.mjs` -> PASS 10 assertions; exact-match -> PASS 11; recovery -> PASS 14; domain SQLite -> PASS 85; JS syntax và `git diff --check` đạt.
+- D001 vẫn mở: chưa thử permission/camera/worker trên Android/iPhone hoặc ca đêm. Không deploy, migration hay ghi production.

@@ -171,3 +171,8 @@
 - VERIFIED LOCAL: HTTP 401 is handled before parsing; malformed/non-object non-401 response bodies from writes keep the pending idempotency marker and report uncertainty. Reads show a reload error.
 - VERIFIED LOCAL: 14 recovery assertions (401 malformed body, valid/invalid JSON, workbench ordering), 85 SQLite domain assertions, JS syntax, and focused diff checks pass.
 - UNVERIFIED: browser offline/online and disconnect-after-commit flow, reload, role regression, hosting and production. D005 remains open; no deployment, migration, or production write.
+## Update 2026-11-25 - D001 release camera and OCR worker on lifecycle errors
+
+- VERIFIED LOCAL: camera/worker cleanup is shared across normal close and initialization failure; missing canvas context stops tracks, terminates the worker, clears video source and leaves the error visible.
+- VERIFIED LOCAL: 10 lifecycle assertions cover late permission resolution, stop during OCR, and canvas initialization failure. Exact-match 11, recovery 14, domain SQLite 85, JS syntax and focused diff checks pass.
+- UNVERIFIED: real Android/iPhone permissions, camera playback, scanner behavior and night-shift OCR. D001 remains open; no deployment, migration, or production write.

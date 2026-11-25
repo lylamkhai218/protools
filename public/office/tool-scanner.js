@@ -12,8 +12,7 @@ window.TTVinaScanner = (() => {
       return new RegExp(`(^|[^A-Za-z0-9_./-])${escape(code)}($|[^A-Za-z0-9_./-])`).test(text);
     });
   }
-  async function stop() {
-    generation++;
+  async function releaseResources() {
     clearTimeout(timer);
     if (stream) stream.getTracks().forEach(track => track.stop());
     stream = null;
@@ -22,6 +21,10 @@ window.TTVinaScanner = (() => {
     busy = false;
     const video = document.getElementById('scan-video');
     if (video) video.srcObject = null;
+  }
+  async function stop() {
+    generation++;
+    await releaseResources();
     if (dialog().open) dialog().close();
     const returnFocus=opener;opener=null;
     if (returnFocus?.isConnected) returnFocus.focus();
@@ -45,6 +48,7 @@ window.TTVinaScanner = (() => {
       if (session !== generation) { await instance.terminate(); return; }
       worker = instance;
       const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) throw new Error('Trình duyệt không khởi tạo được vùng đọc OCR. Đóng và thử lại trên trình duyệt hỗ trợ.');
       async function read() {
         if (busy || session !== generation || !worker) return;
         busy = true;
@@ -81,8 +85,7 @@ window.TTVinaScanner = (() => {
       read();
     } catch (error) {
       if (session !== generation) return;
-      if (stream) stream.getTracks().forEach(t => t.stop());
-      stream = null;
+      await releaseResources();
       status(error.name === 'NotAllowedError' ? 'Chưa có quyền camera. Cho phép camera rồi mở lại.' : (error.message || 'Không mở được camera.'));
     }
   }
