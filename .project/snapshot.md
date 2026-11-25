@@ -182,3 +182,11 @@
 - VERIFIED LOCAL: workbench returns `unit_cost_landed_vnd` and `consumed_cost_vnd` only to ADMIN/ACCOUNTANT; WAREHOUSE and ENGINEER responses omit both fields.
 - VERIFIED LOCAL: finance viewers see inherited source cost per meter when present and a separate unsettled-consumption state for active WIP; absent cost remains unverified.
 - VERIFIED LOCAL: PHP lint, 88 SQLite domain assertions including role projection, workbench JS syntax, TypeScript lint, and focused diff whitespace check.
+- UNVERIFIED: real Office role sessions, MariaDB concurrency, hosting runtime/schema, and verified landed cost for whole-roll stock. E003 remains open; no deployment, migration, or production write.
+
+## Update 2026-11-25 - E003 record scrap value separately from consumed cost
+
+- VERIFIED LOCAL: an additive nullable `scrap_cost_vnd` column stores the cost of material classified as scrap using a known non-negative source cost; unknown source values remain NULL. No historical or whole-roll cost is inferred.
+- VERIFIED LOCAL: WIP cost projection keeps the new field visible only to ADMIN/ACCOUNTANT and reports known scrap value separately; 93 SQLite domain assertions cover unknown-cost NULLs and 2.00 m issued at 30,000 VND/m with 1.99 m scrapped.
+- UNVERIFIED: MariaDB concurrency/rounding, hosting schema migration, accountant-confirmed source costs and real scrap accounting policy. E003 remains open; no deployment, migration, or production write.
+- Verification count correction: final SQLite run passed 94 assertions after adding the accountant workbench scrap-cost projection check; 93 was the prior run.

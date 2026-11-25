@@ -183,7 +183,15 @@
       if(state.role==='ENGINEER'&&w.status==='ADVANCED_TO_FLOOR')actionButton(actions,'Đề nghị hoàn trả','production_wip_return_request',{wip_id:w.id},[{name:'returned_length_meters',label:'Số mét dự kiến trả',type:'number'}]);
       if(costViewer){
         const cost=document.createElement('p');
-        if(w.consumed_cost_vnd!==null&&w.consumed_cost_vnd!==undefined&&Number.isFinite(Number(w.consumed_cost_vnd))&&Number(w.consumed_cost_vnd)>=0) cost.textContent=`Chi phí tiêu hao: ${Number(w.consumed_cost_vnd).toLocaleString('vi-VN')} đ`;
+        if(w.consumed_cost_vnd!==null&&w.consumed_cost_vnd!==undefined&&Number.isFinite(Number(w.consumed_cost_vnd))&&Number(w.consumed_cost_vnd)>=0){
+          let label=`Chi phí tiêu hao: ${Number(w.consumed_cost_vnd).toLocaleString('vi-VN')} đ`;
+          const scrapLength=Number(w.scrap_length_meters);
+          if(Number.isFinite(scrapLength)&&scrapLength>0){
+            if(w.scrap_cost_vnd!==null&&w.scrap_cost_vnd!==undefined&&Number.isFinite(Number(w.scrap_cost_vnd))&&Number(w.scrap_cost_vnd)>=0) label+=`; giá trị phế liệu: ${Number(w.scrap_cost_vnd).toLocaleString('vi-VN')} đ`;
+            else label+='; giá trị phế liệu chưa xác minh';
+          }
+          cost.textContent=label;
+        }
         else if(w.status==='ADVANCED_TO_FLOOR'&&w.unit_cost_landed_vnd!==null&&w.unit_cost_landed_vnd!==undefined&&Number.isFinite(Number(w.unit_cost_landed_vnd))&&Number(w.unit_cost_landed_vnd)>=0) cost.textContent=`Giá vốn nguồn: ${Number(w.unit_cost_landed_vnd).toLocaleString('vi-VN')} đ/m; chi phí tiêu hao chưa quyết toán`;
         else if(w.status==='ADVANCED_TO_FLOOR') cost.textContent='Giá vốn nguồn chưa xác minh; chi phí tiêu hao chưa quyết toán';
         else cost.textContent='Chi phí tiêu hao: chưa xác minh giá vốn';

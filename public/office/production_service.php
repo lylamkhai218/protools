@@ -103,7 +103,7 @@ class ProductionService {
         $staff = ($role === 'ADMIN') ? $this->fetchStaffList() : array();
         $wip=$this->run($wsql.' ORDER BY id DESC LIMIT 200',$wargs)->fetchAll(PDO::FETCH_ASSOC);
         if (!in_array($role,array('ADMIN','ACCOUNTANT'),true)) {
-            foreach ($wip as &$item) unset($item['unit_cost_landed_vnd'],$item['consumed_cost_vnd']);
+            foreach ($wip as &$item) unset($item['unit_cost_landed_vnd'],$item['consumed_cost_vnd'],$item['scrap_cost_vnd']);
             unset($item);
         }
         return array('ok'=>true,'role'=>$role,'user_id'=>$this->user['id'],'people'=>$people,'staff'=>$staff,'stock'=>$stock,'tools'=>$tools,'movements'=>$s->fetchAll(PDO::FETCH_ASSOC),'wip'=>$wip);
@@ -358,7 +358,11 @@ class ProductionService {
         $qr=$restocked?'REM-'.date('Ymd').'-'.bin2hex(openssl_random_pseudo_bytes(6)):null;
         if ($restocked) $this->ledger($stock,$restocked,'WIP-RET-'.$id,'WIP remnant '.$w['project_code']);
         $this->run('UPDATE tt_wip_materials SET returned_at=?,measured_return_meters=?,returned_length_meters=?,consumed_length_meters=?,scrap_length_meters=?,available_length_meters=?,status=?,remnant_qr_code=?,measurement_method=? WHERE id=?',array(date('Y-m-d H:i:s'),$this->decimal($returned),$this->decimal($restocked),$this->decimal($consumed),$this->decimal($scrap),$this->decimal($restocked),$restocked?'RETURNED_REMNANT':'FULLY_CONSUMED',$qr,$method,$id));
-        if($w['unit_cost_landed_vnd']!==null)$this->run('UPDATE tt_wip_materials SET consumed_cost_vnd=? WHERE id=?',array(number_format($consumed/100*(float)$w['unit_cost_landed_vnd'],2,'.',''),$id));
+        $unitCost=isset($w['unit_cost_landed_vnd'])&&is_numeric($w['unit_cost_landed_vnd'])&&(float)$w['unit_cost_landed_vnd']>=0?(float)$w['unit_cost_landed_vnd']:null;
+        if($unitCost!==null){
+            if($this->hasColumn('tt_wip_materials','consumed_cost_vnd'))$this->run('UPDATE tt_wip_materials SET consumed_cost_vnd=? WHERE id=?',array(number_format($consumed/100*$unitCost,2,'.',''),$id));
+            if($this->hasColumn('tt_wip_materials','scrap_cost_vnd'))$this->run('UPDATE tt_wip_materials SET scrap_cost_vnd=? WHERE id=?',array(number_format($scrap/100*$unitCost,2,'.',''),$id));
+        }
         $this->audit($action,$id,array('consumed'=>$consumed,'restocked'=>$restocked,'scrap'=>$scrap));
         return array('wip_id'=>$id,'consumed_length_meters'=>$this->decimal($consumed),'returned_length_meters'=>$this->decimal($restocked),'scrap_length_meters'=>$this->decimal($scrap),'remnant_qr_code'=>$qr);
     }

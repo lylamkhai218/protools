@@ -126,3 +126,11 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Với người có quyền xem giá vốn, WIP đang thi công hiển thị giá nguồn theo mét nếu có dữ liệu đã ghi nhận, đồng thời nêu rõ chi phí tiêu hao chưa quyết toán. Giá vốn null/thiếu trường được biểu thị là chưa xác minh; giao dịch hoàn thành không còn bị diễn giải nhầm thành WIP đang hoạt động.
 - VERIFIED LOCAL: PHP lint cho `production_service.php`; `tests/production_domain.php` -> PASS 88 assertions với SQLite fixture, gồm kiểm tra trường giá vốn theo vai trò và giá nguồn đã xác minh; `node --check public/office/production-workbench.js`; `pnpm run lint`; focused `git diff --check`.
 - UNVERIFIED: tài khoản/phiên Office thật theo vai trò, MariaDB concurrency, schema/PHP trên hosting và giá vốn nguồn cho tồn nguyên cuộn. E003 còn mở; không deploy, migration hoặc ghi production.
+
+## Cập nhật 2026-11-25 - E003 tách giá trị phế liệu khỏi chi phí tiêu hao (local)
+
+- Bổ sung cột nullable `scrap_cost_vnd` bằng migration chỉ thêm cột. Khi giá vốn nguồn hợp lệ đã có, quyết toán lưu riêng chi phí chiều dài tiêu hao và giá trị chiều dài đưa vào phế liệu; dữ liệu nguồn chưa có giá vốn giữ cả hai giá trị ở `NULL`. Không backfill hay suy ra giá cho tồn nguyên cuộn.
+- Workbench tài chính hiển thị giá trị phế liệu khi có phế liệu và dữ liệu giá đã xác minh; WAREHOUSE/ENGINEER không nhận trường mới. Tính chi phí được bảo vệ khi schema cũ chưa có các cột optional.
+- VERIFIED LOCAL: `production_migrate()` chạy lặp trong SQLite fixture; PHP lint schema/service/domain test; domain suite PASS 93 assertions, gồm null-cost và kiểm tra bảo toàn giá trị cho case 2,00 m cấp, 1,99 m phế liệu ở 30.000 đ/m; JS syntax, TypeScript lint và focused diff check.
+- UNVERIFIED: MariaDB concurrency/rounding, trạng thái cột trên hosting, nguồn giá vốn được kế toán xác minh và quy tắc hạch toán phế liệu thực tế. E003 còn mở; không chạy migration, deploy hay ghi production.
+- Đính chính số assertions: lượt cuối PASS 94 sau khi thêm kiểm tra projection giá phế liệu trên workbench Kế toán; 93 là kết quả trước đó.

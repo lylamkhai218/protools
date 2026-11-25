@@ -72,6 +72,8 @@ foreach (array('0','1.99','2','2.01') as $returned) {
     $issue=writeRequest($admin,'production_wip_advance',array('stock_item_id'=>1,'project_code'=>'PROJECT','engineer_user_id'=>2,'advance_length_meters'=>'5'));
     check($db->query('SELECT unit_cost_landed_vnd FROM tt_wip_materials WHERE id='.(int)$issue['wip_id'])->fetchColumn()===null,'unverified base stock cost remains null');
     $ret=writeRequest($admin,'production_wip_return',array('wip_id'=>$issue['wip_id'],'returned_length_meters'=>$returned,'measurement_method'=>'MANUAL_TAPE'));
+    $unknownCosts=$db->query('SELECT consumed_cost_vnd,scrap_cost_vnd FROM tt_wip_materials WHERE id='.(int)$issue['wip_id'])->fetch();
+    check($unknownCosts['consumed_cost_vnd']===null&&$unknownCosts['scrap_cost_vnd']===null,'unknown source leaves both cost components null');
     check(ProductionService::meters($ret['consumed_length_meters'])+ProductionService::meters($ret['returned_length_meters'])+ProductionService::meters($ret['scrap_length_meters'])===500,'conserve meters '.$returned);
     check(ProductionService::meters($ret['returned_length_meters'])===(ProductionService::meters($returned)>=200?ProductionService::meters($returned):0),'remnant threshold '.$returned);
     fails(409,function()use($admin,$issue){writeRequest($admin,'production_wip_return',array('wip_id'=>$issue['wip_id'],'returned_length_meters'=>'1','measurement_method'=>'MANUAL_TAPE'));});
@@ -144,13 +146,18 @@ check((int)$db->query('SELECT parent_wip_id FROM tt_wip_materials WHERE id='.(in
 check((float)$db->query('SELECT unit_cost_landed_vnd FROM tt_wip_materials WHERE id='.(int)$fitIssue['wip_id'])->fetchColumn()===24000.0,'shortest remnant landed cost inherited');
 $warehouseView=(new ProductionService($db,array('id'=>2,'name'=>'Warehouse','role'=>'SALES','workshop_role'=>'WAREHOUSE','session_version'=>1)))->workbench();
 $warehouseWip=null;foreach($warehouseView['wip'] as $row){if((int)$row['id']===(int)$fitIssue['wip_id']){$warehouseWip=$row;break;}}
-check($warehouseWip!==null&&!array_key_exists('unit_cost_landed_vnd',$warehouseWip)&&!array_key_exists('consumed_cost_vnd',$warehouseWip),'warehouse workbench omits WIP cost fields');
+check($warehouseWip!==null&&!array_key_exists('unit_cost_landed_vnd',$warehouseWip)&&!array_key_exists('consumed_cost_vnd',$warehouseWip)&&!array_key_exists('scrap_cost_vnd',$warehouseWip),'warehouse workbench omits WIP cost fields');
 $engineerView=$engineer->workbench();$engineerWip=null;foreach($engineerView['wip'] as $row){if((int)$row['id']===(int)$fitIssue['wip_id']){$engineerWip=$row;break;}}
-check($engineerWip!==null&&!array_key_exists('unit_cost_landed_vnd',$engineerWip)&&!array_key_exists('consumed_cost_vnd',$engineerWip),'engineer workbench omits own WIP cost fields');
+check($engineerWip!==null&&!array_key_exists('unit_cost_landed_vnd',$engineerWip)&&!array_key_exists('consumed_cost_vnd',$engineerWip)&&!array_key_exists('scrap_cost_vnd',$engineerWip),'engineer workbench omits own WIP cost fields');
 $accountantView=(new ProductionService($db,array('id'=>4,'name'=>'Accountant','role'=>'ACCOUNTANT','session_version'=>1)))->workbench();
 $accountantWip=null;foreach($accountantView['wip'] as $row){if((int)$row['id']===(int)$fitIssue['wip_id']){$accountantWip=$row;break;}}
 check($accountantWip!==null&&(float)$accountantWip['unit_cost_landed_vnd']===24000.0&&$accountantWip['consumed_cost_vnd']===null,'accountant sees verified unit cost while active consumption stays unsettled');
 $fitReturn=writeRequest($admin,'production_wip_return',array('wip_id'=>$fitIssue['wip_id'],'returned_length_meters'=>'0','measurement_method'=>'MANUAL_TAPE'));
-check((float)$db->query('SELECT consumed_cost_vnd FROM tt_wip_materials WHERE id='.(int)$fitIssue['wip_id'])->fetchColumn()===60000.0,'consumed cost uses inherited per-meter value');
+check((float)$db->query('SELECT consumed_cost_vnd FROM tt_wip_materials WHERE id='.(int)$fitIssue['wip_id'])->fetchColumn()===60000.0&&(float)$db->query('SELECT scrap_cost_vnd FROM tt_wip_materials WHERE id='.(int)$fitIssue['wip_id'])->fetchColumn()===0.0,'consumed cost persists and no-scrap value is zero');
+$scrapIssue=writeRequest($admin,'production_wip_advance',array('stock_item_id'=>1,'project_code'=>'E003-SCRAP','engineer_user_id'=>5,'advance_length_meters'=>'2.00','parent_wip_id'=>$longRemnantId,'remnant_override_reason'=>'Known source remnant selected for threshold case'));
+$scrapReturn=writeRequest($admin,'production_wip_return',array('wip_id'=>$scrapIssue['wip_id'],'returned_length_meters'=>'1.99','measurement_method'=>'MANUAL_TAPE'));
+check((float)$db->query('SELECT consumed_cost_vnd FROM tt_wip_materials WHERE id='.(int)$scrapIssue['wip_id'])->fetchColumn()===300.0&&(float)$db->query('SELECT scrap_cost_vnd FROM tt_wip_materials WHERE id='.(int)$scrapIssue['wip_id'])->fetchColumn()===59700.0&&round((float)$db->query('SELECT consumed_cost_vnd+scrap_cost_vnd FROM tt_wip_materials WHERE id='.(int)$scrapIssue['wip_id'])->fetchColumn(),2)===60000.0,'known WIP cost separates scrap below the 2 m threshold without losing value');
+$accountantAfterScrap=(new ProductionService($db,array('id'=>4,'name'=>'Accountant','role'=>'ACCOUNTANT','session_version'=>1)))->workbench();$accountantScrapRow=null;foreach($accountantAfterScrap['wip'] as $row){if((int)$row['id']===(int)$scrapIssue['wip_id']){$accountantScrapRow=$row;break;}}
+check($accountantScrapRow!==null&&(float)$accountantScrapRow['consumed_cost_vnd']===300.0&&(float)$accountantScrapRow['scrap_cost_vnd']===59700.0,'accountant workbench exposes separately persisted scrap value');
 
 echo 'PASS '.$count." domain assertions (SQLite smoke; MariaDB concurrency is a separate gate)\n";

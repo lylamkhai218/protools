@@ -25,3 +25,7 @@ Mọi thao tác yêu cầu phiên đang hoạt động. Ghi dữ liệu phải d
 | `production_runtime` | Admin | Phiên bản PHP/DB và trạng thái sẵn sàng migration, không lộ bí mật |
 
 Sales không được sửa dữ liệu sản xuất; kế toán và giám sát chỉ đọc theo phạm vi. Kỹ sư được đề nghị trả WIP, thủ kho xác nhận. Ghi đè của Admin phải có nhật ký và không được bỏ qua giới hạn tồn kho.
+
+## E003 cost projection note - 2026-11-25
+
+`production_workbench` may return `unit_cost_landed_vnd`, `consumed_cost_vnd`, and `scrap_cost_vnd` only to ADMIN/ACCOUNTANT. WAREHOUSE and ENGINEER responses omit all three fields. On WIP return, known non-negative source cost is allocated separately to consumed length and scrapped length; unknown source cost leaves both amounts NULL. The nullable `scrap_cost_vnd` column is additive and must be migrated before the value can be stored. No source cost or accounting value is inferred for stock without verified cost evidence.
