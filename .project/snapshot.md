@@ -161,3 +161,8 @@
 - VERIFIED LOCAL: scanner exact-match logic is a pure helper; it rejects empty/malformed catalog entries, escapes regex characters, preserves exact token boundaries/case, and leaves duplicate-code results ambiguous for fail-closed handling.
 - VERIFIED LOCAL: 11 Node assertions and scanner syntax check pass; focused diff whitespace check clean.
 - UNVERIFIED: browser camera permission/lifecycle and OCR accuracy on a real Android/iPhone device or night shift. D001 remains open; no deploy, migration, or production write.
+## Update 2026-11-25 - T039 isolated scan page read-only guard (local only)
+
+- VERIFIED LOCAL: test page dialog has explicit modal semantics; regression checks assert static/read-only markup, same-route scripts/OCR assets, the sole app fetch is local ZXing WASM, no Office API/write endpoint, camera-only permission policy, CSP, focus and mobile CSS.
+- VERIFIED LOCAL: 31 Node assertions, four scan-script syntax checks, and existence of logo, barcode WASM, Tesseract worker and English model.
+- UNVERIFIED: browser route/response headers and on-device camera. T039 remains open; T040/T041 remain open. No deployment, migration, or production write.

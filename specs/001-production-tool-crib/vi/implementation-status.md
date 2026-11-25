@@ -99,3 +99,9 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Tách quy tắc tìm mã OCR thành hàm thuần dùng lại trong scanner: chỉ so khớp phân biệt hoa/thường theo ranh giới token, escape ký tự regex, bỏ qua mã rỗng/mục catalog sai kiểu và trả tất cả mục trùng để luồng hiện tại từ chối trường hợp mơ hồ.
 - VERIFIED LOCAL: `node tests/tool_scanner_match.mjs` -> PASS 11 assertions; `node --check public/office/tool-scanner.js`; `git diff --check` sạch.
 - D001 vẫn mở: chưa kiểm thử quyền camera, dừng camera khi chuyển app, khởi tạo/hủy worker và độ chính xác OCR trên Android/iPhone hoặc ca đêm. Không deploy, migration hay ghi production.
+
+## Cập nhật 2026-11-25 - T039 kiểm soát trang thử quét độc lập (local, chưa nghiệm thu route)
+
+- Modal scanner tĩnh khai báo role/ARIA đầy đủ. Thêm kiểm tra hồi quy cho HTML tĩnh/read-only, script và OCR asset cùng route, giới hạn duy nhất fetch ứng dụng là file WASM ZXing local, không có Office API/write endpoint, CSP chỉ cấp camera và responsive/focus CSS.
+- VERIFIED LOCAL: `node tests/isolated_scan_page.mjs` -> PASS 31 assertions; `node --check` bốn script scan; logo, ZXing WASM, Tesseract worker và ngôn ngữ `eng` tồn tại; `git diff --check` sạch.
+- T039 vẫn mở cho đến khi xem route/response header trong browser; không phát hành. T040/T041 và kiểm thử camera trên thiết bị thật vẫn mở. Không deploy, migration hoặc ghi production.
