@@ -141,3 +141,9 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Remnant có số dư 0 vẫn còn dòng lịch sử nhưng `production_remnant_resolve` từ chối QR với 404 và best-fit loại khỏi kết quả. UI hiển thị `Đã cấp hết`, không cho in tem hoặc đưa QR hết số dư vào tập ứng viên scan.
 - VERIFIED LOCAL: production domain SQLite smoke -> PASS 102 assertions; `tests/production_remnant_ui.mjs` -> PASS 3 assertions; PHP test lint, workbench/test JS syntax và focused diff check.
 - UNVERIFIED: MariaDB row locking/concurrency, browser thật và lượt in tem vật lý, hosting và dữ liệu kho thực tế. E003 còn mở; không deploy, migration hay ghi production.
+
+## Cập nhật 2026-11-25 - E003 kiểm thử tranh chấp remnant trên MariaDB 10.6 (local)
+
+- Mở rộng fixture disposable để hai actor/kết nối PHP đồng thời cấp 6,00 m từ cùng remnant 10,00 m. Kết quả phải có đúng một giao dịch thành công và một xung đột 409; remnant còn 4,00 m, một WIP con giữ `parent_wip_id` và giá vốn 30.000 đ/m, tồn nguồn giảm đúng một lần.
+- VERIFIED LOCAL: MariaDB 10.6.23; `tests/production_race.py` PASS cho migration bổ sung hai lần, 4 biên bảo toàn chiều dài, race cấp dao, race cấp WIP nguyên cuộn và race cấp remnant. Database chỉ là `protools_test_20261105` trong `scratch/mariadb-data`; server bind `127.0.0.1:33316` và đã dừng sau lượt chạy.
+- UNVERIFIED: khóa hàng/schema trên hosting, vai trò Office production, giá vốn thực từ Kế toán, browser/in tem và dữ liệu kho vật lý. E003 vẫn mở; không chạy production migration, ghi production hoặc deploy.
