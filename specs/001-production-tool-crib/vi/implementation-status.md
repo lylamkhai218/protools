@@ -119,3 +119,10 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Thêm test lifecycle giả lập: đóng khi quyền camera còn pending thì dừng stream đến muộn; đóng giữa lượt OCR thì hủy callback/lịch poll; thiếu canvas context thì giải phóng stream/worker.
 - VERIFIED LOCAL: `node tests/tool_scanner_lifecycle.mjs` -> PASS 10 assertions; exact-match -> PASS 11; recovery -> PASS 14; domain SQLite -> PASS 85; JS syntax và `git diff --check` đạt.
 - D001 vẫn mở: chưa thử permission/camera/worker trên Android/iPhone hoặc ca đêm. Không deploy, migration hay ghi production.
+
+## Cập nhật 2026-11-25 - E003 giới hạn hiển thị và làm rõ trạng thái giá vốn (local)
+
+- Workbench chỉ trả `unit_cost_landed_vnd` và `consumed_cost_vnd` cho ADMIN/ACCOUNTANT; phản hồi của WAREHOUSE/ENGINEER loại bỏ hai trường này.
+- Với người có quyền xem giá vốn, WIP đang thi công hiển thị giá nguồn theo mét nếu có dữ liệu đã ghi nhận, đồng thời nêu rõ chi phí tiêu hao chưa quyết toán. Giá vốn null/thiếu trường được biểu thị là chưa xác minh; giao dịch hoàn thành không còn bị diễn giải nhầm thành WIP đang hoạt động.
+- VERIFIED LOCAL: PHP lint cho `production_service.php`; `tests/production_domain.php` -> PASS 88 assertions với SQLite fixture, gồm kiểm tra trường giá vốn theo vai trò và giá nguồn đã xác minh; `node --check public/office/production-workbench.js`; `pnpm run lint`; focused `git diff --check`.
+- UNVERIFIED: tài khoản/phiên Office thật theo vai trò, MariaDB concurrency, schema/PHP trên hosting và giá vốn nguồn cho tồn nguyên cuộn. E003 còn mở; không deploy, migration hoặc ghi production.

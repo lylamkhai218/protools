@@ -142,6 +142,14 @@ check($admin->bestRemnant(1,'2.50')['remnant']['remnant_qr_code']==='REM-TEST-SH
 $fitIssue=writeRequest($admin,'production_wip_advance',array('stock_item_id'=>1,'project_code'=>'E003-FIT','engineer_user_id'=>5,'advance_length_meters'=>'2.50','parent_wip_id'=>$shortRemnantId));
 check((int)$db->query('SELECT parent_wip_id FROM tt_wip_materials WHERE id='.(int)$fitIssue['wip_id'])->fetchColumn()===$shortRemnantId,'issued WIP keeps parent remnant provenance');
 check((float)$db->query('SELECT unit_cost_landed_vnd FROM tt_wip_materials WHERE id='.(int)$fitIssue['wip_id'])->fetchColumn()===24000.0,'shortest remnant landed cost inherited');
+$warehouseView=(new ProductionService($db,array('id'=>2,'name'=>'Warehouse','role'=>'SALES','workshop_role'=>'WAREHOUSE','session_version'=>1)))->workbench();
+$warehouseWip=null;foreach($warehouseView['wip'] as $row){if((int)$row['id']===(int)$fitIssue['wip_id']){$warehouseWip=$row;break;}}
+check($warehouseWip!==null&&!array_key_exists('unit_cost_landed_vnd',$warehouseWip)&&!array_key_exists('consumed_cost_vnd',$warehouseWip),'warehouse workbench omits WIP cost fields');
+$engineerView=$engineer->workbench();$engineerWip=null;foreach($engineerView['wip'] as $row){if((int)$row['id']===(int)$fitIssue['wip_id']){$engineerWip=$row;break;}}
+check($engineerWip!==null&&!array_key_exists('unit_cost_landed_vnd',$engineerWip)&&!array_key_exists('consumed_cost_vnd',$engineerWip),'engineer workbench omits own WIP cost fields');
+$accountantView=(new ProductionService($db,array('id'=>4,'name'=>'Accountant','role'=>'ACCOUNTANT','session_version'=>1)))->workbench();
+$accountantWip=null;foreach($accountantView['wip'] as $row){if((int)$row['id']===(int)$fitIssue['wip_id']){$accountantWip=$row;break;}}
+check($accountantWip!==null&&(float)$accountantWip['unit_cost_landed_vnd']===24000.0&&$accountantWip['consumed_cost_vnd']===null,'accountant sees verified unit cost while active consumption stays unsettled');
 $fitReturn=writeRequest($admin,'production_wip_return',array('wip_id'=>$fitIssue['wip_id'],'returned_length_meters'=>'0','measurement_method'=>'MANUAL_TAPE'));
 check((float)$db->query('SELECT consumed_cost_vnd FROM tt_wip_materials WHERE id='.(int)$fitIssue['wip_id'])->fetchColumn()===60000.0,'consumed cost uses inherited per-meter value');
 

@@ -176,3 +176,9 @@
 - VERIFIED LOCAL: camera/worker cleanup is shared across normal close and initialization failure; missing canvas context stops tracks, terminates the worker, clears video source and leaves the error visible.
 - VERIFIED LOCAL: 10 lifecycle assertions cover late permission resolution, stop during OCR, and canvas initialization failure. Exact-match 11, recovery 14, domain SQLite 85, JS syntax and focused diff checks pass.
 - UNVERIFIED: real Android/iPhone permissions, camera playback, scanner behavior and night-shift OCR. D001 remains open; no deployment, migration, or production write.
+
+## Update 2026-11-25 - E003 limit cost fields by role and clarify unsettled cost
+
+- VERIFIED LOCAL: workbench returns `unit_cost_landed_vnd` and `consumed_cost_vnd` only to ADMIN/ACCOUNTANT; WAREHOUSE and ENGINEER responses omit both fields.
+- VERIFIED LOCAL: finance viewers see inherited source cost per meter when present and a separate unsettled-consumption state for active WIP; absent cost remains unverified.
+- VERIFIED LOCAL: PHP lint, 88 SQLite domain assertions including role projection, workbench JS syntax, TypeScript lint, and focused diff whitespace check.

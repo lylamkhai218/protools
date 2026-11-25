@@ -125,7 +125,7 @@
   }
   async function load() {
     state = await api('production_workbench',undefined,{before,wip_before:wipBefore});
-    const warehouse=['ADMIN','WAREHOUSE'].includes(state.role), inspector=['ADMIN','INSPECTOR'].includes(state.role);
+    const warehouse=['ADMIN','WAREHOUSE'].includes(state.role), inspector=['ADMIN','INSPECTOR'].includes(state.role), costViewer=['ADMIN','ACCOUNTANT'].includes(state.role);
     document.getElementById('issue-section').hidden=!(warehouse||state.role==='CNC');
     document.getElementById('holder-label').hidden=!warehouse;
     document.getElementById('manual-entry').hidden=!warehouse;
@@ -181,7 +181,14 @@
       if(warehouse&&w.status==='ADVANCED_TO_FLOOR')actionButton(actions,'Nhận vật tư trả','production_wip_return',{wip_id:w.id},[{name:'returned_length_meters',label:'Số mét thực nhận',type:'number'},{name:'measurement_method',label:'Phương pháp đo',options:[['LASER_MARKING','Số mét trên ống'],['MANUAL_TAPE','Thước dây'],['WEIGHT_TARE','Cân trừ bì đã xác minh']]}]);
       if(warehouse&&w.remnant_qr_code){const print=document.createElement('button');print.type='button';print.textContent='In tem cuộn lẻ';print.onclick=()=>printLabel(w.remnant_qr_code,`${w.project_code} / còn ${w.available_length_meters} m / ${w.rack_location}`,true);actions.append(print);}
       if(state.role==='ENGINEER'&&w.status==='ADVANCED_TO_FLOOR')actionButton(actions,'Đề nghị hoàn trả','production_wip_return_request',{wip_id:w.id},[{name:'returned_length_meters',label:'Số mét dự kiến trả',type:'number'}]);
-      const cost=document.createElement('p');cost.textContent=w.consumed_cost_vnd===null?'Chi phí: chưa đủ dữ liệu giá vốn':`Chi phí tiêu hao: ${Number(w.consumed_cost_vnd).toLocaleString('vi-VN')} đ`;actions.append(cost);
+      if(costViewer){
+        const cost=document.createElement('p');
+        if(w.consumed_cost_vnd!==null&&w.consumed_cost_vnd!==undefined&&Number.isFinite(Number(w.consumed_cost_vnd))&&Number(w.consumed_cost_vnd)>=0) cost.textContent=`Chi phí tiêu hao: ${Number(w.consumed_cost_vnd).toLocaleString('vi-VN')} đ`;
+        else if(w.status==='ADVANCED_TO_FLOOR'&&w.unit_cost_landed_vnd!==null&&w.unit_cost_landed_vnd!==undefined&&Number.isFinite(Number(w.unit_cost_landed_vnd))&&Number(w.unit_cost_landed_vnd)>=0) cost.textContent=`Giá vốn nguồn: ${Number(w.unit_cost_landed_vnd).toLocaleString('vi-VN')} đ/m; chi phí tiêu hao chưa quyết toán`;
+        else if(w.status==='ADVANCED_TO_FLOOR') cost.textContent='Giá vốn nguồn chưa xác minh; chi phí tiêu hao chưa quyết toán';
+        else cost.textContent='Chi phí tiêu hao: chưa xác minh giá vốn';
+        actions.append(cost);
+      }
       wip.append(row);
     });
   }

@@ -101,7 +101,12 @@ class ProductionService {
         $mfrCol = $this->hasColumn('tt_tool_instances', 'manufacturer_code') ? 'manufacturer_code' : 'NULL AS manufacturer_code';
         $tools=$this->db->query('SELECT id,tool_code,tool_name,oem_specs,'.$mfrCol.',current_location,current_status,self_checkout_enabled FROM tt_tool_instances ORDER BY tool_code LIMIT 10000')->fetchAll(PDO::FETCH_ASSOC);
         $staff = ($role === 'ADMIN') ? $this->fetchStaffList() : array();
-        return array('ok'=>true,'role'=>$role,'user_id'=>$this->user['id'],'people'=>$people,'staff'=>$staff,'stock'=>$stock,'tools'=>$tools,'movements'=>$s->fetchAll(PDO::FETCH_ASSOC),'wip'=>$this->run($wsql.' ORDER BY id DESC LIMIT 200',$wargs)->fetchAll(PDO::FETCH_ASSOC));
+        $wip=$this->run($wsql.' ORDER BY id DESC LIMIT 200',$wargs)->fetchAll(PDO::FETCH_ASSOC);
+        if (!in_array($role,array('ADMIN','ACCOUNTANT'),true)) {
+            foreach ($wip as &$item) unset($item['unit_cost_landed_vnd'],$item['consumed_cost_vnd']);
+            unset($item);
+        }
+        return array('ok'=>true,'role'=>$role,'user_id'=>$this->user['id'],'people'=>$people,'staff'=>$staff,'stock'=>$stock,'tools'=>$tools,'movements'=>$s->fetchAll(PDO::FETCH_ASSOC),'wip'=>$wip);
     }
     public function remnant($code) {
         $this->allow(array('WAREHOUSE','ENGINEER','SUPERVISOR','ACCOUNTANT'));
