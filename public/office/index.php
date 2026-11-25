@@ -7752,15 +7752,90 @@ function closeModals() {
 
 
 
-// Keyboard Accessibility: ESC closes open modals
+function trapOfficeModalTab(event, modal, focusables, activeElement) {
+
+  if (event.key !== 'Tab' || !modal) return false;
+
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+
+  if (!first || !last) {
+    event.preventDefault();
+    modal.setAttribute('tabindex', '-1');
+    modal.focus();
+    return true;
+  }
+
+  if (!modal.contains(activeElement)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+    return true;
+  }
+
+  if (event.shiftKey && activeElement === first) {
+    event.preventDefault();
+    last.focus();
+    return true;
+  }
+
+  if (!event.shiftKey && activeElement === last) {
+    event.preventDefault();
+    first.focus();
+    return true;
+  }
+
+  return false;
+}
+
+
+
+function getOfficeModalFocusableElements(modal) {
+
+  const selector = 'a[href], area[href], input:not([type="hidden"]), select, textarea, button, iframe, object, embed, [contenteditable="true"], [tabindex]';
+  return Array.from(modal.querySelectorAll(selector)).filter(function(element) {
+
+    if (element.disabled || element.tabIndex < 0 || element.closest('[hidden], [aria-hidden="true"]')) return false;
+
+    const style = window.getComputedStyle(element);
+    return style.display !== 'none' && style.visibility !== 'hidden' && element.getClientRects().length > 0;
+
+  });
+}
+
+
+
+function getTopmostActiveOfficeModal() {
+
+  return Array.from(document.querySelectorAll('.modal-overlay.active')).reduce(function(top, candidate) {
+
+    if (!top) return candidate;
+    const topLayer = Number.parseInt(window.getComputedStyle(top).zIndex, 10) || 0;
+    const candidateLayer = Number.parseInt(window.getComputedStyle(candidate).zIndex, 10) || 0;
+    return candidateLayer >= topLayer ? candidate : top;
+
+  }, null);
+}
+
+
+
+// Keyboard Accessibility: keep Tab inside the topmost modal; ESC closes open modals.
 
 window.addEventListener('keydown', function(e) {
 
   if (e.key === 'Escape') {
 
     closeModals();
+    return;
 
   }
+
+  if (e.key !== 'Tab') return;
+
+  const overlay = getTopmostActiveOfficeModal();
+  if (!overlay) return;
+
+  const modal = overlay.querySelector('.modal-card') || overlay;
+  trapOfficeModalTab(e, modal, getOfficeModalFocusableElements(modal), document.activeElement);
 
 });
 

@@ -31,6 +31,9 @@ for (const modal of modals) {
 }
 
 check(/window\.addEventListener\('keydown',[\s\S]*?e\.key\s*===\s*'Escape'[\s\S]*?closeModals\(\)/.test(source), 'Escape closes Office modals');
+check(/e\.key\s*!==\s*'Tab'[\s\S]*?getTopmostActiveOfficeModal\(\)[\s\S]*?trapOfficeModalTab\(/.test(source), 'Tab handling traps focus in the topmost active modal');
+check(/function getOfficeModalFocusableElements\(modal\)[\s\S]*?element\.tabIndex\s*<\s*0[\s\S]*?getClientRects\(\)\.length\s*>\s*0/.test(source), 'focus cycle excludes hidden and non-tabbable controls');
+check(/function getTopmostActiveOfficeModal\(\)[\s\S]*?\.modal-overlay\.active[\s\S]*?candidateLayer\s*>?=\s*topLayer/.test(source), 'nested modal focus is assigned by stacking order');
 check(/overlay\.addEventListener\('click',[\s\S]*?e\.target\s*===\s*overlay[\s\S]*?closeModals\(\)/.test(source), 'backdrop click closes Office modals');
 check(/function closeModals\(\)[\s\S]*?querySelectorAll\('\.modal-overlay'\)[\s\S]*?classList\.remove\('active'\)/.test(source), 'close handler deactivates modal overlays');
 

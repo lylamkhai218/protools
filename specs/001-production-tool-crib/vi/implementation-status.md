@@ -159,3 +159,9 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Thêm regression contract cho các modal báo giá, nhập kho và xuất kho trong `public/office/index.php`: role/aria-modal/title, nhãn nút đóng, mở modal, focus SKU, đóng bằng Escape và nhấp backdrop.
 - VERIFIED LOCAL: `node tests/office_core_modal_contract.mjs` -> PASS 21 assertions; chỉ đọc markup/source, không khởi tạo phiên hay gọi API.
 - F001 vẫn mở: chưa kiểm tra bàn phím, viewport và hồi quy Office theo vai trò trên browser/thiết bị thật. Không deploy, migration hay ghi production.
+
+## Cập nhật 2026-11-26 - F001 giữ Tab trong modal Office (local)
+
+- Bổ sung vòng focus bàn phím cho modal Office đang mở trên cùng theo `z-index`. `Tab` ở control cuối quay về control đầu, `Shift+Tab` ở control đầu quay về cuối; nếu focus ra ngoài thì đưa vào modal theo hướng phím. Control disabled, ẩn, `aria-hidden` và không tabbable không lọt vào danh sách focus.
+- VERIFIED LOCAL: `tests/office_modal_focus.mjs` -> PASS 19 assertions chạy trực tiếp helper trích từ source; hợp đồng 3 modal báo giá/nhập/xuất -> PASS 24; hợp đồng dialog production -> PASS 20; PHP lint và `git diff --check` đạt.
+- F001 vẫn mở: chưa thao tác keyboard thật trên browser, chưa đo viewport/mobile và chưa chạy hồi quy role thật. Không deploy, migration hay ghi production.
