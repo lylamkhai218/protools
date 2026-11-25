@@ -177,9 +177,9 @@
       const print=document.createElement('button');print.type='button';print.textContent='In mã hiện có';print.onclick=()=>printLabel(t.tool_code,t.oem_specs||t.tool_name);actions.append(print);catalog.append(row);
     });
     const wip=document.getElementById('wip');wip.replaceChildren();
-    state.wip.forEach(w=>{const row=document.createElement('tr');cell(row,`${w.advance_code} / ${w.project_code}`,'mono');cell(row,w.engineer_name);cell(row,w.advance_length_meters,'num');cell(row,w.available_length_meters,'num');const actions=cell(row,locationLabel(w.status));
+    state.wip.forEach(w=>{const row=document.createElement('tr');cell(row,`${w.advance_code} / ${w.project_code}`,'mono');cell(row,w.engineer_name);cell(row,w.advance_length_meters,'num');cell(row,w.available_length_meters,'num');const wipStatus=w.status==='RETURNED_REMNANT'&&Number(w.available_length_meters)<=0?'Đã cấp hết':locationLabel(w.status);const actions=cell(row,wipStatus);
       if(warehouse&&w.status==='ADVANCED_TO_FLOOR')actionButton(actions,'Nhận vật tư trả','production_wip_return',{wip_id:w.id},[{name:'returned_length_meters',label:'Số mét thực nhận',type:'number'},{name:'measurement_method',label:'Phương pháp đo',options:[['LASER_MARKING','Số mét trên ống'],['MANUAL_TAPE','Thước dây'],['WEIGHT_TARE','Cân trừ bì đã xác minh']]}]);
-      if(warehouse&&w.remnant_qr_code){const print=document.createElement('button');print.type='button';print.textContent='In tem cuộn lẻ';print.onclick=()=>printLabel(w.remnant_qr_code,`${w.project_code} / còn ${w.available_length_meters} m / ${w.rack_location}`,true);actions.append(print);}
+      if(warehouse&&w.status==='RETURNED_REMNANT'&&w.remnant_qr_code&&Number(w.available_length_meters)>0){const print=document.createElement('button');print.type='button';print.textContent='In tem cuộn lẻ';print.onclick=()=>printLabel(w.remnant_qr_code,`${w.project_code} / còn ${w.available_length_meters} m / ${w.rack_location}`,true);actions.append(print);}
       if(state.role==='ENGINEER'&&w.status==='ADVANCED_TO_FLOOR')actionButton(actions,'Đề nghị hoàn trả','production_wip_return_request',{wip_id:w.id},[{name:'returned_length_meters',label:'Số mét dự kiến trả',type:'number'}]);
       if(costViewer){
         const cost=document.createElement('p');
@@ -208,7 +208,7 @@
     document.getElementById('qr-print').onclick=()=>window.print();
     document.getElementById('first-wip').onclick=()=>{wipBefore=0;load().catch(e=>notice(e.message,true));};
     document.getElementById('older-wip').onclick=()=>{wipBefore=Math.min(...state.wip.map(w=>Number(w.id)));load().catch(e=>notice(e.message,true));};
-    document.getElementById('scan-remnant').onclick=()=>TTVinaScanner.open(tool=>chooseRemnant(tool.tool_code),state.wip.filter(w=>w.remnant_qr_code&&Number(w.available_length_meters)>0).map(w=>({tool_code:w.remnant_qr_code}))).catch(e=>notice(e.message,true));
+    document.getElementById('scan-remnant').onclick=()=>TTVinaScanner.open(tool=>chooseRemnant(tool.tool_code),state.wip.filter(w=>w.status==='RETURNED_REMNANT'&&w.remnant_qr_code&&Number(w.available_length_meters)>0).map(w=>({tool_code:w.remnant_qr_code}))).catch(e=>notice(e.message,true));
     document.getElementById('add-tool').onclick=event=>openAction('Thêm cá thể dao','production_tool_create',{},[{name:'tool_code',label:'Mã chung trên tem và cán'},{name:'tool_name',label:'Tên dao'},{name:'category_prefix',label:'Nhóm dao'},{name:'oem_specs',label:'Quy cách OEM',optional:true},{name:'manufacturer_code',label:'Mã NSX / hộp (tùy chọn)',optional:true}],event.target);
     const staffBody=document.getElementById('staff-list');
     if(staffBody){

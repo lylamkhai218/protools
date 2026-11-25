@@ -134,3 +134,10 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - VERIFIED LOCAL: `production_migrate()` chạy lặp trong SQLite fixture; PHP lint schema/service/domain test; domain suite PASS 93 assertions, gồm null-cost và kiểm tra bảo toàn giá trị cho case 2,00 m cấp, 1,99 m phế liệu ở 30.000 đ/m; JS syntax, TypeScript lint và focused diff check.
 - UNVERIFIED: MariaDB concurrency/rounding, trạng thái cột trên hosting, nguồn giá vốn được kế toán xác minh và quy tắc hạch toán phế liệu thực tế. E003 còn mở; không chạy migration, deploy hay ghi production.
 - Đính chính số assertions: lượt cuối PASS 94 sau khi thêm kiểm tra projection giá phế liệu trên workbench Kế toán; 93 là kết quả trước đó.
+
+## Cập nhật 2026-11-25 - E003 kiểm thử vòng nhập lại và cấp hết cuộn lẻ (local)
+
+- Mở rộng fixture: cấp 3,00 m từ remnant có giá vốn 30.000 đ/m, nhập lại 2,02 m, cấp lại 1,00 m rồi cấp hết 1,02 m. Quan hệ cha, QR, số dư và giá vốn/m được giữ; tổng chi phí tiêu hao qua ba phiếu bằng 90.000 đ.
+- Remnant có số dư 0 vẫn còn dòng lịch sử nhưng `production_remnant_resolve` từ chối QR với 404 và best-fit loại khỏi kết quả. UI hiển thị `Đã cấp hết`, không cho in tem hoặc đưa QR hết số dư vào tập ứng viên scan.
+- VERIFIED LOCAL: production domain SQLite smoke -> PASS 102 assertions; `tests/production_remnant_ui.mjs` -> PASS 3 assertions; PHP test lint, workbench/test JS syntax và focused diff check.
+- UNVERIFIED: MariaDB row locking/concurrency, browser thật và lượt in tem vật lý, hosting và dữ liệu kho thực tế. E003 còn mở; không deploy, migration hay ghi production.

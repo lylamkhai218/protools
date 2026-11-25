@@ -159,5 +159,23 @@ $scrapReturn=writeRequest($admin,'production_wip_return',array('wip_id'=>$scrapI
 check((float)$db->query('SELECT consumed_cost_vnd FROM tt_wip_materials WHERE id='.(int)$scrapIssue['wip_id'])->fetchColumn()===300.0&&(float)$db->query('SELECT scrap_cost_vnd FROM tt_wip_materials WHERE id='.(int)$scrapIssue['wip_id'])->fetchColumn()===59700.0&&round((float)$db->query('SELECT consumed_cost_vnd+scrap_cost_vnd FROM tt_wip_materials WHERE id='.(int)$scrapIssue['wip_id'])->fetchColumn(),2)===60000.0,'known WIP cost separates scrap below the 2 m threshold without losing value');
 $accountantAfterScrap=(new ProductionService($db,array('id'=>4,'name'=>'Accountant','role'=>'ACCOUNTANT','session_version'=>1)))->workbench();$accountantScrapRow=null;foreach($accountantAfterScrap['wip'] as $row){if((int)$row['id']===(int)$scrapIssue['wip_id']){$accountantScrapRow=$row;break;}}
 check($accountantScrapRow!==null&&(float)$accountantScrapRow['consumed_cost_vnd']===300.0&&(float)$accountantScrapRow['scrap_cost_vnd']===59700.0,'accountant workbench exposes separately persisted scrap value');
+$cycleIssue=writeRequest($admin,'production_wip_advance',array('stock_item_id'=>1,'project_code'=>'E003-ROUNDTRIP','engineer_user_id'=>5,'advance_length_meters'=>'3.00','parent_wip_id'=>$longRemnantId,'remnant_override_reason'=>'Selected verified remnant for return-and-reissue roundtrip'));
+$cycleReturn=writeRequest($admin,'production_wip_return',array('wip_id'=>$cycleIssue['wip_id'],'returned_length_meters'=>'2.02','measurement_method'=>'MANUAL_TAPE'));
+$cycleRow=$db->query('SELECT * FROM tt_wip_materials WHERE id='.(int)$cycleIssue['wip_id'])->fetch();$cycleQr=$cycleRow['remnant_qr_code'];
+check($cycleReturn['remnant_qr_code']===$cycleQr&&$cycleRow['status']==='RETURNED_REMNANT'&&(float)$cycleRow['available_length_meters']===2.02&&(float)$cycleRow['unit_cost_landed_vnd']===30000.0,'returned remnant keeps QR, available length, and inherited unit cost');
+$resolvedCycle=$admin->remnant($cycleQr)['remnant'];$nextCycleFit=$admin->bestRemnant(1,'2.02')['remnant'];
+check($resolvedCycle['remnant_qr_code']===$cycleQr,'restocked remnant QR resolves after return');
+check((int)$nextCycleFit['id']===(int)$cycleIssue['wip_id'],'restocked remnant best fit expected '.$cycleIssue['wip_id'].' got '.var_export($nextCycleFit['id'],true));
+$reuseIssue=writeRequest($admin,'production_wip_advance',array('stock_item_id'=>1,'project_code'=>'E003-REUSE-1','engineer_user_id'=>5,'advance_length_meters'=>'1.00','parent_wip_id'=>$cycleIssue['wip_id'],'remnant_override_reason'=>'Known-cost remnant is staged at the line'));
+check((int)$db->query('SELECT parent_wip_id FROM tt_wip_materials WHERE id='.(int)$reuseIssue['wip_id'])->fetchColumn()===(int)$cycleIssue['wip_id']&&(float)$db->query('SELECT unit_cost_landed_vnd FROM tt_wip_materials WHERE id='.(int)$reuseIssue['wip_id'])->fetchColumn()===30000.0,'reissued WIP preserves QR remnant provenance and source unit cost');
+writeRequest($admin,'production_wip_return',array('wip_id'=>$reuseIssue['wip_id'],'returned_length_meters'=>'0','measurement_method'=>'MANUAL_TAPE'));
+$remainingCycle=(float)$db->query('SELECT available_length_meters FROM tt_wip_materials WHERE id='.(int)$cycleIssue['wip_id'])->fetchColumn();
+check($remainingCycle===1.02&&$admin->remnant($cycleQr)['remnant']['remnant_qr_code']===$cycleQr,'partially reused remnant keeps only its remaining balance and QR');
+$finalReuse=writeRequest($admin,'production_wip_advance',array('stock_item_id'=>1,'project_code'=>'E003-REUSE-2','engineer_user_id'=>5,'advance_length_meters'=>'1.02','parent_wip_id'=>$cycleIssue['wip_id']));
+writeRequest($admin,'production_wip_return',array('wip_id'=>$finalReuse['wip_id'],'returned_length_meters'=>'0','measurement_method'=>'MANUAL_TAPE'));
+$cycleTotal=(float)$db->query('SELECT SUM(consumed_cost_vnd+scrap_cost_vnd) FROM tt_wip_materials WHERE id IN('.(int)$cycleIssue['wip_id'].','.(int)$reuseIssue['wip_id'].','.(int)$finalReuse['wip_id'].')')->fetchColumn();
+check((float)$db->query('SELECT available_length_meters FROM tt_wip_materials WHERE id='.(int)$cycleIssue['wip_id'])->fetchColumn()===0.0&&round($cycleTotal,2)===90000.0,'full remnant reuse exhausts balance and conserves source value');
+fails(404,function()use($admin,$cycleQr){$admin->remnant($cycleQr);});
+check($admin->bestRemnant(1,'0.01')['remnant']['remnant_qr_code']!==$cycleQr,'exhausted remnant QR is excluded from best-fit results');
 
 echo 'PASS '.$count." domain assertions (SQLite smoke; MariaDB concurrency is a separate gate)\n";

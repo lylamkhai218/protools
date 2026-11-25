@@ -190,3 +190,10 @@
 - VERIFIED LOCAL: WIP cost projection keeps the new field visible only to ADMIN/ACCOUNTANT and reports known scrap value separately; 93 SQLite domain assertions cover unknown-cost NULLs and 2.00 m issued at 30,000 VND/m with 1.99 m scrapped.
 - UNVERIFIED: MariaDB concurrency/rounding, hosting schema migration, accountant-confirmed source costs and real scrap accounting policy. E003 remains open; no deployment, migration, or production write.
 - Verification count correction: final SQLite run passed 94 assertions after adding the accountant workbench scrap-cost projection check; 93 was the prior run.
+
+## Update 2026-11-25 - E003 test remnant restock, reissue, and exhausted QR lifecycle
+
+- VERIFIED LOCAL: a 3.00 m WIP at 30,000 VND/m returns 2.02 m, is reissued as 1.00 m and 1.02 m, and preserves the 90,000 VND source value across consumed WIP. Parent link, QR, remaining length, and inherited unit cost are asserted.
+- VERIFIED LOCAL: exhausted `RETURNED_REMNANT` QR resolves as 404 and is excluded from best-fit. UI labels zero-balance history as `Đã cấp hết` and excludes it from print and scanner candidates. Domain fixture passed 102 SQLite assertions; remnant UI contract passed 3; PHP/JS syntax and focused diff checks passed.
+- FIXTURE NOTE: older 2.00 m/2.01 m remnants correctly win shorter best-fit comparisons; the roundtrip uses 2.02 m to isolate the newly restocked candidate.
+- UNVERIFIED: MariaDB row locking/concurrency, real browser/label printing, hosting and physical inventory. E003 remains open; no deployment, migration, or production write.
