@@ -147,3 +147,9 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Mở rộng fixture disposable để hai actor/kết nối PHP đồng thời cấp 6,00 m từ cùng remnant 10,00 m. Kết quả phải có đúng một giao dịch thành công và một xung đột 409; remnant còn 4,00 m, một WIP con giữ `parent_wip_id` và giá vốn 30.000 đ/m, tồn nguồn giảm đúng một lần.
 - VERIFIED LOCAL: MariaDB 10.6.23; `tests/production_race.py` PASS cho migration bổ sung hai lần, 4 biên bảo toàn chiều dài, race cấp dao, race cấp WIP nguyên cuộn và race cấp remnant. Database chỉ là `protools_test_20261105` trong `scratch/mariadb-data`; server bind `127.0.0.1:33316` và đã dừng sau lượt chạy.
 - UNVERIFIED: khóa hàng/schema trên hosting, vai trò Office production, giá vốn thực từ Kế toán, browser/in tem và dữ liệu kho vật lý. E003 vẫn mở; không chạy production migration, ghi production hoặc deploy.
+
+## Cập nhật 2026-11-26 - F001 nhãn truy cập cho nút đóng dialog (local)
+
+- Thêm `aria-label="Đóng cửa sổ"` cho nút đóng dialog xác nhận thao tác và dialog tem QR; nút đóng scanner đã có nhãn này.
+- VERIFIED LOCAL: `tests/production_dialog_accessibility.mjs` -> PASS 20 assertions về role/modal/title, nhãn nút đóng, mở và khôi phục focus, Escape cleanup, backdrop, focus-visible và kích thước mobile; PHP lint, syntax workbench/scanner JS và `git diff --check` đạt.
+- F001 vẫn mở: chưa kiểm tra bàn phím/viewport trên browser và thiết bị thật, hồi quy Office theo vai trò hoặc camera thật. Không deploy, migration hay ghi production.
