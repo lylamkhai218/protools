@@ -5,6 +5,7 @@ import { webcrypto } from 'node:crypto';
 import { TextEncoder } from 'node:util';
 
 const source = await readFile(new URL('../public/office/production-recovery.js', import.meta.url), 'utf8');
+const workbenchSource = await readFile(new URL('../public/office/production-workbench.js', import.meta.url), 'utf8');
 const values = new Map();
 const storage = {
   getItem(key) { return values.has(key) ? values.get(key) : null; },
@@ -38,5 +39,19 @@ afterReload.clear(first.key);
 check(afterReload.getPending() === null && values.size === 0, 'confirmed result clears pending marker');
 const next = await afterReload.prepare('production_tool_checkout', { ...payload, drawing_code: 'DWG-02' }, 17);
 check(next.key !== first.key && !next.reused, 'new request gets a new key after resolution');
+
+let parsedUnauthorizedBody = false;
+const expiredSession = await afterReload.decodeResponse({ status: 401, async json() { parsedUnauthorizedBody = true; throw new Error('HTML login page'); } });
+check(expiredSession.kind === 'session' && !parsedUnauthorizedBody, '401 is classified before parsing a non-JSON body');
+const validResponse = await afterReload.decodeResponse({ status: 200, async json() { return { ok: true, value: 1 }; } });
+check(validResponse.kind === 'json' && validResponse.body.ok === true, 'valid API JSON body is preserved');
+const malformedResponse = await afterReload.decodeResponse({ status: 200, async json() { throw new Error('invalid JSON'); } });
+check(malformedResponse.kind === 'invalid' && malformedResponse.error instanceof Error, 'invalid JSON is classified without throwing');
+const scalarResponse = await afterReload.decodeResponse({ status: 200, async json() { return null; } });
+check(scalarResponse.kind === 'invalid', 'non-object API body is rejected');
+const sessionBranch = workbenchSource.indexOf("if(decoded.kind==='session')");
+const invalidBodyBranch = workbenchSource.indexOf("if(decoded.kind!=='json')");
+check(workbenchSource.includes('recovery.decodeResponse(response)'), 'workbench uses the tested response decoder');
+check(sessionBranch >= 0 && invalidBodyBranch > sessionBranch, 'expired-session handling runs before generic invalid-body handling');
 
 console.log(`PASS ${assertions} production recovery assertions`);

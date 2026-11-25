@@ -105,3 +105,10 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Modal scanner tĩnh khai báo role/ARIA đầy đủ. Thêm kiểm tra hồi quy cho HTML tĩnh/read-only, script và OCR asset cùng route, giới hạn duy nhất fetch ứng dụng là file WASM ZXing local, không có Office API/write endpoint, CSP chỉ cấp camera và responsive/focus CSS.
 - VERIFIED LOCAL: `node tests/isolated_scan_page.mjs` -> PASS 31 assertions; `node --check` bốn script scan; logo, ZXing WASM, Tesseract worker và ngôn ngữ `eng` tồn tại; `git diff --check` sạch.
 - T039 vẫn mở cho đến khi xem route/response header trong browser; không phát hành. T040/T041 và kiểm thử camera trên thiết bị thật vẫn mở. Không deploy, migration hoặc ghi production.
+
+## Cập nhật 2026-11-25 - D005 nhận diện 401 trước khi parse JSON (local)
+
+- Tách bắt lỗi fetch khỏi giải mã response. HTTP 401 được nhận ra trước `response.json()`, vì vậy trang vẫn chuyển về đăng nhập khi gateway/server trả body HTML hoặc JSON lỗi.
+- Body của response khác 401 không hợp lệ hoặc không phải object: thao tác đọc báo lỗi tải lại; thao tác ghi giữ idempotency marker ở trạng thái chưa xác nhận để đối chiếu, không báo thành công và không tự gửi lại.
+- VERIFIED LOCAL: `node tests/production_recovery.mjs` -> PASS 14 assertions gồm 401 body lỗi, JSON hợp lệ/sai dạng và thứ tự xử lý workbench; `node --check` workbench/recovery/test; domain SQLite -> PASS 85 assertions; `git diff --check` sạch.
+- D005 vẫn mở cho kiểm thử browser offline/online, mất phản hồi sau commit, reload, và hồi quy theo vai trò. Không deploy, migration hoặc ghi production.

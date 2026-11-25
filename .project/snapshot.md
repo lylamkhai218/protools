@@ -166,3 +166,8 @@
 - VERIFIED LOCAL: test page dialog has explicit modal semantics; regression checks assert static/read-only markup, same-route scripts/OCR assets, the sole app fetch is local ZXing WASM, no Office API/write endpoint, camera-only permission policy, CSP, focus and mobile CSS.
 - VERIFIED LOCAL: 31 Node assertions, four scan-script syntax checks, and existence of logo, barcode WASM, Tesseract worker and English model.
 - UNVERIFIED: browser route/response headers and on-device camera. T039 remains open; T040/T041 remain open. No deployment, migration, or production write.
+## Update 2026-11-25 - D005 classify expired sessions before JSON parsing
+
+- VERIFIED LOCAL: HTTP 401 is handled before parsing; malformed/non-object non-401 response bodies from writes keep the pending idempotency marker and report uncertainty. Reads show a reload error.
+- VERIFIED LOCAL: 14 recovery assertions (401 malformed body, valid/invalid JSON, workbench ordering), 85 SQLite domain assertions, JS syntax, and focused diff checks pass.
+- UNVERIFIED: browser offline/online and disconnect-after-commit flow, reload, role regression, hosting and production. D005 remains open; no deployment, migration, or production write.

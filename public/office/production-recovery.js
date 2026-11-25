@@ -83,5 +83,17 @@
     }
   }
 
-  window.TTVinaProductionRecovery = { prepare, getPending, clear };
+  async function decodeResponse(response) {
+    if (!response || Number(response.status) === 401) return { kind: 'session' };
+    if (typeof response.json !== 'function') return { kind: 'invalid' };
+    try {
+      const body = await response.json();
+      if (!body || typeof body !== 'object' || Array.isArray(body)) return { kind: 'invalid' };
+      return { kind: 'json', body };
+    } catch (error) {
+      return { kind: 'invalid', error };
+    }
+  }
+
+  window.TTVinaProductionRecovery = { prepare, getPending, clear, decodeResponse };
 })();

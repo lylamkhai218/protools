@@ -41,20 +41,26 @@
       catch(error){if(error.code==='UNRESOLVED_WRITE')syncConnectionState();throw error;}
       setConnectionState('sending','Đang gửi thao tác. Chờ xác nhận trước khi gửi thao tác khác.');
     }
-    let response,result;
+    let response;
     try{
       response=await fetch(`/office/api.php?${new URLSearchParams({action,...parameters})}`,isWrite?{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':prepared.key},body:JSON.stringify(payload)}:{});
-      result=await response.json();
     }catch(error){
       if(isWrite)setConnectionState('uncertain',pendingMessage(prepared.persisted));
       else setConnectionState(typeof navigator!=='undefined'&&!navigator.onLine?'offline':'error','Không nhận được dữ liệu từ máy chủ. Kiểm tra kết nối rồi bấm “Tải lại”.');
       throw new Error(isWrite?'Không nhận được xác nhận từ máy chủ. Giữ nguyên dữ liệu và dùng đúng thao tác đó để thử lại an toàn.':(error.message||'Không tải được dữ liệu.'));
     }
-    if(response.status===401){
+    const decoded=await recovery.decodeResponse(response);
+    if(decoded.kind==='session'){
       if(isWrite)recovery.clear(prepared.key);
       setConnectionState('session','Phiên làm việc đã hết hạn. Đang chuyển về đăng nhập.');
       await TTVinaScanner.stop();location.assign('/office/');throw new Error('Phiên đã hết hạn. Đăng nhập lại.');
     }
+    if(decoded.kind!=='json'){
+      if(isWrite){setConnectionState('uncertain',pendingMessage(prepared.persisted));throw new Error('Máy chủ trả phản hồi không đọc được. '+pendingMessage(prepared.persisted));}
+      setConnectionState('error','Máy chủ trả phản hồi không đọc được. Bấm “Tải lại” để thử lại.');
+      throw new Error('Phản hồi từ máy chủ không hợp lệ.');
+    }
+    const result=decoded.body;
     if(isWrite&&response.status>=500){setConnectionState('uncertain',pendingMessage(prepared.persisted));throw new Error((result.error||'Máy chủ chưa xác nhận thao tác.')+' '+pendingMessage(prepared.persisted));}
     if(!result.ok){
       if(isWrite)recovery.clear(prepared.key);
