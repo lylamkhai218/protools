@@ -93,3 +93,9 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Nâng control và nút thao tác trong bảng lên vùng chạm tối thiểu 48px theo design system; modal cuộn được, giới hạn theo `92dvh`, padding co lại trên mobile.
 - VERIFIED LOCAL: JS syntax cho workbench/scanner; PHP lint cho trang; bộ domain SQLite 85 assertions; recovery 8 assertions; kiểm tra contract tĩnh của ba dialog, focus/dismissal hooks và CSS; `git diff --check` sạch.
 - F001 vẫn mở: chưa chạy kiểm thử bàn phím và viewport trên trình duyệt/điện thoại thực, chưa chạy hồi quy Office cũ theo vai trò, và chưa đánh giá camera trên thiết bị. Không deploy, migration hoặc ghi production.
+
+## Cập nhật 2026-11-25 - D001 kiểm tra khớp mã OCR chính xác (local, chưa nghiệm thu camera)
+
+- Tách quy tắc tìm mã OCR thành hàm thuần dùng lại trong scanner: chỉ so khớp phân biệt hoa/thường theo ranh giới token, escape ký tự regex, bỏ qua mã rỗng/mục catalog sai kiểu và trả tất cả mục trùng để luồng hiện tại từ chối trường hợp mơ hồ.
+- VERIFIED LOCAL: `node tests/tool_scanner_match.mjs` -> PASS 11 assertions; `node --check public/office/tool-scanner.js`; `git diff --check` sạch.
+- D001 vẫn mở: chưa kiểm thử quyền camera, dừng camera khi chuyển app, khởi tạo/hủy worker và độ chính xác OCR trên Android/iPhone hoặc ca đêm. Không deploy, migration hay ghi production.

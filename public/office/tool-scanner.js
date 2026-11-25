@@ -4,6 +4,14 @@ window.TTVinaScanner = (() => {
   const dialog = () => document.getElementById('scanner-dialog');
   const status = text => { document.getElementById('scan-status').textContent = text; };
   const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function exactMatches(text, tools) {
+    if (typeof text !== 'string' || !Array.isArray(tools)) return [];
+    return tools.filter(tool => {
+      const code = tool && typeof tool.tool_code === 'string' ? tool.tool_code : '';
+      if (!code) return false;
+      return new RegExp(`(^|[^A-Za-z0-9_./-])${escape(code)}($|[^A-Za-z0-9_./-])`).test(text);
+    });
+  }
   async function stop() {
     generation++;
     clearTimeout(timer);
@@ -49,7 +57,7 @@ window.TTVinaScanner = (() => {
           const result = await worker.recognize(canvas);
           if (session !== generation) return;
           const text = result.data.text;
-          const matches = tools.filter(t => new RegExp(`(^|[^A-Za-z0-9_./-])${escape(t.tool_code)}($|[^A-Za-z0-9_./-])`).test(text));
+          const matches = exactMatches(text, tools);
           if (matches.length === 1) {
             const code = matches[0].tool_code;
             hits = code === previous ? hits + 1 : 1; previous = code;
@@ -85,5 +93,5 @@ window.TTVinaScanner = (() => {
   });
   window.addEventListener('pagehide', stop);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-  return { open, stop };
+  return { open, stop, exactMatches };
 })();

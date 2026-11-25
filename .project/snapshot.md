@@ -156,3 +156,8 @@
 - VERIFIED LOCAL: form controls/action buttons meet 48px touch target; dialogs use scroll containment and 92dvh sizing on mobile.
 - VERIFIED LOCAL: PHP page lint, workbench/scanner JS syntax, 85 SQLite domain assertions, 8 recovery assertions, static dialog/UI contract checks, focused diff whitespace check.
 - UNVERIFIED: real browser/mobile keyboard interactions, role-based legacy Office regression, and physical camera behavior. F001 remains open; no deploy, migration, or production write.
+## Update 2026-11-25 - D001 exact OCR matching guard (local only)
+
+- VERIFIED LOCAL: scanner exact-match logic is a pure helper; it rejects empty/malformed catalog entries, escapes regex characters, preserves exact token boundaries/case, and leaves duplicate-code results ambiguous for fail-closed handling.
+- VERIFIED LOCAL: 11 Node assertions and scanner syntax check pass; focused diff whitespace check clean.
+- UNVERIFIED: browser camera permission/lifecycle and OCR accuracy on a real Android/iPhone device or night shift. D001 remains open; no deploy, migration, or production write.
