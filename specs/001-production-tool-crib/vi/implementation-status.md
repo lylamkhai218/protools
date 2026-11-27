@@ -165,3 +165,9 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Bổ sung vòng focus bàn phím cho modal Office đang mở trên cùng theo `z-index`. `Tab` ở control cuối quay về control đầu, `Shift+Tab` ở control đầu quay về cuối; nếu focus ra ngoài thì đưa vào modal theo hướng phím. Control disabled, ẩn, `aria-hidden` và không tabbable không lọt vào danh sách focus.
 - VERIFIED LOCAL: `tests/office_modal_focus.mjs` -> PASS 19 assertions chạy trực tiếp helper trích từ source; hợp đồng 3 modal báo giá/nhập/xuất -> PASS 24; hợp đồng dialog production -> PASS 20; PHP lint và `git diff --check` đạt.
 - F001 vẫn mở: chưa thao tác keyboard thật trên browser, chưa đo viewport/mobile và chưa chạy hồi quy role thật. Không deploy, migration hay ghi production.
+
+## Cập nhật 2026-11-27 - F001 kiểm tra bàn phím trên fixture browser local
+
+- Dựng fixture tạm trong `scratch/f001-modal-focus-fixture.html`: dùng CSS block, focus helper và key listener trích từ `public/office/index.php`; markup/modal opener là fixture riêng. Không có đăng nhập, session, API, DB hoặc production access.
+- VERIFIED LOCAL BROWSER (Thorium desktop fixture): `Shift+Tab` từ close control đầu vòng đến control cuối; `Tab` từ control cuối vòng về close control đầu; focus ring vẫn nhìn thấy.
+- UNVERIFIED: đây chưa phải trang Office chạy thật; chưa thử modal lồng nhau, Escape/backdrop trong browser, viewport 375 px/landscape hoặc hồi quy role. F001 vẫn mở; không deploy, migration hay ghi production.
