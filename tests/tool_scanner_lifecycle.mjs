@@ -91,6 +91,40 @@ function check(condition, message) { assert.ok(condition, message); assertions++
   check(harness.focusCounts.trigger === 1, 'close restores focus to the invoking control');
 }
 
+// Permission denial leaves a useful message in the scanner dialog and starts no worker.
+{
+  let workerStarts = 0;
+  const denied = new Error('Permission denied');
+  denied.name = 'NotAllowedError';
+  const harness = createHarness({
+    getUserMedia: async () => { throw denied; },
+    createWorker: async () => { workerStarts++; return { terminate: async () => {} }; }
+  });
+  await harness.scanner.open(() => {}, [{ tool_code: 'TOOL-01' }]);
+  check(harness.dialog.open && /Chưa có quyền camera/.test(harness.elements['scan-status'].textContent), 'permission denial remains visible with recovery guidance');
+  check(workerStarts === 0 && harness.video.srcObject === null, 'permission denial does not start OCR or retain a stream');
+}
+
+// Closing while OCR worker initialization is pending terminates the late worker.
+{
+  const workerGate = deferred(), workerStarted = deferred();
+  let trackStops = 0, workerStops = 0, workerStarts = 0;
+  const track = { stop() { trackStops++; }, addEventListener() {}, removeEventListener() {} };
+  const media = { getTracks: () => [track], getVideoTracks: () => [track] };
+  const worker = { async terminate() { workerStops++; } };
+  const harness = createHarness({
+    getUserMedia: async () => media,
+    createWorker: () => { workerStarts++; workerStarted.resolve(); return workerGate.promise; }
+  });
+  const opening = harness.scanner.open(() => {}, [{ tool_code: 'TOOL-01' }]);
+  await workerStarted.promise;
+  await harness.scanner.stop();
+  workerGate.resolve(worker);
+  await opening;
+  check(workerStarts === 1 && workerStops === 1, 'cancelled startup terminates the late OCR worker');
+  check(trackStops === 1 && harness.video.srcObject === null && !harness.dialog.open, 'cancel during worker startup releases camera and closes dialog');
+}
+
 // Closing while video.play() is pending must not initialize an OCR worker afterward.
 {
   const play = deferred(), playStarted = deferred();

@@ -199,3 +199,9 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Nếu scanner bị đóng trong khi `video.play()` còn chờ, không khởi tạo OCR worker sau đó. Khi track camera kết thúc ngoài dự kiến, scanner đóng, dừng stream/worker, bỏ polling và phát thông báo lỗi cho workbench; callback cấp dao không được chạy.
 - VERIFIED LOCAL: `node tests/tool_scanner_lifecycle.mjs` -> PASS 16 assertions; exact OCR match -> PASS 11; isolated scan page contract -> PASS 31; JS syntax và `git diff --check` đạt.
 - UNVERIFIED: chưa thử quyền/camera, camera bị ngắt, thiết bị Android/iPhone hoặc ca đêm thật. D001 vẫn mở. Không deploy, migration hoặc ghi production.
+
+## Cập nhật 2026-11-27 - D001 kiểm thử từ chối quyền và hủy khi worker đang khởi tạo (local)
+
+- Bổ sung regression cho quyền camera bị từ chối và đóng scanner khi `Tesseract.createWorker()` còn chờ. Kiểm tra thông báo hướng dẫn còn hiện, worker đến muộn bị terminate và camera được giải phóng.
+- VERIFIED LOCAL: `node tests/tool_scanner_lifecycle.mjs` -> PASS 20 assertions; scanner/test JS syntax và focused `git diff --check` đạt.
+- UNVERIFIED: permission prompt và lifecycle camera trên Android/iPhone thật, tem thật và ca đêm. D001 vẫn mở. Không deploy, migration hoặc ghi production.
