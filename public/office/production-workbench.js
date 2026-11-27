@@ -299,7 +299,7 @@
       try{const p=Object.fromEntries(new FormData(form));
         if(scan){if(scan.code!==p.tool_code||scan.drawing!==p.drawing_code.trim()||Date.now()>=scan.expires)throw new Error('Phiên quét không còn khớp. Quét lại tem.');p.scan_token=scan.token;}
         const result=await api(state.role==='CNC'?'production_self_checkout':'production_tool_checkout',p);
-        notice(result.message);scan=null;form.elements.tool_code.value='';await load();
+        notice(result.message);scan=null;form.elements.tool_code.value='';form.elements.manual_reason.value='';await load();
       }catch(error){notice(error.message,true);}finally{button.disabled=false;}
     };
     document.getElementById('wip-form').onsubmit=async event=>{event.preventDefault();const form=event.target,button=form.querySelector('button');button.disabled=true;try{await api('production_wip_advance',Object.fromEntries(new FormData(form)));notice('Đã ghi nhận cấp vật tư.');await load();}catch(e){notice(e.message,true);}finally{button.disabled=false;}};

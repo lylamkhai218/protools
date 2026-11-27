@@ -187,3 +187,9 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Ba luồng mở báo giá/nhập/xuất ghi lại control đang focus trước khi mở modal gốc. Khi đóng, `closeModals()` ẩn overlay rồi khôi phục focus nếu opener còn trong DOM; không thay opener gốc khi mở modal lồng và bỏ qua opener đã bị gỡ hoặc `document.body`.
 - VERIFIED LOCAL: `tests/office_modal_focus.mjs` -> PASS 25 assertions; `tests/office_core_modal_contract.mjs` -> PASS 30; `tests/production_dialog_accessibility.mjs` -> PASS 20. Fixture browser dùng đúng helper capture/restore và close handler từ `public/office/index.php`: `Escape` trong modal lồng trả focus về `open-quotation`; backdrop trả focus về `open-receipt`.
 - UNVERIFIED: PHP lint không chạy được vì `php` không có trong PATH; chưa hồi quy trên Office thật theo vai trò hoặc thiết bị thật. F001 vẫn mở. Không deploy, migration hoặc ghi production.
+
+## Cập nhật 2026-11-27 - D005 xóa lý do ngoại lệ sau khi cấp dao được xác nhận (local)
+
+- Sau khi API xác nhận cấp dao thành công, xóa mã dao và lý do nhập ngoại lệ khỏi form. Nếu request lỗi hoặc chưa rõ kết quả, form vẫn giữ nguyên để đối chiếu/gửi lại đúng payload; lần nhập ngoại lệ tiếp theo vẫn bắt buộc nhập lý do mới.
+- VERIFIED LOCAL: `node tests/production_recovery.mjs` -> PASS 16 assertions, gồm kiểm tra lý do chỉ bị xóa sau xác nhận và chế độ nhập tay tiếp tục yêu cầu lý do; `node --check` workbench/test và `git diff --check` đạt.
+- UNVERIFIED: chưa kiểm tra browser với offline/online và phản hồi mất sau commit, chưa hồi quy Office theo vai trò/thiết bị thật. D005 vẫn mở. Không deploy, migration hoặc ghi production.

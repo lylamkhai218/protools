@@ -53,5 +53,14 @@ const sessionBranch = workbenchSource.indexOf("if(decoded.kind==='session')");
 const invalidBodyBranch = workbenchSource.indexOf("if(decoded.kind!=='json')");
 check(workbenchSource.includes('recovery.decodeResponse(response)'), 'workbench uses the tested response decoder');
 check(sessionBranch >= 0 && invalidBodyBranch > sessionBranch, 'expired-session handling runs before generic invalid-body handling');
+const checkoutStart = workbenchSource.indexOf("document.getElementById('issue-form').onsubmit=");
+const checkoutEnd = workbenchSource.indexOf("document.getElementById('wip-form').onsubmit=", checkoutStart);
+const checkoutHandler = workbenchSource.slice(checkoutStart, checkoutEnd);
+const confirmedCheckout = checkoutHandler.indexOf('const result=await api(');
+const clearReason = checkoutHandler.indexOf("form.elements.manual_reason.value='';", confirmedCheckout);
+check(confirmedCheckout >= 0 && clearReason > confirmedCheckout, 'manual exception reason is cleared only after checkout confirmation');
+const manualEntryStart = workbenchSource.indexOf("document.getElementById('manual-entry').onclick=");
+const manualEntryEnd = workbenchSource.indexOf("document.getElementById('issue-form').onsubmit=", manualEntryStart);
+check(workbenchSource.slice(manualEntryStart, manualEntryEnd).includes('form.elements.manual_reason.required=true'), 'manual exception still requires a reason for the next checkout');
 
 console.log(`PASS ${assertions} production recovery assertions`);
