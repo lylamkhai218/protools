@@ -10,7 +10,7 @@ function deferred() {
   return { promise, resolve };
 }
 
-function createHarness({ getUserMedia, createWorker, context = { drawImage() {} } }) {
+function createHarness({ getUserMedia, createWorker, context = { drawImage() {} }, playVideo = async () => {} }) {
   let timerId = 0;
   const timers = new Set();
   const focusCounts = { trigger: 0, capture: 0 };
@@ -27,7 +27,7 @@ function createHarness({ getUserMedia, createWorker, context = { drawImage() {} 
     videoWidth: 640,
     videoHeight: 480,
     parentElement: { style: {} },
-    play: async () => {},
+    play: playVideo,
   };
   const elements = {
     'scanner-dialog': dialog,
@@ -47,7 +47,8 @@ function createHarness({ getUserMedia, createWorker, context = { drawImage() {} 
     }
   };
   const workerFactory = { createWorker };
-  const window = { Tesseract: workerFactory, addEventListener() {}, dispatchEvent() {} };
+  const events = [];
+  const window = { Tesseract: workerFactory, addEventListener() {}, dispatchEvent(event) { events.push(event); } };
   const mediaDevices = { getUserMedia };
   runInNewContext(source, {
     window,
@@ -61,9 +62,9 @@ function createHarness({ getUserMedia, createWorker, context = { drawImage() {} 
     RegExp,
     Error,
     Uint8Array,
-    CustomEvent: class CustomEvent {}
+    CustomEvent: class CustomEvent { constructor(type, options = {}) { this.type = type; this.detail = options.detail; } }
   });
-  return { scanner: window.TTVinaScanner, dialog, video, elements, timers, focusCounts };
+  return { scanner: window.TTVinaScanner, dialog, video, elements, timers, focusCounts, events };
 }
 
 let assertions = 0;
@@ -88,6 +89,56 @@ function check(condition, message) { assert.ok(condition, message); assertions++
   check(!harness.dialog.open && trackStops === 1, 'late permission result has its media track stopped');
   check(workerStarts === 0 && callbacks === 0 && harness.video.srcObject === null, 'cancelled permission flow never starts OCR or invokes callback');
   check(harness.focusCounts.trigger === 1, 'close restores focus to the invoking control');
+}
+
+// Closing while video.play() is pending must not initialize an OCR worker afterward.
+{
+  const play = deferred(), playStarted = deferred();
+  let trackStops = 0, workerStarts = 0;
+  const track = { stop() { trackStops++; }, addEventListener() {}, removeEventListener() {} };
+  const media = { getTracks: () => [track], getVideoTracks: () => [track] };
+  const harness = createHarness({
+    getUserMedia: async () => media,
+    playVideo: () => { playStarted.resolve(); return play.promise; },
+    createWorker: async () => { workerStarts++; return { terminate: async () => {} }; }
+  });
+  const opening = harness.scanner.open(() => {}, [{ tool_code: 'TOOL-01' }]);
+  await playStarted.promise;
+  await harness.scanner.stop();
+  play.resolve();
+  await opening;
+  check(workerStarts === 0, 'cancelled video startup does not initialize OCR worker');
+  check(trackStops === 1 && harness.video.srcObject === null && !harness.dialog.open, 'cancel during video startup releases camera and closes dialog');
+}
+
+// A camera track ending during OCR closes the scanner and reports a recoverable error.
+{
+  const recognition = deferred();
+  let trackStops = 0, workerStops = 0, endedHandler = null;
+  let recognitionStarted;
+  const started = new Promise(resolve => { recognitionStarted = resolve; });
+  const track = {
+    stop() { trackStops++; },
+    addEventListener(type, listener) { if (type === 'ended') endedHandler = listener; },
+    removeEventListener(type, listener) { if (type === 'ended' && endedHandler === listener) endedHandler = null; }
+  };
+  const media = { getTracks: () => [track], getVideoTracks: () => [track] };
+  const worker = {
+    recognize() { recognitionStarted(); return recognition.promise; },
+    async terminate() { workerStops++; }
+  };
+  const harness = createHarness({ getUserMedia: async () => media, createWorker: async () => worker });
+  const opening = harness.scanner.open(() => {}, [{ tool_code: 'TOOL-01' }]);
+  await started;
+  await opening;
+  check(typeof endedHandler === 'function', 'scanner observes camera track termination');
+  await endedHandler();
+  recognition.resolve({ data: { text: 'TOOL-01' } });
+  await Promise.resolve();
+  await Promise.resolve();
+  check(trackStops === 1 && workerStops === 1 && harness.video.srcObject === null, 'camera disconnection releases camera and OCR worker');
+  check(!harness.dialog.open && harness.timers.size === 0, 'camera disconnection closes dialog and stops OCR polling');
+  check(harness.events.some(event => event.type === 'production-scan-error' && /Camera đã bị ngắt/.test(event.detail)), 'camera disconnection emits a workbench error event');
 }
 
 // Closing during OCR terminates the worker and suppresses its late recognition result.

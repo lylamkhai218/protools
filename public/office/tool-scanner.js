@@ -1,6 +1,6 @@
 /* Local-only OCR. No fuzzy matching and no inventory writes from recognition. */
 window.TTVinaScanner = (() => {
-  let stream, worker, timer, busy = false, generation = 0, previous = '', hits = 0, done, opener;
+  let stream, worker, videoTrack, videoTrackEnded, timer, busy = false, generation = 0, previous = '', hits = 0, done, opener;
   const dialog = () => document.getElementById('scanner-dialog');
   const status = text => { document.getElementById('scan-status').textContent = text; };
   const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -14,6 +14,8 @@ window.TTVinaScanner = (() => {
   }
   async function releaseResources() {
     clearTimeout(timer);
+    if (videoTrack && videoTrackEnded) videoTrack.removeEventListener('ended', videoTrackEnded);
+    videoTrack = null; videoTrackEnded = null;
     if (stream) stream.getTracks().forEach(track => track.stop());
     stream = null;
     const old = worker; worker = null;
@@ -41,8 +43,18 @@ window.TTVinaScanner = (() => {
       const media = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
       if (session !== generation) { media.getTracks().forEach(t => t.stop()); return; }
       stream = media;
+      videoTrack = media.getVideoTracks?.()[0] || null;
+      if (videoTrack) {
+        videoTrackEnded = async () => {
+          if (session !== generation) return;
+          await stop();
+          window.dispatchEvent(new CustomEvent('production-scan-error', { detail: 'Camera đã bị ngắt. Mở lại máy quét trước khi tiếp tục.' }));
+        };
+        videoTrack.addEventListener('ended', videoTrackEnded, { once: true });
+      }
       const video = document.getElementById('scan-video'); video.srcObject = stream;
       await video.play();
+      if (session !== generation) return;
       if (video.videoWidth) video.parentElement.style.aspectRatio = `${video.videoWidth}/${video.videoHeight}`;
       const instance = await Tesseract.createWorker('eng', 1, { workerPath: '/office/vendor/ocr/worker.min.js', corePath: '/office/vendor/ocr/', langPath: '/office/vendor/ocr/', workerBlobURL: false, gzip: true });
       if (session !== generation) { await instance.terminate(); return; }

@@ -193,3 +193,9 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Sau khi API xác nhận cấp dao thành công, xóa mã dao và lý do nhập ngoại lệ khỏi form. Nếu request lỗi hoặc chưa rõ kết quả, form vẫn giữ nguyên để đối chiếu/gửi lại đúng payload; lần nhập ngoại lệ tiếp theo vẫn bắt buộc nhập lý do mới.
 - VERIFIED LOCAL: `node tests/production_recovery.mjs` -> PASS 16 assertions, gồm kiểm tra lý do chỉ bị xóa sau xác nhận và chế độ nhập tay tiếp tục yêu cầu lý do; `node --check` workbench/test và `git diff --check` đạt.
 - UNVERIFIED: chưa kiểm tra browser với offline/online và phản hồi mất sau commit, chưa hồi quy Office theo vai trò/thiết bị thật. D005 vẫn mở. Không deploy, migration hoặc ghi production.
+
+## Cập nhật 2026-11-27 - D001 xử lý camera ngắt và hủy lúc video đang mở (local)
+
+- Nếu scanner bị đóng trong khi `video.play()` còn chờ, không khởi tạo OCR worker sau đó. Khi track camera kết thúc ngoài dự kiến, scanner đóng, dừng stream/worker, bỏ polling và phát thông báo lỗi cho workbench; callback cấp dao không được chạy.
+- VERIFIED LOCAL: `node tests/tool_scanner_lifecycle.mjs` -> PASS 16 assertions; exact OCR match -> PASS 11; isolated scan page contract -> PASS 31; JS syntax và `git diff --check` đạt.
+- UNVERIFIED: chưa thử quyền/camera, camera bị ngắt, thiết bị Android/iPhone hoặc ca đêm thật. D001 vẫn mở. Không deploy, migration hoặc ghi production.
