@@ -171,3 +171,13 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Dựng fixture tạm trong `scratch/f001-modal-focus-fixture.html`: dùng CSS block, focus helper và key listener trích từ `public/office/index.php`; markup/modal opener là fixture riêng. Không có đăng nhập, session, API, DB hoặc production access.
 - VERIFIED LOCAL BROWSER (Thorium desktop fixture): `Shift+Tab` từ close control đầu vòng đến control cuối; `Tab` từ control cuối vòng về close control đầu; focus ring vẫn nhìn thấy.
 - UNVERIFIED: đây chưa phải trang Office chạy thật; chưa thử modal lồng nhau, Escape/backdrop trong browser, viewport 375 px/landscape hoặc hồi quy role. F001 vẫn mở; không deploy, migration hay ghi production.
+
+## Cập nhật 2026-11-27 - F001 xác minh modal lồng và hành vi đóng trên fixture browser
+
+- Tiếp tục fixture local chỉ dùng CSS, focus helper, key listener và backdrop listener trích từ `public/office/index.php`; markup/opener là riêng cho fixture. Không đăng nhập, không session/API/DB, không gọi Office và không truy cập production.
+- VERIFIED LOCAL BROWSER (Thorium, desktop): mở báo giá tự focus `#add-sku`; mở modal nhập lồng tự focus `#rcpt-sku`; `Shift+Tab` từ control đầu quay về cuối và `Tab` từ control cuối quay về đầu trong modal trên cùng; focus ring nhìn thấy. `Escape` đóng cả modal nhập lồng và báo giá; nhấp vùng backdrop ngoài `.modal-card` đóng overlay (`active=0`).
+- UNVERIFIED: viewport 375 px/landscape, Office thật với hồi quy theo vai trò, thiết bị di động và camera thật. F001 vẫn mở. Không deploy, migration hoặc ghi production.
+## Cập nhật 2026-11-27 - F001 bổ sung responsive viewport emulation
+
+- VERIFIED LOCAL BROWSER (fixture, DevTools Responsive): ở 375x812 portrait, modal báo giá và modal nhập lồng hiển thị trong khung chiều rộng; ở 844x390 landscape, modal nhập lồng cùng các nút thao tác vẫn nằm trong viewport. Không thấy nội dung bị cắt ngang trong hai ảnh kiểm tra.
+- Đây là emulation trên fixture local, không phải nghiệm thu Office production hoặc điện thoại thật. Các hồi quy theo vai trò, Safari/iPhone, Android và camera vẫn chưa xác minh; F001 tiếp tục mở.
