@@ -64,4 +64,44 @@ escapeEvent.key = 'Escape';
 assert.equal(trap(escapeEvent, modal, [first], first), false);
 assert.equal(escapeEvent.prevented, false, 'Escape remains available to the modal close handler');
 assert.equal(trap(tabEvent(), null, [first], first), false);
-console.log('PASS 19 Office modal Tab-focus assertions');
+
+const returnFocusSource = source.match(/let officeModalReturnFocus = null;[\s\S]*?function restoreOfficeModalReturnFocus\(\)\s*\{[\s\S]*?\n\}/)?.[0];
+assert.ok(returnFocusSource, 'production modal focus-return helpers exist');
+
+const originalOpener = control('original-opener');
+originalOpener.isConnected = true;
+const nestedOpener = control('nested-opener');
+nestedOpener.isConnected = true;
+const focusContext = {
+  document: { activeElement: originalOpener },
+  getTopmostActiveOfficeModal() { return null; },
+};
+const returnFocus = vm.runInNewContext(`${returnFocusSource}\n({ rememberOfficeModalReturnFocus, restoreOfficeModalReturnFocus })`, focusContext);
+returnFocus.rememberOfficeModalReturnFocus();
+focusContext.document.activeElement = nestedOpener;
+focusContext.getTopmostActiveOfficeModal = () => ({ id: 'nested-modal' });
+returnFocus.rememberOfficeModalReturnFocus();
+returnFocus.restoreOfficeModalReturnFocus();
+assert.equal(originalOpener.focused, true, 'closing nested dialogs restores focus to the original opener');
+assert.equal(nestedOpener.focused, false, 'nested dialog opener does not replace the original target');
+
+focusContext.getTopmostActiveOfficeModal = () => null;
+returnFocus.rememberOfficeModalReturnFocus();
+returnFocus.restoreOfficeModalReturnFocus();
+assert.equal(nestedOpener.focused, true, 'a later modal cycle captures a fresh opener');
+
+const removedOpener = control('removed-opener');
+removedOpener.isConnected = false;
+focusContext.document.activeElement = removedOpener;
+returnFocus.rememberOfficeModalReturnFocus();
+returnFocus.restoreOfficeModalReturnFocus();
+assert.equal(removedOpener.focused, false, 'a detached opener is not focused');
+
+const bodyOpener = control('body');
+bodyOpener.isConnected = true;
+focusContext.document.body = bodyOpener;
+focusContext.document.activeElement = bodyOpener;
+returnFocus.rememberOfficeModalReturnFocus();
+returnFocus.restoreOfficeModalReturnFocus();
+assert.equal(bodyOpener.focused, false, 'document body is not treated as an actionable opener');
+console.log('PASS 25 Office modal Tab-focus and focus-return assertions');

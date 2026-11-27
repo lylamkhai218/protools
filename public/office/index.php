@@ -6824,6 +6824,8 @@ function openQuotationModal() {
 
   calcQuoteTotals();
 
+  rememberOfficeModalReturnFocus();
+
   if (cachedCustomers.length === 0) {
 
     loadCustomers();
@@ -7748,6 +7750,41 @@ function closeModals() {
 
   document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
 
+  restoreOfficeModalReturnFocus();
+
+}
+
+
+
+let officeModalReturnFocus = null;
+
+function rememberOfficeModalReturnFocus() {
+
+  if (officeModalReturnFocus || getTopmostActiveOfficeModal()) return;
+
+  const activeElement = document.activeElement;
+
+  if (activeElement && activeElement !== document.body && activeElement.isConnected && typeof activeElement.focus === 'function') {
+
+    officeModalReturnFocus = activeElement;
+
+  }
+
+}
+
+
+
+function restoreOfficeModalReturnFocus() {
+
+  const returnFocus = officeModalReturnFocus;
+  officeModalReturnFocus = null;
+
+  if (returnFocus && returnFocus.isConnected && typeof returnFocus.focus === 'function') {
+
+    returnFocus.focus();
+
+  }
+
 }
 
 
@@ -7865,6 +7902,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function openReceiptModal() {
 
+  rememberOfficeModalReturnFocus();
+
   document.getElementById('modal-receipt').classList.add('active');
 
   setTimeout(() => { const el = document.getElementById('rcpt-sku'); if (el) el.focus(); }, 100);
@@ -7874,6 +7913,8 @@ function openReceiptModal() {
 
 
 function openDeliveryModal() {
+
+  rememberOfficeModalReturnFocus();
 
   document.getElementById('modal-delivery').classList.add('active');
 

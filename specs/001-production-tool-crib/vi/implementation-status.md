@@ -181,3 +181,9 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 
 - VERIFIED LOCAL BROWSER (fixture, DevTools Responsive): ở 375x812 portrait, modal báo giá và modal nhập lồng hiển thị trong khung chiều rộng; ở 844x390 landscape, modal nhập lồng cùng các nút thao tác vẫn nằm trong viewport. Không thấy nội dung bị cắt ngang trong hai ảnh kiểm tra.
 - Đây là emulation trên fixture local, không phải nghiệm thu Office production hoặc điện thoại thật. Các hồi quy theo vai trò, Safari/iPhone, Android và camera vẫn chưa xác minh; F001 tiếp tục mở.
+
+## Cập nhật 2026-11-27 - F001 trả focus về nút mở modal (local)
+
+- Ba luồng mở báo giá/nhập/xuất ghi lại control đang focus trước khi mở modal gốc. Khi đóng, `closeModals()` ẩn overlay rồi khôi phục focus nếu opener còn trong DOM; không thay opener gốc khi mở modal lồng và bỏ qua opener đã bị gỡ hoặc `document.body`.
+- VERIFIED LOCAL: `tests/office_modal_focus.mjs` -> PASS 25 assertions; `tests/office_core_modal_contract.mjs` -> PASS 30; `tests/production_dialog_accessibility.mjs` -> PASS 20. Fixture browser dùng đúng helper capture/restore và close handler từ `public/office/index.php`: `Escape` trong modal lồng trả focus về `open-quotation`; backdrop trả focus về `open-receipt`.
+- UNVERIFIED: PHP lint không chạy được vì `php` không có trong PATH; chưa hồi quy trên Office thật theo vai trò hoặc thiết bị thật. F001 vẫn mở. Không deploy, migration hoặc ghi production.

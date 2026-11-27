@@ -27,6 +27,7 @@ for (const modal of modals) {
 
   const functionSource = source.match(new RegExp(`function ${modal.opener}\\([^)]*\\)\\s*\\{([\\s\\S]*?)\\n\\}`))?.[1] || '';
   check(functionSource.includes(`document.getElementById('${modal.id}').classList.add('active')`), `${modal.opener} opens ${modal.id}`);
+  check(functionSource.includes('rememberOfficeModalReturnFocus();'), `${modal.opener} records the original focus target`);
   check(functionSource.includes(`document.getElementById('${modal.focus}')`) && functionSource.includes('el.focus()'), `${modal.opener} focuses ${modal.focus}`);
 }
 
@@ -36,5 +37,8 @@ check(/function getOfficeModalFocusableElements\(modal\)[\s\S]*?element\.tabInde
 check(/function getTopmostActiveOfficeModal\(\)[\s\S]*?\.modal-overlay\.active[\s\S]*?candidateLayer\s*>?=\s*topLayer/.test(source), 'nested modal focus is assigned by stacking order');
 check(/overlay\.addEventListener\('click',[\s\S]*?e\.target\s*===\s*overlay[\s\S]*?closeModals\(\)/.test(source), 'backdrop click closes Office modals');
 check(/function closeModals\(\)[\s\S]*?querySelectorAll\('\.modal-overlay'\)[\s\S]*?classList\.remove\('active'\)/.test(source), 'close handler deactivates modal overlays');
+check(/function closeModals\(\)[\s\S]*?restoreOfficeModalReturnFocus\(\)/.test(source), 'close handler restores focus after hiding modal overlays');
+check(/function rememberOfficeModalReturnFocus\(\)[\s\S]*?getTopmostActiveOfficeModal\(\)[\s\S]*?document\.activeElement/.test(source), 'nested dialogs preserve the original opener');
+check(/function restoreOfficeModalReturnFocus\(\)[\s\S]*?returnFocus\.isConnected[\s\S]*?returnFocus\.focus\(\)/.test(source), 'focus restoration skips disconnected openers');
 
 console.log(`PASS ${assertions} Office quotation, receipt, and delivery modal assertions`);
