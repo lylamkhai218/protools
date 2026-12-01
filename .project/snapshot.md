@@ -675,3 +675,18 @@
   - `.project/decisions/ADR-20261201-public-readonly-api-gonogo.md` + `README.md`: ghi nhận quyết định **NO-GO** cho Dynamic PHP `/api/v1/products`, duy trì Static `catalog_index.json` + HTML snapshots để triệt tiêu bề mặt WAF/DB.
   - `tests/verify_agent_ready_e2e.py` + `tests/catalog_search.ts`: bổ sung bộ Playwright `AGT-T01..T04` chạy trên `vite preview` (mock route `/api/submit_quote.php`, 0 write production).
 - **OPEN / NEXT:** Chờ xác nhận **Deploy TASK-020** lên production; cron `task-410` sẽ kiểm tra Bing WMT lúc `10:00 AM` `2026-12-02`; giai đoạn tiếp theo là `TASK-021` (90-day benchmark & tracking).
+
+## Update 2026-12-01 13:53 - TASK-020 Deployed & Verified Live (Protools.com.vn)
+
+- **FTPS DEPLOY:** Backup core files vào `backups/task-020-20261201/public_html/` (`index.html`, `sitemap.xml`, `data/catalog_index*.json`) và upload `165` file allowlist (xoay phiên 40 file, giữ nguyên `/office/`, `/kho/`, `/admincp/`, `.htaccess`).
+- **VERIFIED LIVE HTTP & BUNDLE:** `index-BdmTnFSd.js` (`G-8WD0RV4Y1S`, `0` `"7.500 SKU"`, `"Gửi yêu cầu tìm mã"`) và `CartQuote-CKOigcZw.js` (`rfq-company`..`rfq-note`, `0` `"Samsung"`/`"Foxconn"`) PASS.
+- **VERIFIED LIVE BROWSER (`4589cf45`, [final_step_10.png](file:///C:/Users/OS/.gemini/antigravity/brain/d273076c-b718-43de-aa66-60f46a3c9cbe/browser_evidence/4589cf45-c337-446d-badf-52c100d7828a/final_step_10.png)):** `0` console errors; `83602464` -> `ArrowDown` + `Enter` mở thẳng `?type=83602464` với biến thể được chọn sẵn; `ZZZ-NO-SUCH-MPN-99999` trả `role="status"` + CTA chuyển sang `/gio-bao-gia/` (`6` nhãn `rfq-*`, placeholder sạch `DEC-02`, không submit lead thật).
+- **NEXT:** Cron `task-410` tự động kiểm tra Bing WMT lúc `10:00 AM` `2026-12-02`; giai đoạn cuối cùng là `TASK-021` (GEO Benchmark, Security & 90-day Review).
+
+## Update 2026-12-01 15:04 - TASK-021 T+0 Security Regression, Live Parity & GEO Baseline Complete
+
+- **IMPLEMENTED & VERIFIED (`TASK-021` - T+0 Gate):**
+  - [verify_task021_live_security_and_seo.py](file:///d:/T&TVina/protools/tests/verify_task021_live_security_and_seo.py): chạy trực tiếp trên `https://protools.com.vn/` PASS 100% (`6` path bí mật trả `403`, `4` path spam cũ trả `410 Gone`, `GET /api/submit_quote.php` trả `405`, headers HSTS/`nosniff`/`SAMEORIGIN`, `152/152` URL sitemap `200 OK`, `122` SP / `179` MPN `0` khóa giá; kiểm tra FTPS ghi nhận `/public_html/.htaccess` chế độ `-rw-r--r--` không có quyền ghi group/world, vì Pure-FTPd giữ owner-write dù trả `200` trên `SITE CHMOD 0444`).
+  - [GEO_BENCHMARK.csv](file:///d:/T&TVina/protools/docs/seo-geo/audit/GEO_BENCHMARK.csv): hoàn tất chạy mẫu T+0 `10/60` truy vấn trên Google Search Grounding (5 cụm: `Brand Mention Rate = 50.0%`, `Citation Rate = 50.0%`, `Brand Accuracy Rate = 100.0%`; `Bing Copilot` / `ChatGPT Search` / `Perplexity` = `N/A` chờ chạy thực tế; `50` truy vấn còn lại giữ trạng thái `PENDING_MULTI_PLATFORM_RUN` không bịa).
+  - [TRACEABILITY_MATRIX.csv](file:///d:/T&TVina/protools/docs/seo-geo/audit/TRACEABILITY_MATRIX.csv) & [TASK021_ACCEPTANCE_AND_RECONCILIATION_REPORT.md](file:///d:/T&TVina/protools/docs/seo-geo/audit/TASK021_ACCEPTANCE_AND_RECONCILIATION_REPORT.md): đồng bộ trạng thái nghiệm thu T+0 cho `FR-SEO-01..03`, `FR-GEO-01..03`, `FR-AGT-01`, `FR-ANA-01`, `NFR-SEO-01` và thiết lập quy trình đối soát `GA4 generate_lead` vs `MariaDB contact_list` (qua phpMyAdmin) vs `Sales CRM` tại mốc T+28d (`2026-12-29`) và T+90d (`2027-03-01`).
+- **SCHEDULED NEXT:** Cron `task-410` kiểm tra Bing WMT lúc `10:00 AM` `2026-12-02`; tái kiểm tra đủ 60 truy vấn GEO & đối soát lead kỳ 28 ngày vào `2026-12-29`.

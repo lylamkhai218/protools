@@ -100,3 +100,9 @@ outputs/
 # Google Search Console verification files
 /google*.html
 public/google*.html
+
+# SEO, GEO, Agent-Ready & Security verification scripts (zero secrets)
+!scripts/sync_murrplastik_mpn_safe.py
+!tests/verify_seo_geo_snapshots.py
+!tests/verify_agent_ready_e2e.py
+!tests/verify_task021_live_security_and_seo.py
