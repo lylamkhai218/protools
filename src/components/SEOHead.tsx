@@ -34,7 +34,7 @@ export default function SEOHead({
     document.documentElement.lang = locale || 'vi';
 
     // 2. Compute dynamic title, description, image, and canonical URL
-    let pageTitle = 'T&T VINA INDUSTRIAL CO., LTD | Thiết Bị Công Nghiệp & Tự Động Hóa (Protools)';
+    let pageTitle = 'Protools (T&T Vina) | Thiết Bị Công Nghiệp & Tự Động Hóa Chính Hãng';
     let pageDesc = 'T&T Vina Industrial - Nhà phân phối chính hãng thiết bị công nghiệp, robot tự động hóa, vật tư phòng sạch ESD, phụ kiện Murrplastik Đức, Hakko, Quick, Hios tại Việt Nam. Kho sẵn tại Hà Nội & Hưng Yên.';
     let pageImage = DEFAULT_IMAGE;
     let pageCanonical = `${BASE_URL}/`;
@@ -54,6 +54,11 @@ export default function SEOHead({
         pageImage = rawImg;
       } else if (rawImg.startsWith('/')) {
         pageImage = `${BASE_URL}${rawImg}`;
+      }
+      try {
+        pageImage = new URL(pageImage).href;
+      } catch {
+        // Keep raw fallback URL if malformed
       }
 
       pageCanonical = `${BASE_URL}${getProductPath(product)}`;
@@ -115,10 +120,8 @@ export default function SEOHead({
     // 5. Set Canonical Link
     setLinkTag('canonical', pageCanonical);
 
-    // 6. Set International hreflang Links
-    setLinkTag('alternate', pageCanonical, { hreflang: 'vi' });
-    setLinkTag('alternate', pageCanonical, { hreflang: 'en' });
-    setLinkTag('alternate', pageCanonical, { hreflang: 'x-default' });
+    // 6. Remove invalid single-URL hreflang links (DEC-03: single-URL canonical site)
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
 
     // 7. Set Open Graph Meta Tags (Zalo, Facebook, LinkedIn)
     setMetaTag('property', 'og:type', isProductView ? 'product' : ogType);
@@ -135,7 +138,10 @@ export default function SEOHead({
     setMetaTag('name', 'twitter:description', pageDesc);
     setMetaTag('name', 'twitter:image', pageImage);
 
-    // 9. Inject or Update Schema.org JSON-LD
+    // 9. Inject or Update Schema.org JSON-LD (replace static snapshot schemas on hydration to avoid duplicates)
+    ['protools-static-base-schema', 'protools-static-seo-schema', 'protools-static-faq-schema'].forEach((id) => {
+      document.getElementById(id)?.remove();
+    });
     let scriptTag = document.getElementById('protools-dynamic-seo-schema') as HTMLScriptElement | null;
     if (!scriptTag) {
       scriptTag = document.createElement('script');
@@ -146,6 +152,59 @@ export default function SEOHead({
 
     if (isProductView && product) {
       const sku = product.sku || product.id || 'N/A';
+      const specProperties = Object.entries(product.specs || {})
+        .filter(([k, v]) => k && v)
+        .slice(0, 20)
+        .map(([k, v]) => ({
+          '@type': 'PropertyValue',
+          'name': k,
+          'value': String(v)
+        }));
+      if (product.hsCode) {
+        specProperties.push({ '@type': 'PropertyValue', 'name': 'HS Code', 'value': product.hsCode });
+      }
+      if (product.moq !== undefined) {
+        specProperties.push({
+          '@type': 'PropertyValue',
+          'name': 'MOQ',
+          'value': `${product.moq}${product.packUnit ? ` ${product.packUnit}` : ''}`
+        });
+      }
+      const productNode: Record<string, unknown> = {
+        '@type': 'Product',
+        '@id': `${pageCanonical}#product`,
+        'name': product.name,
+        'url': pageCanonical,
+        'image': [pageImage],
+        'description': pageDesc,
+        'sku': sku,
+        'brand': {
+          '@type': 'Brand',
+          'name': product.brand || 'T&T VINA Industrial'
+        },
+        'category': product.category || 'Thiết bị công nghiệp',
+      };
+      if (product.mpn) {
+        productNode.mpn = product.mpn;
+      }
+      const verifiedVariants = (product.variants || []).filter(v => Boolean(v.mpn));
+      if (verifiedVariants.length > 0) {
+        productNode.model = verifiedVariants.map(v => ({
+          '@type': 'ProductModel',
+          'name': `${product.name} (${v.name})`,
+          'sku': v.sku || v.id,
+          'mpn': v.mpn
+        }));
+      }
+      if (specProperties.length > 0) {
+        productNode.additionalProperty = specProperties;
+      }
+      if ((product.brand || '').toLowerCase().includes('murrplastik')) {
+        productNode.manufacturer = {
+          '@type': 'Organization',
+          'name': 'Murrplastik Systemtechnik GmbH'
+        };
+      }
       const productSchema = {
         '@context': 'https://schema.org/',
         '@graph': [
@@ -156,7 +215,7 @@ export default function SEOHead({
                 '@type': 'ListItem',
                 'position': 1,
                 'name': 'Trang Chủ',
-                'item': BASE_URL
+                'item': `${BASE_URL}/`
               },
               {
                 '@type': 'ListItem',
@@ -172,76 +231,20 @@ export default function SEOHead({
               }
             ]
           },
-          {
-            '@type': 'Product',
-            'name': product.name,
-            'image': [pageImage],
-            'description': pageDesc,
-            'sku': sku,
-            'mpn': sku,
-            'brand': {
-              '@type': 'Brand',
-              'name': product.brand || 'T&T VINA Industrial'
-            },
-            'category': product.category || 'Thiết bị công nghiệp',
-            'offers': {
-              '@type': 'Offer',
-              'url': pageCanonical,
-              'priceCurrency': 'VND',
-              'price': '0', // B2B Request For Quote
-              'priceValidUntil': '2027-12-31',
-              'itemCondition': 'https://schema.org/NewCondition',
-              'availability': (product.stock ?? 1) > 0 
-                ? 'https://schema.org/InStock' 
-                : 'https://schema.org/PreOrder',
-              'seller': {
-                '@type': ['WholesaleStore', 'LocalBusiness', 'Organization'],
-                'name': COMPANY_NAME,
-                'url': BASE_URL,
-                'taxID': '0108392186',
-                'telephone': '+84-915-168-824',
-                'email': 'info@t2tvina.com',
-                'priceRange': '$$',
-                'address': {
-                  '@type': 'PostalAddress',
-                  'streetAddress': 'Số 11/68/467 Lĩnh Nam, Phường Vĩnh Hưng',
-                  'addressLocality': 'Quận Hoàng Mai',
-                  'addressRegion': 'Hà Nội',
-                  'postalCode': '100000',
-                  'addressCountry': 'VN'
-                },
-                'geo': {
-                  '@type': 'GeoCoordinates',
-                  'latitude': 20.982887,
-                  'longitude': 105.881468
-                },
-                'hasMap': 'https://maps.app.goo.gl/cMn6HEe4KqVGCpPV7',
-                'areaServed': [
-                  'VN', 'Hà Nội', 'Hưng Yên', 'Bắc Ninh', 'Bắc Giang', 'Hải Phòng', 'Vĩnh Phúc', 'Hải Dương', 'Hà Nam', 'Thái Nguyên'
-                ]
-              },
-              'hasMerchantReturnPolicy': {
-                '@type': 'MerchantReturnPolicy',
-                'applicableCountry': 'VN',
-                'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow',
-                'merchantReturnDays': 30
-              }
-            }
-          }
+          productNode
         ]
       };
       scriptTag.textContent = JSON.stringify(productSchema);
     } else {
-      // Organization / LocalBusiness + WebSite Schema Graph
-      const websiteSchema = {
-        '@context': 'https://schema.org/',
-        '@graph': [
+      // Organization / LocalBusiness + WebSite Schema Graph (+ BreadcrumbList on subpages)
+      const graphNodes: Record<string, unknown>[] = [
           {
             '@type': ['WholesaleStore', 'LocalBusiness', 'Corporation'],
             '@id': `${BASE_URL}/#organization`,
-            'name': COMPANY_NAME,
+            'name': 'CÔNG TY TNHH CÔNG NGHIỆP T&T VINA',
+            'legalName': 'CÔNG TY TNHH CÔNG NGHIỆP T&T VINA',
             'alternateName': ['T&T VINA INDUSTRIAL CO., LTD', 'Protools Việt Nam', 'Protools.com.vn'],
-            'url': BASE_URL,
+            'url': `${BASE_URL}/`,
             'logo': `${BASE_URL}/logos/TTV_LOGO_Color_Master.png`,
             'image': `${BASE_URL}/logos/TTV_LOGO_Color_Master.png`,
             'telephone': '+84-915-168-824',
@@ -311,7 +314,7 @@ export default function SEOHead({
             '@type': 'WebSite',
             '@id': `${BASE_URL}/#website`,
             'name': 'Protools - T&T VINA Industrial',
-            'url': BASE_URL,
+            'url': `${BASE_URL}/`,
             'publisher': {
               '@id': `${BASE_URL}/#organization`
             },
@@ -321,9 +324,32 @@ export default function SEOHead({
               'query-input': 'required name=search_term_string'
             }
           }
-        ]
-      };
-      scriptTag.textContent = JSON.stringify(websiteSchema);
+      ];
+
+      if (categorySlug && categorySlug !== 'all') {
+        graphNodes.push({
+          '@type': 'BreadcrumbList',
+          'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Trang Chủ', 'item': `${BASE_URL}/` },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Sản Phẩm', 'item': `${BASE_URL}/san-pham/` },
+            { '@type': 'ListItem', 'position': 3, 'name': categoryName || categorySlug, 'item': pageCanonical }
+          ]
+        });
+      } else if (pageCanonical !== `${BASE_URL}/`) {
+        const cleanPageName = (propTitle || pageTitle).split('|')[0].trim();
+        graphNodes.push({
+          '@type': 'BreadcrumbList',
+          'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Trang Chủ', 'item': `${BASE_URL}/` },
+            { '@type': 'ListItem', 'position': 2, 'name': cleanPageName, 'item': pageCanonical }
+          ]
+        });
+      }
+
+      scriptTag.textContent = JSON.stringify({
+        '@context': 'https://schema.org/',
+        '@graph': graphNodes
+      });
     }
   }, [product?.id, product?.sku, categorySlug, categoryName, propTitle, propDescription, propCanonicalUrl, locale]);
 

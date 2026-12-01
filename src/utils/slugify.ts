@@ -31,12 +31,12 @@ export function getProductPath(product: { name: string; sku?: string; id?: strin
   if (!product) return '/';
   const sku = product.sku || product.id || '';
   const slug = createProductSlug(product.name, sku);
-  return `/san-pham/${slug}`;
+  return `/san-pham/${slug}/`;
 }
 
 export function getCategoryPath(categorySlug: string): string {
   if (!categorySlug || categorySlug === 'all') return '/';
-  return `/danh-muc/${categorySlug}`;
+  return `/danh-muc/${categorySlug}/`;
 }
 
 /**

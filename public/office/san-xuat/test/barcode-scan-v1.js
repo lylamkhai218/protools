@@ -30,7 +30,7 @@
   }
   $('open-barcode').addEventListener('click', async () => {
     if(running)return;
-    if(window.TTVinaScanner) await window.TTVinaScanner.stop();
+    if(window.TTVinaScanner) await window.TTVinaScanner.stop({restoreFocus:false});
     stop();const current=++session;window.lastScanWasBarcode=true;running=true;last='';hits=0;
     $('scan-confirm').hidden=true;$('scan-result').hidden=true;
     $('scanner-title').textContent='Quét barcode hoặc QR';

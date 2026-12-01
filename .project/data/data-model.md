@@ -81,3 +81,11 @@ export interface RFQSubmission {
   }>;
 }
 ```
+
+## Update 2026-11-28 - Explicit React catalog technical facets
+
+The React catalog `Product` type now supports optional typed `technicalFacets`: `workpieceMaterials`, `coatings`, `workpieceHardnessHrc` and `fluteCounts`. These describe the material being processed, supported coating, explicitly supported workpiece hardness and flute counts. They must come from verified source attributes; do not infer them from free-text `specs`, tool-body material, SKU, product names or descriptions. The current catalog has no populated `technicalFacets`, so the selectors remain hidden until authoritative values are curated.
+
+## Update 2026-11-28 - Explicit variant dimensions
+
+`ProductVariant.dimensions` optionally stores metric `cuttingDiameterMm` (D), `shankDiameterMm` (d), `fluteLengthMm` (l), `overallLengthMm` (L) and `cornerRadiusMm` (R). Only explicit, labeled source values may be copied. The seven HHB driver-bit variants currently carry d=4 mm and L=40/80 mm from their existing `Đường kính chuôi` and `Tổng chiều dài` spec entries; this is local catalog consistency evidence, not independent manufacturer verification.

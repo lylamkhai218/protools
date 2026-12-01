@@ -1,0 +1,34 @@
+DirectoryIndex index.php
+Options -Indexes
+
+# Block direct access to internal service files, backups, logs, and dumps
+<FilesMatch "(^wms_batch_service\.php$|^error_log$|\.(sql|log|db|sqlite|ini|env|bak|bak_.*|old|orig|swp|sh|py|md))$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https: data: blob:; media-src 'self' data: blob: mediastream:;"
+  <FilesMatch "\.(json|csv|xlsx|php|html)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /kho/
+  RewriteRule ^wms_batch_service\.php$ - [F,L,NC]
+  RewriteRule \.local\.php$ - [F,L,NC]
+  RewriteRule (^|/)error_log$ - [F,L,NC]
+  RewriteRule ^(data|uploads_raw_backup)(/.*)?$ - [F,L,NC]
+  RewriteRule \.(sql|log|db|sqlite|ini|env|bak|bak_.*|old|orig|swp|sh|py|md|json)$ - [F,L,NC]
+  RewriteRule ^index\.html$ index.php [L]
+</IfModule>

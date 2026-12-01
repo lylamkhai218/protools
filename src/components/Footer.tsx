@@ -434,14 +434,26 @@ export default function Footer({ onNavigate }: FooterProps) {
                 </button>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 space-y-2">
                 <button
+                  type="button"
                   onClick={() => onNavigate('cart')}
                   className="w-full py-2.5 px-4 rounded-sm bg-slate-800 hover:bg-[#00478D] text-slate-200 hover:text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-slate-700 hover:border-[#00478D] transition-all cursor-pointer shadow-sm"
                 >
                   <span>{t('footer.btn_quick_bom')}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-amber-300" />
                 </button>
+                <a
+                  href="/tai-lieu/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('document-center');
+                  }}
+                  className="w-full py-2 px-4 rounded-sm bg-slate-800/60 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-2 border border-slate-700/70 hover:border-slate-500 transition-all"
+                >
+                  <span>Tài liệu kỹ thuật &amp; Hướng dẫn</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-sky-400" />
+                </a>
               </div>
             </div>
 

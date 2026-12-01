@@ -160,6 +160,28 @@ document.addEventListener('DOMContentLoaded', () => {
     let popupTriggered = false;
     let timeDelayTimer = null;
 
+    const promoScheduler = window.ProtoolsPromoSchedule;
+    const resolvedCampaign = promoScheduler
+      ? promoScheduler.resolvePromoCampaign({
+          search: window.location.search,
+          assetPrefix: 'assets/images/popup_cta_img',
+          assetVersion: '20261117',
+        })
+      : {
+          id: 'mua-dong',
+          imageSrc: 'assets/images/popup_cta_img/popup-cta-bao-gia-mua-dong.webp?v=20261117',
+          alt: 'Nhận báo giá ngay hôm nay | Murrplastik T&T Vina',
+          cookieKey: 'promo_popup_mua-dong_default_dismissed',
+          dismissDays: 1,
+          isForcedPreview: false,
+        };
+
+    const popupImg = promoPopup.querySelector('.promo-popup-img');
+    if (popupImg) {
+      popupImg.dataset.src = resolvedCampaign.imageSrc;
+      popupImg.alt = resolvedCampaign.alt;
+    }
+
     // Cookie Helper Functions
     const setCookie = (name, value, days) => {
       let expires = "";
@@ -182,38 +204,42 @@ document.addEventListener('DOMContentLoaded', () => {
       return null;
     };
 
-    const showPopup = () => {
-      if (popupTriggered) return;
-      if (getCookie('promo_popup_mid_autumn_2026_dismissed') === 'true') return;
-
-      popupTriggered = true;
-      
-      // Lazy load the popup image on first show
-      const popupImg = promoPopup.querySelector('.promo-popup-img');
-      if (popupImg && popupImg.dataset.src) {
-        popupImg.src = popupImg.dataset.src;
-      }
-
-      // Clean up triggers immediately to prevent multiple activations
-      window.removeEventListener('scroll', handleScrollTrigger);
-      document.removeEventListener('mouseleave', handleExitIntent);
-      clearTimeout(timeDelayTimer);
-
-      promoPopup.classList.add('open');
-    };
-
-    const dismissPopup = () => {
-      promoPopup.classList.remove('open');
-      setCookie('promo_popup_mid_autumn_2026_dismissed', 'true', 1); // 1 Day Capping
-    };
+    const isDismissed = !resolvedCampaign.isForcedPreview && getCookie(resolvedCampaign.cookieKey) === 'true';
 
     // Cache docHeight to avoid forced reflows on scroll
     let docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const updateDocHeight = () => {
       docHeight = document.documentElement.scrollHeight - window.innerHeight;
     };
-    window.addEventListener('resize', updateDocHeight);
-    window.addEventListener('load', updateDocHeight);
+
+    const cleanupTriggers = () => {
+      window.removeEventListener('scroll', handleScrollTrigger);
+      window.removeEventListener('resize', updateDocHeight);
+      window.removeEventListener('load', updateDocHeight);
+      document.removeEventListener('mouseleave', handleExitIntent);
+      document.removeEventListener('mouseenter', activateExitIntent);
+      clearTimeout(timeDelayTimer);
+    };
+
+    const showPopup = () => {
+      if (popupTriggered) return;
+      if (!resolvedCampaign.isForcedPreview && getCookie(resolvedCampaign.cookieKey) === 'true') return;
+
+      popupTriggered = true;
+
+      // Lazy load only the single active campaign WebP on first show
+      if (popupImg && popupImg.dataset.src) {
+        popupImg.src = popupImg.dataset.src;
+      }
+
+      cleanupTriggers();
+      promoPopup.classList.add('open');
+    };
+
+    const dismissPopup = () => {
+      promoPopup.classList.remove('open');
+      setCookie(resolvedCampaign.cookieKey, 'true', resolvedCampaign.dismissDays || 1);
+    };
 
     // Trigger 1: Scroll down 25% of the page
     const handleScrollTrigger = () => {
@@ -224,32 +250,41 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    // Trigger 2: Time-delay (10 seconds)
-    timeDelayTimer = setTimeout(showPopup, 10000);
-
     // Trigger 3: Exit Intent (Cursor goes near top of screen, with 1.5s cooldown and mouseenter check)
     const loadTime = Date.now();
     const handleExitIntent = (e) => {
-      if (Date.now() - loadTime < 1500) return; // Cooldown of 1.5 seconds on load
+      if (Date.now() - loadTime < 1500) return;
       if (e.clientY < 50) {
         showPopup();
       }
     };
 
-    // Attach Listeners
-    window.addEventListener('scroll', handleScrollTrigger, { passive: true });
-    
-    // Only bind mouseleave after the cursor enters the viewport at least once
     const activateExitIntent = () => {
       document.addEventListener('mouseleave', handleExitIntent);
       document.removeEventListener('mouseenter', activateExitIntent);
     };
-    document.addEventListener('mouseenter', activateExitIntent);
 
-    // Close Button & Overlay Background Click
+    if (!isDismissed) {
+      if (resolvedCampaign.isForcedPreview) {
+        timeDelayTimer = setTimeout(showPopup, 300);
+      } else {
+        window.addEventListener('resize', updateDocHeight);
+        window.addEventListener('load', updateDocHeight);
+        timeDelayTimer = setTimeout(showPopup, 10000);
+        window.addEventListener('scroll', handleScrollTrigger, { passive: true });
+        document.addEventListener('mouseenter', activateExitIntent);
+      }
+    }
+
+    // Close Button, Overlay Background Click & Escape key
     promoClose.addEventListener('click', dismissPopup);
     promoPopup.addEventListener('click', (e) => {
       if (e.target === promoPopup) {
+        dismissPopup();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && promoPopup.classList.contains('open')) {
         dismissPopup();
       }
     });
@@ -257,8 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Image Link Click Action
     promoLink.addEventListener('click', (e) => {
       e.preventDefault();
-      promoPopup.classList.remove('open');
-      setCookie('promo_popup_mid_autumn_2026_dismissed', 'true', 1);
+      dismissPopup();
       // Scroll to #contact after popup close animation completes
       setTimeout(() => {
         const contactEl = document.getElementById('contact');

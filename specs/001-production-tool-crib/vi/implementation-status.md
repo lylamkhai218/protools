@@ -205,3 +205,106 @@ Gói cuối gồm trang tĩnh, header camera/CSP/cache riêng cho route, bản s
 - Bổ sung regression cho quyền camera bị từ chối và đóng scanner khi `Tesseract.createWorker()` còn chờ. Kiểm tra thông báo hướng dẫn còn hiện, worker đến muộn bị terminate và camera được giải phóng.
 - VERIFIED LOCAL: `node tests/tool_scanner_lifecycle.mjs` -> PASS 20 assertions; scanner/test JS syntax và focused `git diff --check` đạt.
 - UNVERIFIED: permission prompt và lifecycle camera trên Android/iPhone thật, tem thật và ca đêm. D001 vẫn mở. Không deploy, migration hoặc ghi production.
+
+## Cập nhật 2026-11-27 - Nạp thử SQL CNC trên MariaDB local
+
+- VERIFIED LOCAL: PowerShell khởi động MariaDB portable 10.6.23 chỉ bind `127.0.0.1:33316`; `tests/production_mariadb.php` chuẩn bị riêng database `protools_test_20261105`, sau đó client `mysql` chạy `SOURCE draft_tt_tool_instances.sql`.
+- VERIFIED LOCAL: hậu kiểm xác nhận thêm đúng 3.120 dòng, 3.120 mã duy nhất; không có `self_checkout_enabled` bật và không có trạng thái/vị trí enum rỗng.
+- CLEANUP: chạy lại fixture để trả database về một dòng tổng hợp ban đầu; máy chủ MariaDB đã dừng. Không có kết nối hoặc ghi production.
+- Production import vẫn chưa chạy. Checklist còn yêu cầu tạo 13 tài khoản xưởng, đối soát 229 phiếu nợ và 21 dao tại máy, Tech Lead rà lại và backup `.sql` trước thao tác production.
+
+## Cập nhật 2026-11-27 - E005 tìm nguồn tồn vượt giới hạn 200 dòng (local)
+
+- Phát hiện workbench chỉ nạp 200 nguồn tồn theo SKU, không có tra cứu để chọn nguồn đứng sau giới hạn.
+- Thêm API `production_stock_search` chỉ cho ADMIN/WAREHOUSE, tìm SKU/tên/vị trí bằng prepared query, escape `%`, `_`, giới hạn 50 kết quả và bỏ nguồn đã hết khả dụng. Giao diện có debounce 300 ms, bỏ kết quả cũ khi request mới hơn và chèn lựa chọn bằng helper `option()` dùng `textContent`.
+- VERIFIED LOCAL: `tests/production_domain.php` PASS 110 assertions (SQLite); `tests/production_stock_search.mjs` PASS 9 assertions; PHP lint cho service/router/page/domain fixture, `node --check` workbench và focused `git diff --check` đạt.
+- UNVERIFIED: MariaDB/hosting SQL execution, đăng nhập theo vai trò trên browser, độ chính xác dữ liệu tồn kho thật và deploy. E005 hoàn thành cục bộ; không migration, ghi production hay deploy.
+
+## Bổ sung 2026-11-27 - Giới hạn MariaDB fixture cho E005
+
+- `mysqld` 10.6.23 ghi log sẵn sàng, nhưng kết nối TCP từ sandbox tới `127.0.0.1:33316` bị hệ điều hành từ chối với mã 10013; không chạy được `tests/production_mariadb.php`. Không còn tiến trình/listener MariaDB sau lượt thử. Test MariaDB cho tìm kiếm đã được thêm vào fixture để chạy khi quyền localhost khả dụng.
+
+## Cập nhật 2026-11-27 - E006 khóa nguồn tồn cũ khi đang tra cứu (local)
+
+- Khi từ khóa nguồn tồn thay đổi, giao diện xóa lựa chọn và liên kết remnant trước đó, khóa select trong lúc debounce/API đang chạy, và chỉ mở lại sau phản hồi mới nhất thành công. Khi xóa từ khóa, danh sách ban đầu được khôi phục và remnant cũ vẫn bị xóa; lỗi tìm kiếm giữ select khóa để không gửi nhầm nguồn.
+- VERIFIED LOCAL: `tests/production_stock_search.mjs` PASS 12 contract assertions; `tests/production_domain.php` PASS 110 SQLite assertions; workbench/test JavaScript syntax và focused `git diff --check` đạt.
+- UNVERIFIED: thao tác browser thật, MariaDB/hosting, phiên WAREHOUSE/Admin production và dữ liệu kho thật. E006 hoàn thành cục bộ; không migration, ghi production hay deploy.
+
+## Cập nhật 2026-11-28 - T039 sửa focus và cô lập luồng scanner (local)
+
+- ĐÃ XÁC MINH LOCAL: Scanner OCR trả focus về nút mở còn hiển thị, chuyển sang nút quét OCR nếu nút mở đã ẩn; các chuyển tiếp barcode/chọn ảnh dừng OCR mà không kéo focus về nút OCR. Handler modal OCR không đóng scanner barcode đang hoạt động và không còn gọi stop trùng khi đóng.
+- ĐÃ XÁC MINH LOCAL: Contract trang cô lập PASS 35; regression focus PASS 6; lifecycle scanner dùng chung PASS 20; exact OCR matching PASS 11; kiểm tra cú pháp JS và focused `git diff --check` đạt.
+- CHƯA XÁC MINH: Camera/barcode/OCR trên browser/iPhone thật, header route trên host và phát hành. T039 còn mở cho nghiệm thu; T040/T041 chưa hoàn tất. Không ghi database hoặc deploy.
+
+## Cập nhật 2026-11-28 - T040 kiểm tra toàn vẹn gói phát hành (local)
+
+- LOCAL: Gói scanner chỉ lấy danh sách tệp allowlist và chỉ đặt dưới `public_html/office/san-xuat/test/`; từ chối path traversal, thiếu tệp, source link và tập OCR khác manifest asset đã cài.
+- ĐÃ XÁC MINH LOCAL: 22 asset OCR khớp SHA-256; manifest mô hình tiếng Anh khớp cả hai nguồn; ZIP có đúng 33 entry, dùng dấu `/` chuẩn và hash byte khớp nguồn. Gói: `scratch/office-scan-test-release-20261128-083447/office-san-xuat-test-20261128-083447.zip`; SHA-256 `d9c17d6d26a97924be16513b48de9127cc2e0be8f0ee2528bed940e4f42b022d`.
+- NGUYÊN NHÂN/SỬA: `ZipFile.CreateFromDirectory` trên Windows ghi `\` vào entry ZIP; preflight đã phát hiện. Script tạo entry thủ công với đường dẫn `/` portable và kiểm tra hash từng tệp trong archive.
+- CHƯA XÁC MINH: Browser localhost trả `ERR_CONNECTION_REFUSED`; chưa kiểm tra route/header live, backup host qua kênh xác thực, phát hành, rollback hoặc iPhone 13. T039/T040/T041 vẫn mở; không ghi host/database.
+
+## Cập nhật 2026-11-28 - Công cụ ghi đo OCR T032 (local)
+
+- Trang scanner cô lập hỗ trợ ghi lượt thử có cấu trúc trong bộ nhớ tab. Người dùng bắt đầu giờ sau khi camera/OCR sẵn sàng; lần hiện chính xác mã chuẩn đầu tiên dừng thời gian nhận dạng. Lịch sử ứng viên OCR thô và thời điểm được giữ lại để người kiểm tra ghi nhận mã hợp lệ bị đọc nhầm kể cả khi khung sau đã sửa đúng. Timeout và lượt gián đoạn được ghi riêng.
+- Tóm tắt nghiệm thu kiểm tra >=300 lượt, >=30 mã mẫu duy nhất, >=95% lần hiện mã chính xác trong 3 giây và không có mã hợp lệ khác bị người thao tác xác nhận. CSV giữ cột field-test hiện hữu và bổ sung số khung, timestamp, lịch sử ứng viên OCR. Bắt buộc có hai tên xác minh trong trường `verified_by` hiện có.
+- ĐÃ XÁC MINH LOCAL: Contract core, contract trang (43 assertion), harness vòng đời scanner, focus (6), exact matching (11), shared scanner lifecycle (20), cú pháp JS liên quan và focused diff check đều đạt. Harness camera/OCR dùng giả lập, không phải bằng chứng thiết bị thật.
+- ĐÃ XÁC MINH LOCAL: Gói cô lập có 34 entry allowlist; đã kiểm đủ 22 asset OCR và hash từng entry. ZIP SHA-256 `e1797ded0fd90fc8f472e26ceb73a25cc1fc4b56ea17c101ff96c59cb61e5089`.
+- CHƯA XÁC MINH: Tem và lượt đo thực địa, camera browser/iPhone thật, nghiệm thu giao diện điện thoại, route/header host, backup/phát hành/rollback xác thực và production. T032/T039/T040/T041 vẫn mở. Không ghi database hoặc host.
+
+## Cập nhật 2026-11-28 - D005 gửi lại chính xác lượt quét chưa rõ kết quả (local)
+
+- ĐÃ XÁC MINH LOCAL: `production_scan_create` giữ payload mơ hồ chỉ trong bộ nhớ tab và có nút retry chủ động sử dụng idempotency key ban đầu. Chặn tạo lượt quét mới khi chưa xác định kết quả; retry thành công khôi phục trạng thái xác nhận lượt scan.
+- ĐÃ XÁC MINH LOCAL: Bộ recovery PASS 26 assertion; JS syntax, PHP lint page/router/service và focused diff check đều qua.
+- CHƯA XÁC MINH: Browser thật với offline/online và mất response sau commit, reload, nghiệm thu role/thiết bị, hosting hay production. D005 vẫn mở; không SQL, ghi database/host, migration hoặc deploy.
+
+## Bổ sung 2026-11-28 - D005 kiểm thử động retry
+
+- ĐÃ XÁC MINH LOCAL: `tests/production_recovery.mjs` PASS 42 assertion. Harness local chạy hàm API workbench và recovery helper với fetch/server giả lập ba lỗi mơ hồ (mất mạng, JSON hỏng, HTTP 5xx sau commit mô hình), kiểm tra cùng request body/key và khôi phục scan token.
+- ĐÃ XÁC MINH LOCAL: UI cảnh báo payload ảnh trong bộ nhớ mất nếu tải lại hoặc đóng tab; JS syntax và focused diff check qua.
+- CHƯA XÁC MINH: Browser thật, PHP API, MariaDB, role/thiết bị, hosting và production. D005 vẫn mở; không SQL, ghi database hay deploy.
+
+## Bổ sung 2026-11-28 - D005 regression handler nút retry
+
+- ĐÃ XÁC MINH LOCAL: Bộ recovery PASS 48 assertion. Harness Node VM chạy trực tiếp API workbench, handler nút retry và recovery helper với DOM tối giản; xác minh ba ca lỗi mơ hồ, trạng thái nút, request body/key, marker và callback phục hồi scan.
+- CHƯA XÁC MINH: OS chặn request HTTP loopback từ sandbox tới PHP static server tạm và server đã dừng. Chưa kiểm tra browser/API, MariaDB, role/thiết bị, hosting hay production. D005 vẫn mở; không SQL, ghi database hoặc deploy.
+
+## Cập nhật 2026-11-28 - F001 giữ focus sau khi làm mới bảng thao tác
+
+- ĐÃ XÁC MINH LOCAL: Dialog thao tác trả focus về opener nếu còn trong DOM; sau thao tác thành công, nếu tải lại bảng đã xóa opener thì đưa focus đến nút `Tải lại` ổn định.
+- ĐÃ XÁC MINH LOCAL: `tests/production_dialog_accessibility.mjs` PASS 24 assertion, có tương tác Node VM với `openAction()` thật; D005 recovery PASS 48; remnant UI PASS 3; JS syntax và diff check tập trung đạt.
+- CHƯA XÁC MINH: Browser/mobile và bàn phím thật, hồi quy Office theo role, thiết bị thật. F001 vẫn mở; không ghi database hay deploy.
+
+## Bổ sung 2026-12-01 - D005 PHP HTTP qua MariaDB
+
+- **DEV LOCAL:** Thêm runner PowerShell cô lập `tests/run_production_d005_mariadb_http.ps1`, fixture seed-only, verifier CLI read/mutate có kiểm tra identity, và test Node API HTTP. Runner dùng schema/datadir mới, tài khoản app DML riêng; router chỉ nhận loopback và health phải xác nhận đúng MariaDB, PHP, session, rate-limit trước khi gọi API. Telegram được khóa rỗng trong config QA.
+- **ĐÃ XÁC MINH LOCAL:** PASS 42 với PHP 8.2.35, MariaDB 10.4.32-MariaDB, schema `protools_qa_http_0f1867380eac`, port 51601, bind loopback. Cả response scan và checkout đều bị reset sau commit rồi retry cùng key; kết quả token/deadline và checkout khớp, số bản ghi nghiệp vụ scan/movement/audit/request lần lượt là 1. Kiểm tra guest/CNC/Warehouse/Inspector/Admin và các ca 409 đều đạt. Domain PASS 118; recovery PASS 65.
+- **CLEANUP:** Xóa đúng datadir, tài khoản/SQL QA, session/rate-limit, log/config và dừng đúng PHP/MariaDB process. Không dùng database production hoặc datadir có sẵn.
+- **CHƯA XÁC MINH:** Race qua multi-worker, retry UI/browser và clock-skew, vai trò/thiết bị của nhân viên thật, API qua MariaDB 10.6, hosting/production. D2/D005 còn mở; không deploy hay ghi database production.
+
+## Hiệu chỉnh 2026-12-01 - Chạy lại runner fail-closed cuối cùng
+
+- **ĐÃ XÁC MINH LOCAL:** Sau khi router fail-closed khi thiếu QA marker và xác minh DB identity ở mỗi request Office API/page, đồng thời đối chiếu `CURRENT_USER()` và grant giữa PHP/CLI, runner PASS 42: schema `protools_qa_http_a4129b4d12ac`, port `55914`, PHP `8.2.35`, MariaDB `10.4.32-MariaDB`. Checkout trả movement ID tồn tại; toàn phạm vi scan/movement/audit/request đều đúng một bản ghi.
+- Hai lượt kiểm tra health trước đó dừng vì alias SQL dành riêng, chưa gửi API request; từng datadir/process riêng đều được cleanup. Đổi alias xong, lượt kế tiếp PASS.
+- **AN TOÀN DỌN DẸP:** Chỉ xóa đường dẫn do lượt chạy tạo, từ chối root có sẵn/reparse point, xác nhận process dừng trước khi xóa datadir; nếu chưa dừng thì giữ lại và báo đường dẫn QA.
+
+## Xác minh grant parser cuối - 2026-12-01
+
+- **ĐÃ XÁC MINH LOCAL:** Sau khi parser xét cả suffix của grant, runner vẫn PASS 42 trên `protools_qa_http_26c9fc2791b9`, port `53233`, PHP `8.2.35`, MariaDB `10.4.32-MariaDB`; grant web account không có quyền grant-option; scan/movement/audit/request đều `1/1/1/1`.
+
+## Xác minh hành vi cleanup cuối - 2026-12-01
+
+- **ĐÃ XÁC MINH LOCAL:** Sau khi runner được đặt trả lỗi nếu không xác nhận dừng service, lượt cuối PASS 42 với schema `protools_qa_http_529fc612db9a`, port `51214`, PHP 8.2.35/MariaDB 10.4.32-MariaDB. Đã xác nhận services dừng và đường dẫn QA được xóa.
+- **AN TOÀN:** Nếu process không dừng, runner giữ và báo đường dẫn QA, trả trạng thái thất bại thay vì xóa datadir đang mở hoặc báo PASS.
+## Hiệu chỉnh D005 - Race API qua hai PHP process - 2026-12-01
+
+- **ĐÃ XÁC MINH LOCAL:** Runner PASS 49 trên PHP 8.2.35/MariaDB `10.6.23-MariaDB`, schema mới `protools_qa_http_3678b44a5a6a`, port DB 55857, bind `127.0.0.1`. Root CLI xác minh datadir/port/bind/version trước DDL; health và Admin API assert exact version.
+- Hai session CNC riêng gửi cùng scan token cho tool ID 2 qua PHP PID `17168,24120`, đồng bộ tại latch QA. Kết quả một `200`, một `409`; một scan đã tiêu thụ, đúng một movement ID 2 tính cả phiếu đóng, một audit và một request của key thắng; key thua không có request; `total_uses=1`.
+- `tests/production_recovery.mjs` PASS 67, mô phỏng workstation clock-skew ±24 giờ qua Node VM; chưa phải browser thật.
+- **CLEANUP:** Dừng đúng hai PHP process và MariaDB; xóa run-scoped QA artifacts. `scratch/mariadb-data` được giữ nguyên và không dùng.
+- **HIỆU CHỈNH:** Runner pin runtime đóng gói, `basedir` là thư mục trên `bin`, bỏ `-MariaDbBin`; biến SQLite unset/rỗng đều được xem là không cấu hình.
+- **CHƯA XÁC MINH:** Browser/workbench và clock-skew thật, tài khoản/thiết bị nhân viên thật, hosting/production. D2/D005 còn mở.
+- **ĐÃ XÁC MINH LOCAL (hiệu chỉnh 2026-12-01):** `tests/run_production_d005_mariadb_http.ps1 -RunBrowser` PASS 49 kiểm tra API/race và 43 kiểm tra Chromium với PHP `8.2.35`, MariaDB `10.6.23-MariaDB`, schema mới `protools_qa_http_1b801935d117`, cổng DB `58588`, bind loopback. Identity datadir/port/bind/version được xác nhận trước DDL.
+- Browser CNC synthetic đi qua login và workbench Office thật với lệch `Date` `+24h`/`-24h`. Proxy local trả 502 sau commit scan-create; UI hiện trạng thái bất định và nút retry. Retry dùng nguyên body/key, token và hạn tuyệt đối giữ nguyên, thời gian còn lại được cập nhật hợp lệ.
+- Mỗi kịch bản xác nhận một scan, checkout request, movement đang mở, audit và một lần tăng lượt dùng. Callback scanner được giả lập; chưa test camera/OCR. API riêng đã kiểm tra reset TCP thật.
+- **DỌN DẸP:** Datadir/profile/session/rate-limit riêng của lượt chạy đã biến mất và cổng `58588` đóng. Windows policy chặn truy vấn command line tiến trình; không tuyên bố đã chứng minh PID vắng mặt qua truy vấn đó.
+- **CHƯA XÁC MINH:** Scanner/camera và nhân sự/thiết bị thật, hosting, production DB/deploy. D2/D005 vẫn mở cho các cổng vận hành này.

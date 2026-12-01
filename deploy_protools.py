@@ -43,6 +43,7 @@ def deploy_protools():
 
     uploaded_count = 0
     for root, dirs, files in os.walk(LOCAL_DIR):
+        dirs[:] = [d for d in dirs if d != 'originals']
         rel_path = os.path.relpath(root, LOCAL_DIR)
         if rel_path == ".":
             target_remote_dir = REMOTE_ROOT

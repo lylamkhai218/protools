@@ -4,10 +4,59 @@ import path from 'path';
 import fs from 'fs';
 import {defineConfig} from 'vite';
 
+function syncPromoScheduleBrowserScript() {
+  const srcPath = path.resolve(__dirname, 'src/utils/promoScheduleCore.js');
+  const destPath = path.resolve(__dirname, 'public/murrplastik/assets/js/promo-schedule.js');
+  if (!fs.existsSync(srcPath)) return;
+  const raw = fs.readFileSync(srcPath, 'utf8').replace(/^export\s+/gm, '');
+  const wrapped = [
+    '// AUTO-GENERATED FROM src/utils/promoScheduleCore.js - DO NOT EDIT DIRECTLY.',
+    '(function (globalScope) {',
+    "  'use strict';",
+    raw.trimEnd(),
+    '  globalScope.ProtoolsPromoSchedule = {',
+    '    PROMO_CAMPAIGNS: PROMO_CAMPAIGNS,',
+    '    resolvePromoCampaign: resolvePromoCampaign,',
+    '    listYearSchedule: listYearSchedule,',
+    '    lunarToSolarDate: lunarToSolarDate,',
+    '    getVietnamDateParts: getVietnamDateParts,',
+    '  };',
+    "})(typeof globalThis !== 'undefined' ? globalThis : window);",
+    '',
+  ].join('\n');
+  const existing = fs.existsSync(destPath) ? fs.readFileSync(destPath, 'utf8') : '';
+  if (existing !== wrapped) {
+    fs.mkdirSync(path.dirname(destPath), { recursive: true });
+    fs.writeFileSync(destPath, wrapped, 'utf8');
+  }
+}
+
 export default defineConfig(() => {
   return {
     base: '/',
     plugins: [
+      {
+        name: 'sync-promo-schedule-and-prune-originals',
+        buildStart() {
+          syncPromoScheduleBrowserScript();
+        },
+        configureServer(server) {
+          syncPromoScheduleBrowserScript();
+          const corePath = path.resolve(__dirname, 'src/utils/promoScheduleCore.js');
+          server.watcher.add(corePath);
+          server.watcher.on('change', (changedPath) => {
+            if (path.resolve(changedPath) === corePath) {
+              syncPromoScheduleBrowserScript();
+            }
+          });
+        },
+        closeBundle() {
+          const distOriginals = path.resolve(__dirname, 'dist/murrplastik/assets/images/popup_cta_img/originals');
+          if (fs.existsSync(distOriginals)) {
+            fs.rmSync(distOriginals, { recursive: true, force: true });
+          }
+        },
+      },
       {
         name: 'serve-murrplastik-static-html',
         configureServer(server) {

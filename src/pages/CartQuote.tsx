@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   ShoppingCart, 
   Trash2, 
@@ -12,13 +12,18 @@ import {
   Mail, 
   User,
   ListPlus,
-  Sparkles
+  Sparkles,
+  Printer
 } from 'lucide-react';
 import { CartItem, Product } from '../types';
-import { PRODUCTS } from '../data';
+import { COMPANY_INFO, PRODUCTS } from '../data';
 import { useTranslation } from '../i18n/LanguageContext';
 import { getLocalizedProduct } from '../i18n/productTranslations';
 import { getSafeBrand, cleanProductName } from '../utils/brandNormalizer';
+import { createDraftRfqReference, createRfqCsv, createRfqPrintableHtml, createRfqXlsx, formatRfqVariantSpecifications, RfqExportDocument } from '../utils/rfqExport';
+import { openRfqPrintDocument, triggerRfqDownload } from '../utils/rfqBrowserActions';
+import { parseSuccessfulRfqSubmission } from '../utils/rfqSubmissionResponse';
+import { trackBeginRfq, trackGenerateLead } from '../utils/analytics';
 
 interface CartQuoteProps {
   cartItems: CartItem[];
@@ -48,6 +53,18 @@ export default function CartQuote({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const [draftReferenceCode] = useState(() => createDraftRfqReference());
+  const [submittedExportDocument, setSubmittedExportDocument] = useState<RfqExportDocument | null>(null);
+  const [isLocalMockSubmission, setIsLocalMockSubmission] = useState(false);
+  const trackedBeginRfqRef = useRef(false);
+
+  useEffect(() => {
+    if (!trackedBeginRfqRef.current && cartItems.length > 0) {
+      trackedBeginRfqRef.current = true;
+      trackBeginRfq(cartItems.length);
+    }
+  }, [cartItems.length]);
 
   // BOM Quick Order State
   const [showBomDrawer, setShowBomDrawer] = useState(false);
@@ -55,6 +72,50 @@ export default function CartQuote({
   const [bomStatusMessage, setBomStatusMessage] = useState<string | null>(null);
 
   const totalItemsCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
+  const createExportDocument = (
+    referenceCode: string,
+    sourceItems: CartItem[] = cartItems,
+    options: { isLocalMock?: boolean; referenceLabel?: string } = {}
+  ): RfqExportDocument => ({
+    referenceCode,
+    referenceLabel: options.referenceLabel,
+    createdAt: new Date(),
+    customer: {
+      companyName: companyName.trim(),
+      contactName: contactName.trim(),
+      phone: phone.trim(),
+      email: email.trim(),
+      deliveryLocation: factoryLocation.trim()
+    },
+    projectNote: projectNote.trim(),
+    items: sourceItems.map(item => {
+      const localizedProduct = getLocalizedProduct(item.product, locale);
+      return {
+        sku: item.product.sku,
+        name: cleanProductName(localizedProduct.name),
+        brand: getSafeBrand(item.product.brand, localizedProduct.name),
+        quantity: item.quantity,
+        unit: item.product.unit || '',
+        referencePrice: item.product.price || 'Liên hệ báo giá',
+        note: item.projectNote || '',
+        specifications: formatRfqVariantSpecifications(item.product)
+      };
+    }),
+    isLocalMock: options.isLocalMock
+  });
+
+  const markLocalMockSubmission = () => {
+    const localReferenceCode = draftReferenceCode.replace(/^RFQ-DRAFT-/, 'RFQ-LOCAL-');
+    setSubmittedExportDocument(createExportDocument(localReferenceCode, cartItems, {
+      isLocalMock: true,
+      referenceLabel: t('cart_rfq.draft_reference')
+    }));
+    setIsLocalMockSubmission(true);
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+    onClearCart();
+  };
 
   const handleProcessBOM = (customText?: string) => {
     const rawText = customText !== undefined ? customText : bomInput;
@@ -182,67 +243,121 @@ export default function CartQuote({
       }))
     };
 
+    const isLocalDev = ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname);
+    let res: Response;
     try {
-      const res = await fetch('/api/submit_quote.php', {
+      res = await fetch('/api/submit_quote.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-
-      if (res.ok) {
-        const data = await res.json().catch(() => ({ success: true }));
-        if (data.success !== false) {
-          setIsSubmitting(false);
-          setIsSubmitted(true);
-          onClearCart();
-          return;
-        }
-        throw new Error(data.message || 'Lỗi xử lý tiếp nhận báo giá.');
-      }
-
-      // If in local development or server returns non-200, check if 404 (dev server without PHP)
-      if (res.status === 404 && window.location.hostname === 'localhost') {
-        console.log('[LOCAL DEV MOCK] Đã tiếp nhận đơn B2B RFQ giả lập trên localhost:', payload);
-        setIsSubmitting(false);
-        setIsSubmitted(true);
-        onClearCart();
-        return;
-      }
-
-      throw new Error(`Máy chủ phản hồi mã lỗi: ${res.status}`);
-    } catch (err: any) {
-      // In localhost without PHP backend, simulate successful flow for UI testing
-      if (window.location.hostname === 'localhost') {
+    } catch (err: unknown) {
+      if (isLocalDev) {
         console.warn('[LOCAL DEV MOCK] Backend /api/submit_quote.php không khả dụng trên Vite dev server, chuyển sang chế độ test thành công:', payload);
-        setIsSubmitting(false);
-        setIsSubmitted(true);
-        onClearCart();
+        markLocalMockSubmission();
         return;
       }
 
-      console.error('Lỗi gửi báo giá:', err);
       setIsSubmitting(false);
-      setErrorMessage('Không thể kết nối đến máy chủ tiếp nhận báo giá. Quý khách vui lòng gọi Hotline 0943.301.886 hoặc Zalo để được hỗ trợ tức thời.');
+      setErrorMessage('Không thể kết nối đến máy chủ tiếp nhận báo giá. Quý khách vui lòng gọi Hotline 0915.168.824 hoặc Zalo để được hỗ trợ tức thời.');
+      return;
+    }
+
+    if (res.status === 404 && isLocalDev) {
+      console.log('[LOCAL DEV MOCK] Đã tiếp nhận đơn B2B RFQ giả lập trên localhost:', payload);
+      markLocalMockSubmission();
+      return;
+    }
+
+    try {
+      if (!res.ok) {
+        throw new Error(`Máy chủ phản hồi mã lỗi: ${res.status}`);
+      }
+
+      let responseBody: unknown;
+      try {
+        responseBody = await res.json();
+      } catch {
+        throw new Error('Máy chủ trả về phản hồi không phải JSON hợp lệ. Yêu cầu báo giá chưa được xác nhận.');
+      }
+
+      const data = parseSuccessfulRfqSubmission(responseBody);
+      const serverReference = data.rfq_id || '';
+      trackGenerateLead(serverReference || draftReferenceCode, cartItems.length, false);
+      setSubmittedExportDocument(createExportDocument(serverReference || draftReferenceCode, cartItems, {
+        referenceLabel: serverReference ? t('cart_rfq.rfq_reference') : t('cart_rfq.draft_reference')
+      }));
+      setIsLocalMockSubmission(false);
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+      onClearCart();
+    } catch (err: unknown) {
+      setIsSubmitting(false);
+      setErrorMessage(err instanceof Error ? err.message : 'Máy chủ không xác nhận tiếp nhận yêu cầu báo giá.');
     }
   };
 
-  const handleExportCSV = () => {
-    if (cartItems.length === 0) return;
-    let csvContent = "\uFEFFSTT,Mã SKU,Tên Thiết Bị,Hãng,Số Lượng,Đơn Giá Tham Khảo\n";
-    cartItems.forEach((item, idx) => {
-      const locP = getLocalizedProduct(item.product, locale);
-      const safeB = getSafeBrand(item.product.brand, locP.name);
-      csvContent += `${idx + 1},"${item.product.sku}","${cleanProductName(locP.name)}","${safeB}",${item.quantity},"${item.product.price || 'Báo giá dự án'}"\n`;
-    });
+  const handleExportCSV = (requestedDocument?: RfqExportDocument) => {
+    setExportError(null);
+    const exportDocument = requestedDocument || createExportDocument(draftReferenceCode);
+    if (exportDocument.items.length === 0) return;
+    const csvContent = createRfqCsv({
+      name: COMPANY_INFO.name,
+      fullNameEn: COMPANY_INFO.fullNameEn,
+      taxId: COMPANY_INFO.taxId,
+      address: COMPANY_INFO.headquartersFull,
+      hotline: COMPANY_INFO.hotline,
+      email: COMPANY_INFO.email,
+      website: COMPANY_INFO.websiteName,
+      logoUrl: `${window.location.origin}/logos/TTV_LOGO_Horizontal_Dark.svg`
+    }, exportDocument);
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.setAttribute("href", url);
-    link.setAttribute("download", `Protools_RFQ_Estimate_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    triggerRfqDownload(
+      blob,
+      `TTVina_${exportDocument.referenceCode.replace(/[^a-z0-9_-]/gi, '_')}.csv`
+    );
+  };
+
+  const handleExportXLSX = (requestedDocument?: RfqExportDocument) => {
+    setExportError(null);
+    const exportDocument = requestedDocument || createExportDocument(draftReferenceCode);
+    if (exportDocument.items.length === 0) return;
+    const xlsxContent = createRfqXlsx({
+      name: COMPANY_INFO.name,
+      fullNameEn: COMPANY_INFO.fullNameEn,
+      taxId: COMPANY_INFO.taxId,
+      address: COMPANY_INFO.headquartersFull,
+      hotline: COMPANY_INFO.hotline,
+      email: COMPANY_INFO.email,
+      website: COMPANY_INFO.websiteName,
+      logoUrl: `${window.location.origin}/logos/TTV_LOGO_Horizontal_Dark.svg`
+    }, exportDocument);
+    const blob = new Blob([new Uint8Array(xlsxContent).buffer as ArrayBuffer], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    });
+    triggerRfqDownload(
+      blob,
+      `TTVina_${exportDocument.referenceCode.replace(/[^a-z0-9_-]/gi, '_')}.xlsx`
+    );
+  };
+
+  const handleExportPDF = (requestedDocument?: RfqExportDocument) => {
+    setExportError(null);
+    const exportDocument = requestedDocument || createExportDocument(draftReferenceCode);
+    if (exportDocument.items.length === 0) return;
+    const opened = openRfqPrintDocument(createRfqPrintableHtml({
+      name: COMPANY_INFO.name,
+      fullNameEn: COMPANY_INFO.fullNameEn,
+      taxId: COMPANY_INFO.taxId,
+      address: COMPANY_INFO.headquartersFull,
+      hotline: COMPANY_INFO.hotline,
+      email: COMPANY_INFO.email,
+      website: COMPANY_INFO.websiteName,
+      logoUrl: `${window.location.origin}/logos/TTV_LOGO_Horizontal_Dark.svg`
+    }, exportDocument));
+    if (!opened) {
+      setExportError(t('cart_rfq.pdf_popup_blocked'));
+    }
   };
 
   if (isSubmitted) {
@@ -255,10 +370,12 @@ export default function CartQuote({
 
           <div className="space-y-2">
             <h1 className="font-display text-3xl font-extrabold text-[#0F172A] uppercase">
-              Yêu Cầu Báo Giá Đã Gửi Thành Công!
+              {isLocalMockSubmission ? t('cart_rfq.local_test_complete') : 'Yêu Cầu Báo Giá Đã Gửi Thành Công!'}
             </h1>
             <p className="text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
-              Đội ngũ Kỹ sư Dự án của Protools (T&T VINA) đã tiếp nhận danh mục thiết bị của quý công ty. Chúng tôi sẽ gửi Bảng báo giá chính thức kèm hồ sơ năng lực qua Email & Zalo trong vòng <strong className="text-slate-900">15 – 30 phút</strong>.
+              {isLocalMockSubmission
+                ? t('cart_rfq.local_mock_notice')
+                : <>Đội ngũ Kỹ sư Dự án của Protools (T&T VINA) đã tiếp nhận danh mục thiết bị của quý công ty. Chúng tôi sẽ gửi Bảng báo giá chính thức kèm hồ sơ năng lực qua Email & Zalo trong vòng <strong className="text-slate-900">15 – 30 phút</strong>.</>}
             </p>
           </div>
 
@@ -269,16 +386,50 @@ export default function CartQuote({
             <div>Doanh nghiệp: <strong>{companyName || 'Công ty T&T Partner'}</strong></div>
             <div>Người phụ trách: <strong>{contactName || 'Kỹ sư Thu mua'}</strong></div>
             <div>Số điện thoại: <strong>{phone || '0982.xxx.xxx'}</strong></div>
-            <div>Trạng thái: <span className="text-emerald-600 font-semibold">Đã chuyển giao bộ phận B2B Sales</span></div>
+            {submittedExportDocument && (
+              <div>{submittedExportDocument.referenceLabel || t('cart_rfq.rfq_reference')}: <strong className="font-mono">{submittedExportDocument.referenceCode}</strong></div>
+            )}
+            <div>Trạng thái: <span className={`font-semibold ${isLocalMockSubmission ? 'text-amber-700' : 'text-emerald-600'}`}>
+              {isLocalMockSubmission ? t('cart_rfq.local_mock_notice') : 'Đã chuyển giao bộ phận B2B Sales'}
+            </span></div>
           </div>
 
-          <div className="pt-4 flex justify-center gap-4">
+          {submittedExportDocument && (
+            <div className="pt-2 flex flex-wrap justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => handleExportCSV(submittedExportDocument)}
+                className="min-h-11 px-4 rounded-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D]"
+              >
+                <FileSpreadsheet className="inline-block w-4 h-4 mr-2 align-middle" />{t('cart_rfq.download_csv')}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleExportXLSX(submittedExportDocument)}
+                className="min-h-11 px-4 rounded-xs bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border border-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D]"
+              >
+                <FileSpreadsheet className="inline-block w-4 h-4 mr-2 align-middle" />{t('cart_rfq.download_xlsx')}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleExportPDF(submittedExportDocument)}
+                className="min-h-11 px-4 rounded-xs bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border border-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D]"
+              >
+                <Printer className="inline-block w-4 h-4 mr-2 align-middle" />{t('cart_rfq.print_pdf')}
+              </button>
+            </div>
+          )}
+
+          {exportError && <p role="alert" className="text-sm text-red-700">{exportError}</p>}
+
+          <div className="pt-2 flex justify-center gap-4">
             <button
+              type="button"
               onClick={() => {
                 setIsSubmitted(false);
                 onNavigate('home');
               }}
-              className="px-8 py-3 rounded-xs bg-[#00478D] hover:bg-[#003B75] text-white font-display font-bold text-xs uppercase tracking-wider shadow-md transition-all cursor-pointer"
+              className="min-h-11 px-8 rounded-xs bg-[#00478D] hover:bg-[#003B75] text-white font-display font-bold text-xs uppercase tracking-wider shadow-md transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D]"
             >
               Quay Về Trang Chủ
             </button>
@@ -324,14 +475,36 @@ export default function CartQuote({
 
               {cartItems.length > 0 && (
                 <button
-                  onClick={handleExportCSV}
-                  className="px-4 py-2 rounded-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider border border-emerald-300 transition-colors flex items-center gap-1.5 cursor-pointer"
+                  type="button"
+                  onClick={() => handleExportCSV()}
+                  className="min-h-11 px-4 rounded-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider border border-emerald-300 transition-colors flex items-center gap-1.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D]"
                 >
                   <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" />
                   <span>{t('cart_rfq.download_csv')}</span>
                 </button>
               )}
+              {cartItems.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => handleExportXLSX()}
+                  className="min-h-11 px-4 rounded-xs bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold uppercase tracking-wider border border-slate-300 transition-colors flex items-center gap-1.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D]"
+                >
+                  <FileSpreadsheet className="w-3.5 h-3.5" />
+                  <span>{t('cart_rfq.download_xlsx')}</span>
+                </button>
+              )}
+              {cartItems.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => handleExportPDF()}
+                  className="min-h-11 px-4 rounded-xs bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold uppercase tracking-wider border border-slate-300 transition-colors flex items-center gap-1.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D]"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>{t('cart_rfq.print_pdf')}</span>
+                </button>
+              )}
             </div>
+            {exportError && <p role="alert" className="text-sm text-red-700">{exportError}</p>}
           </div>
         </div>
       </div>
@@ -577,16 +750,17 @@ export default function CartQuote({
                   </div>
 
                   <div>
-                    <label className="font-bold text-slate-700 block mb-1">
+                    <label htmlFor="rfq-company" className="font-bold text-slate-700 block mb-1">
                       Tên Doanh Nghiệp / Nhà Máy <span className="text-red-500">*</span>
                     </label>
                     <div className="relative">
                       <input
+                        id="rfq-company"
                         type="text"
                         required
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
-                        placeholder="VD: Công ty TNHH Điện Tử Samsung / Foxconn..."
+                        placeholder="VD: Công ty TNHH Sản Xuất Công Nghiệp..."
                         className="w-full h-10 pl-9 pr-3 rounded-xs border border-slate-200 focus:outline-none focus:border-[#00478D] font-medium text-slate-800"
                       />
                       <Building2 className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -595,11 +769,12 @@ export default function CartQuote({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="font-bold text-slate-700 block mb-1">
+                      <label htmlFor="rfq-contact" className="font-bold text-slate-700 block mb-1">
                         Người Phụ Trách / Kỹ Sư <span className="text-red-500">*</span>
                       </label>
                       <div className="relative">
                         <input
+                          id="rfq-contact"
                           type="text"
                           required
                           value={contactName}
@@ -612,16 +787,17 @@ export default function CartQuote({
                     </div>
 
                     <div>
-                      <label className="font-bold text-slate-700 block mb-1">
+                      <label htmlFor="rfq-phone" className="font-bold text-slate-700 block mb-1">
                         Số Điện Thoại / Zalo <span className="text-red-500">*</span>
                       </label>
                       <div className="relative">
                         <input
+                          id="rfq-phone"
                           type="tel"
                           required
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          placeholder="0982.xxx.xxx"
+                          placeholder="0915.xxx.xxx"
                           className="w-full h-10 pl-9 pr-3 rounded-xs border border-slate-200 focus:outline-none focus:border-[#00478D] font-medium text-slate-800"
                         />
                         <PhoneCall className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -630,11 +806,12 @@ export default function CartQuote({
                   </div>
 
                   <div>
-                    <label className="font-bold text-slate-700 block mb-1">
+                    <label htmlFor="rfq-email" className="font-bold text-slate-700 block mb-1">
                       Email Nhận File Báo Giá (PDF)
                     </label>
                     <div className="relative">
                       <input
+                        id="rfq-email"
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -646,23 +823,25 @@ export default function CartQuote({
                   </div>
 
                   <div>
-                    <label className="font-bold text-slate-700 block mb-1">
+                    <label htmlFor="rfq-location" className="font-bold text-slate-700 block mb-1">
                       Khu Công Nghiệp / Địa Điểm Giao Hàng
                     </label>
                     <input
+                      id="rfq-location"
                       type="text"
                       value={factoryLocation}
                       onChange={(e) => setFactoryLocation(e.target.value)}
-                      placeholder="VD: KCN Yên Phong, Bắc Ninh hoặc KCN VSIP Hải Phòng..."
+                      placeholder="VD: KCN Liên Hà Thái, Thái Bình hoặc KCN Quế Võ, Bắc Ninh..."
                       className="w-full h-10 px-3 rounded-xs border border-slate-200 focus:outline-none focus:border-[#00478D] font-medium text-slate-800"
                     />
                   </div>
 
                   <div>
-                    <label className="font-bold text-slate-700 block mb-1">
+                    <label htmlFor="rfq-note" className="font-bold text-slate-700 block mb-1">
                       Yêu Cầu Kỹ Thuật Đặc Biệt (Nếu có)
                     </label>
                     <textarea
+                      id="rfq-note"
                       rows={3}
                       value={projectNote}
                       onChange={(e) => setProjectNote(e.target.value)}

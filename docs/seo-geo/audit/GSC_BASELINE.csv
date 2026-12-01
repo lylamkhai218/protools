@@ -1,0 +1,25 @@
+period_start,period_end,property,search_type,dimension,page,query,device,country,clicks,impressions,ctr,position,source,exported_at,notes
+2026-10-23,2026-11-28,https://protools.com.vn/,web,summary,,,all,all,34,848,4.0%,5.6,GSC Web Performance (browser audit),2026-12-01,16m equals 3m because property added 2026-10-24
+2026-10-23,2026-11-28,https://protools.com.vn/,generative_ai_search,summary,,,all,all,,176,,,GSC Generative AI Features (Experimental),2026-12-01,18 pages cited; impressions are subset of Web 848 (do NOT add together); clicks/CTR/pos not reported
+2026-10-23,2026-11-28,https://protools.com.vn/,web,query,,protools việt nam,all,all,6,28,,,GSC Top Query #1,2026-12-01,Brand query
+2026-10-23,2026-11-28,https://protools.com.vn/,web,query,,công ty tnhh công nghiệp t&t vina,all,all,5,24,,,GSC Top Query #2,2026-12-01,Brand query
+2026-10-23,2026-11-28,https://protools.com.vn/,web,query,,công ty tnhh công nghiệp protools việt nam,all,all,2,67,,,GSC Top Query #3,2026-12-01,Brand query
+2026-10-23,2026-11-28,https://protools.com.vn/,web,query,,protools,all,all,1,75,,,GSC Top Query #4,2026-12-01,Brand query
+2026-10-23,2026-11-28,https://protools.com.vn/,web,query,,protool,all,all,1,45,,,GSC Top Query #5,2026-12-01,Brand typo
+2026-10-23,2026-11-28,https://protools.com.vn/,web,query,,peotool,all,all,1,32,,,GSC Top Query #6,2026-12-01,Brand typo
+2026-10-23,2026-11-28,https://protools.com.vn/,web,query,,t&t vina,all,all,1,29,,,GSC Top Query #7,2026-12-01,Brand query
+2026-10-23,2026-11-28,https://protools.com.vn/,web,query,,công ty protools,all,all,1,27,,,GSC Top Query #8,2026-12-01,Brand query
+2026-10-23,2026-11-28,https://protools.com.vn/,web,query,,công ty t&t vina,all,all,0,29,,,GSC Top Query #9,2026-12-01,Brand query
+2026-10-23,2026-11-28,https://protools.com.vn/,web,query,,pro tools,all,all,0,15,,,GSC Top Query #10,2026-12-01,Brand query
+2026-10-23,2026-11-28,https://protools.com.vn/,web,page,https://protools.com.vn/,,all,all,26,624,,,GSC Top Page #1,2026-12-01,Homepage
+2026-10-23,2026-11-28,https://protools.com.vn/,web,page,https://protools.com.vn/gioi-thieu-436/,,all,all,3,74,,,GSC Top Page #2,2026-12-01,Legacy 301 to /lien-he/
+2026-10-23,2026-11-28,https://protools.com.vn/,web,page,https://protools.com.vn/lien-he/,,all,all,2,96,,,GSC Top Page #3,2026-12-01,Contact page
+2026-10-23,2026-11-28,https://protools.com.vn/,web,page,https://protools.com.vn/san-pham/khop-noi-goc-90-khop-xoay-360-kfw-d-sat-gf-mp-kfw-series,,all,all,1,10,,,GSC Top Page #4,2026-12-01,Legacy 301 slug
+2026-10-23,2026-11-28,https://protools.com.vn/,web,page,https://protools.com.vn/murrplastik/products/ong-luon-day-cap-va-phu-kien,,all,all,1,9,,,GSC Top Page #5,2026-12-01,BROKEN in repo; 301 rescue queued in Patch 1
+2026-10-23,2026-11-28,https://protools.com.vn/,generative_ai_search,page,https://protools.com.vn/,,all,all,,112,,,GSC GenAI Top Page #1,2026-12-01,AI Overviews/AI Mode impressions
+2026-10-23,2026-11-28,https://protools.com.vn/,generative_ai_search,page,https://protools.com.vn/gioi-thieu-436/,,all,all,,32,,,GSC GenAI Top Page #2,2026-12-01,AI Overviews/AI Mode impressions
+2026-10-23,2026-11-28,https://protools.com.vn/,generative_ai_search,page,https://protools.com.vn/lien-he/,,all,all,,24,,,GSC GenAI Top Page #3,2026-12-01,AI Overviews/AI Mode impressions
+2026-10-23,2026-11-28,https://protools.com.vn/,generative_ai_search,page,https://protools.com.vn/murrplastik/products/ong-luon-day-cap-va-phu-kien,,all,all,,5,,,GSC GenAI Top Page #4,2026-12-01,MISSING in repo; 301 rescue queued in Patch 1
+2026-10-23,2026-11-28,https://protools.com.vn/,generative_ai_search,page,https://protools.com.vn/san-pham/khop-noi-goc-90-khop-xoay-360-luon-cap-murrplastik-kfw-d-mp-kfw-series,,all,all,,4,,,GSC GenAI Top Page #5,2026-12-01,Product page AI impressions
+2026-10-23,2026-11-28,https://protools.com.vn/,generative_ai_search,page,https://protools.com.vn/san-pham/kep-giu-ong-luon-cap-1-manh-uhe-p09-den-p48-m12-den-m50-mp-uhe-series,,all,all,,2,,,GSC GenAI Top Page #6,2026-12-01,Product page AI impressions
+2026-09-01,2026-11-30,https://protools.com.vn/,bing_ai_performance,summary,,,all,all,,,,,Bing Webmaster Tools AI Performance BETA,2026-12-01,"NO_DATA: site newly imported 2026-12-01, 48h initial processing pending until 2026-12-03"

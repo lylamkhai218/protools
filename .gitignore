@@ -48,6 +48,16 @@ graphify-out/
 !public/office/
 public/office/*
 !public/office/.htaccess
+
+# Reviewed WMS application source only. Keep warehouse datasets, backups,
+# uploads, and local runtime configuration excluded from version control.
+!public/kho/
+public/kho/*
+!public/kho/.htaccess
+!public/kho/api.php
+!public/kho/index.php
+!public/kho/print_labels.php
+!public/kho/wms_batch_service.php
 !public/office/api.php
 !public/office/api_production.php
 !public/office/auth.php

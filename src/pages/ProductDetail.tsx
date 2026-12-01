@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
   ArrowLeft, 
   ShoppingCart, 
@@ -28,8 +28,11 @@ import { PRODUCTS, COMPANY_INFO, getSalesRepForProduct } from '../data';
 import { useTranslation } from '../i18n/LanguageContext';
 import { getLocalizedProduct } from '../i18n/productTranslations';
 import { generateProductSEODescription } from '../utils/seoDescription';
+import { getRelatedEngineeringLinks } from '../utils/murrplastikTaxonomy';
 import { getProductPath } from '../utils/slugify';
 import { getSafeBrand, cleanProductName } from '../utils/brandNormalizer';
+import { getVariantSpecColumns, getVariantSpecValue } from '../utils/variantSpecGrid';
+import { trackContactClick, trackViewItem, trackViewTechnicalSpecs } from '../utils/analytics';
 
 interface ProductDetailProps {
   product: Product;
@@ -54,6 +57,7 @@ export default function ProductDetail({
   const [selectedImage, setSelectedImage] = useState<string>(defaultImage);
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(null);
   const [quantity, setQuantity] = useState<number>(1);
+  const [variantQuantities, setVariantQuantities] = useState<Record<string, number>>({});
   const [copiedSku, setCopiedSku] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'specs' | 'features' | 'docs'>('specs');
@@ -83,7 +87,8 @@ export default function ProductDetail({
       const matched = product.variants.find(v => 
         v.id.toLowerCase() === param || 
         v.name.toLowerCase().includes(param) ||
-        (v.sku && v.sku.toLowerCase() === param)
+        (v.sku && v.sku.toLowerCase() === param) ||
+        (v.mpn && v.mpn.toLowerCase() === param)
       );
 
       setSelectedVariant(matched || product.variants[0]);
@@ -108,11 +113,36 @@ export default function ProductDetail({
   };
 
   const effectiveSku = selectedVariant?.sku || p?.sku || '';
+  const effectiveMpn = selectedVariant?.mpn || p?.mpn;
   const effectiveName = selectedVariant ? `${cleanProductName(p?.name)} (${cleanProductName(selectedVariant.name)})` : cleanProductName(p?.name || '');
   const effectiveBrand = getSafeBrand(p?.brand || product.brand, effectiveName);
   const effectiveShortDesc = selectedVariant?.shortDesc || p?.shortDesc || seoData?.richDescription;
   const effectiveHighlights = selectedVariant?.highlights || p?.highlights;
   const effectiveSpecs = selectedVariant?.specs ? { ...p?.specs, ...selectedVariant.specs } : (p?.specs || {});
+  const activeMeta = selectedVariant || p;
+  const variantSpecColumns = useMemo(() => getVariantSpecColumns(product?.variants || []), [product?.id, product?.variants]);
+
+  const productForVariant = (variant: ProductVariant | null): Product => variant ? {
+    ...product,
+    id: `${product.id}-${variant.id}`,
+    name: `${product.name} (${variant.name})`,
+    sku: variant.sku || product.sku,
+    mpn: variant.mpn || product.mpn,
+    hsCode: variant.hsCode || product.hsCode,
+    countryOfOrigin: variant.countryOfOrigin || product.countryOfOrigin,
+    grossWeight: variant.grossWeight ?? product.grossWeight,
+    weightUnit: variant.weightUnit || product.weightUnit,
+    moq: variant.moq ?? product.moq,
+    packagingUnit: variant.packagingUnit ?? product.packagingUnit,
+    packUnit: variant.packUnit || product.packUnit,
+    verification: variant.verification || product.verification,
+    variants: [variant],
+    image: variant.image || product.image,
+    specs: variant.specs ? { ...product.specs, ...variant.specs } : product.specs,
+    shortDesc: variant.shortDesc || product.shortDesc,
+    highlights: variant.highlights || product.highlights,
+    unit: variant.unit || product.unit
+  } : product;
 
   const handleCopy = (text: string, key: string, e?: React.MouseEvent) => {
     if (e) {
@@ -150,24 +180,21 @@ export default function ProductDetail({
 
     setCopiedZaloQuote(true);
     setTimeout(() => setCopiedZaloQuote(false), 3000);
+    trackContactClick('zalo', 'product_detail_fast_quote');
     const targetUrl = rep.zaloUrl || `https://zalo.me/${rep.rawPhone}`;
     window.open(targetUrl, '_blank');
   };
 
   const handleAddToCartWithVariant = () => {
-    const productToAdd: Product = selectedVariant ? {
-      ...product,
-      id: `${product.id}-${selectedVariant.id}`,
-      name: `${product.name} (${selectedVariant.name})`,
-      sku: effectiveSku,
-      image: selectedVariant.image || product.image,
-      specs: effectiveSpecs,
-      shortDesc: effectiveShortDesc || product.shortDesc,
-      highlights: effectiveHighlights,
-      unit: selectedVariant.unit || product.unit
-    } : product;
+    onAddToCart(productForVariant(selectedVariant), quantity);
+    onNavigate('cart');
+  };
 
-    onAddToCart(productToAdd, quantity);
+  const handleAddVariantRow = (variant: ProductVariant) => {
+    const rowQuantity = Math.min(999, Math.max(1, Math.floor(variantQuantities[variant.id] || 1)));
+    setVariantQuantities(current => ({ ...current, [variant.id]: rowQuantity }));
+    handleSelectVariant(variant);
+    onAddToCart(productForVariant(variant), rowQuantity);
     onNavigate('cart');
   };
 
@@ -175,8 +202,10 @@ export default function ProductDetail({
     if (product) {
       setSelectedImage(product.image || '');
       setQuantity(1);
+      setVariantQuantities({});
       setActiveTab('specs');
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      trackViewItem(product);
     }
   }, [product?.id, product?.image]);
 
@@ -537,6 +566,68 @@ export default function ProductDetail({
                 </div>
               )}
 
+              {product.variants && product.variants.length > 0 && (
+                <section aria-labelledby="variant-spec-grid-title" className="space-y-3 pt-1">
+                  <div>
+                    <h3 id="variant-spec-grid-title" className="font-display text-sm font-bold text-slate-900">
+                      {locale === 'vi' ? 'Thông số và số lượng theo SKU' : 'Specifications and quantity by SKU'}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-1">
+                      {variantSpecColumns.length > 0
+                        ? (locale === 'vi' ? 'Chỉ hiển thị các thông số có giá trị khác nhau giữa các biến thể.' : 'Only specifications that differ between variants are shown.')
+                        : (locale === 'vi' ? 'Chưa có thông số khác nhau được khai báo; vẫn có thể chọn số lượng theo từng SKU.' : 'No varying specifications are available; quantity selection by SKU is still available.')}
+                    </p>
+                  </div>
+                  <div className="variant-spec-grid-scroll max-w-full overflow-x-auto rounded-xs border border-slate-200">
+                    <table className="variant-spec-grid-table w-full min-w-[760px] text-left border-collapse text-xs">
+                      <caption className="sr-only">{locale === 'vi' ? 'Bảng thông số và chọn số lượng theo SKU' : 'Variant specifications and quantity by SKU'}</caption>
+                      <thead className="bg-slate-50 text-slate-600">
+                        <tr>
+                          <th scope="col" className="px-3 py-3 font-bold">SKU</th>
+                          <th scope="col" className="px-3 py-3 font-bold">{locale === 'vi' ? 'Biến thể' : 'Variant'}</th>
+                          {variantSpecColumns.map(column => <th scope="col" key={column} className="px-3 py-3 font-bold whitespace-nowrap">{column}</th>)}
+                          <th scope="col" className="px-3 py-3 font-bold">{locale === 'vi' ? 'Số lượng' : 'Quantity'}</th>
+                          <th scope="col" className="px-3 py-3 font-bold">{locale === 'vi' ? 'Thao tác' : 'Action'}</th>
+                        </tr>
+                      </thead>
+                        <tbody className="divide-y divide-slate-200">
+                          {product.variants.map(variant => (
+                            <tr key={variant.id} className="bg-white">
+                              <th scope="row" className="px-3 py-2.5 font-mono font-bold text-slate-900 whitespace-nowrap">
+                                <span>{variant.sku || variant.id}</span>
+                                {variant.mpn && (
+                                  <span className="ml-1.5 inline-block rounded-xs bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 border border-emerald-200">
+                                    MPN
+                                  </span>
+                                )}
+                              </th>
+                            <td className="px-3 py-2.5 text-slate-700">{variant.name}</td>
+                            {variantSpecColumns.map(column => <td key={column} className="px-3 py-2.5 text-slate-700 whitespace-nowrap">{getVariantSpecValue(variant, column)}</td>)}
+                            <td className="px-3 py-2.5">
+                              <input
+                                type="number"
+                                min="1"
+                                max="999"
+                                step="1"
+                                value={variantQuantities[variant.id] || 1}
+                                onChange={event => setVariantQuantities(current => ({ ...current, [variant.id]: Math.min(999, Math.max(1, parseInt(event.target.value, 10) || 1)) }))}
+                                aria-label={`${locale === 'vi' ? 'Số lượng cho SKU' : 'Quantity for SKU'} ${variant.sku || variant.name}`}
+                                className="h-12 w-20 rounded-xs border border-slate-300 px-2 text-center font-mono text-sm tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D]"
+                              />
+                            </td>
+                            <td className="px-3 py-2.5">
+                              <button type="button" onClick={() => handleAddVariantRow(variant)} aria-label={`${locale === 'vi' ? 'Thêm SKU vào giỏ' : 'Add SKU to cart'} ${variant.sku || variant.name}`} className="min-h-12 whitespace-nowrap rounded-xs bg-[#00478D] px-4 font-bold text-white hover:bg-[#003B75] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D]">
+                                {locale === 'vi' ? 'Thêm vào giỏ' : 'Add to quote'}
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+
               {/* Quantity Selector & Action CTA */}
               <div className="space-y-3 pt-1">
                 <div className="flex items-center gap-3">
@@ -678,7 +769,10 @@ export default function ProductDetail({
           {/* Tab Headers */}
           <div className="flex border-b border-slate-200 bg-slate-50 overflow-x-auto">
             <button
-              onClick={() => setActiveTab('specs')}
+              onClick={() => {
+                setActiveTab('specs');
+                trackViewTechnicalSpecs(effectiveSku || p.id, 'specs');
+              }}
               className={`px-6 py-4 text-xs font-bold uppercase tracking-wider font-display border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === 'specs'
                   ? 'border-[#00478D] bg-white text-[#00478D]'
@@ -689,7 +783,10 @@ export default function ProductDetail({
             </button>
 
             <button
-              onClick={() => setActiveTab('features')}
+              onClick={() => {
+                setActiveTab('features');
+                trackViewTechnicalSpecs(effectiveSku || p.id, 'features');
+              }}
               className={`px-6 py-4 text-xs font-bold uppercase tracking-wider font-display border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === 'features'
                   ? 'border-[#00478D] bg-white text-[#00478D]'
@@ -700,7 +797,10 @@ export default function ProductDetail({
             </button>
 
             <button
-              onClick={() => setActiveTab('docs')}
+              onClick={() => {
+                setActiveTab('docs');
+                trackViewTechnicalSpecs(effectiveSku || p.id, 'docs');
+              }}
               className={`px-6 py-4 text-xs font-bold uppercase tracking-wider font-display border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === 'docs'
                   ? 'border-[#00478D] bg-white text-[#00478D]'
@@ -727,13 +827,32 @@ export default function ProductDetail({
                 <div className="border border-slate-200 rounded-xs overflow-x-auto">
                   <table className="w-full min-w-[340px] text-left border-collapse text-xs">
                     <tbody className="divide-y divide-slate-200">
-                      {Object.entries((effectiveSpecs && Object.keys(effectiveSpecs).length > 0) ? effectiveSpecs : {
-                        'Hãng sản xuất': effectiveBrand,
-                        'Mã sản phẩm (SKU)': effectiveSku || p.id,
-                        'Chuyên mục': p.category || 'Linh kiện & Thiết bị công nghiệp',
-                        'Kho hàng': p.stockLocation || 'VPGD & Kho Hà Nội',
-                        'Tình trạng': (p.stock || 0) > 0 ? 'Sẵn hàng' : 'Liên hệ đặt hàng'
-                      }).map(([specKey, specVal], idx) => {
+                      {(() => {
+                        const baseEntries: Array<[string, string]> = Object.entries((effectiveSpecs && Object.keys(effectiveSpecs).length > 0) ? effectiveSpecs : {
+                          'Hãng sản xuất': effectiveBrand,
+                          'Mã sản phẩm (SKU)': effectiveSku || p.id,
+                          'Chuyên mục': p.category || 'Linh kiện & Thiết bị công nghiệp',
+                          'Kho hàng': p.stockLocation || 'VPGD & Kho Hà Nội',
+                          'Tình trạng': (p.stock || 0) > 0 ? 'Sẵn hàng' : 'Liên hệ đặt hàng'
+                        }).map(([k, v]) => [k, String(v)]);
+                        const existingKeys = new Set(baseEntries.map(([k]) => k.toLowerCase()));
+                        if (effectiveMpn && !existingKeys.has('mpn (mã hãng)')) {
+                          baseEntries.push(['MPN (Mã hãng)', effectiveMpn]);
+                        }
+                        if (activeMeta?.hsCode && !existingKeys.has('mã hs (hs code)')) {
+                          baseEntries.push(['Mã HS (HS Code)', activeMeta.hsCode]);
+                        }
+                        if (activeMeta?.moq !== undefined) {
+                          baseEntries.push(['MOQ đặt hàng tối thiểu', `${activeMeta.moq}${activeMeta.packUnit ? ` ${activeMeta.packUnit}` : ''}`]);
+                        }
+                        if (activeMeta?.packagingUnit !== undefined) {
+                          baseEntries.push(['Quy cách đóng gói', `${activeMeta.packagingUnit}${activeMeta.packUnit ? ` ${activeMeta.packUnit}` : ''}`]);
+                        }
+                        if (activeMeta?.grossWeight !== undefined) {
+                          baseEntries.push(['Trọng lượng đơn vị', `${activeMeta.grossWeight}${activeMeta.weightUnit ? ` ${activeMeta.weightUnit}` : ''}`]);
+                        }
+                        return baseEntries;
+                      })().map(([specKey, specVal], idx) => {
                         let displayVal = specKey === 'Hãng sản xuất' ? getSafeBrand(String(specVal), effectiveName) : specVal;
                         if (typeof displayVal === 'string' && /co[\/, ]*cq/i.test(displayVal)) {
                           displayVal = displayVal.replace(/đầy đủ co[\/, ]*cq[^\.,]*/gi, 'Đầy đủ giấy tờ, chứng từ');
@@ -846,6 +965,29 @@ export default function ProductDetail({
                     </a>
                   </div>
                 </div>
+                {(() => {
+                  const eng = getRelatedEngineeringLinks(product);
+                  if (!eng.group || eng.links.length === 0) return null;
+                  return (
+                    <div className="p-5 rounded-xs bg-slate-50 border border-slate-200 space-y-3 text-xs">
+                      <div className="font-bold text-slate-900 uppercase">
+                        Công cụ CAD &amp; Tài liệu Murrplastik ({eng.group.code} - {eng.group.nameEn})
+                      </div>
+                      <div className="flex flex-wrap gap-2.5">
+                        {eng.links.map(link => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs bg-white border border-slate-200 hover:border-[#00478D] text-[#00478D] font-semibold"
+                          >
+                            <span className="text-[10px] font-mono uppercase text-slate-500">[{link.badge}]</span>
+                            <span>{link.label}</span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
             )}
 
@@ -853,6 +995,36 @@ export default function ProductDetail({
 
         </div>
       </div>
+
+      {/* 3.5 MURRPLASTIK 5-GROUP TAXONOMY & CAD CONFIGURATOR CROSS-LINKS */}
+      {(() => {
+        const eng = getRelatedEngineeringLinks(product);
+        if (!eng.group || eng.links.length === 0) return null;
+        return (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+            <div className="p-4 sm:p-5 rounded-sm bg-slate-50 border border-slate-200 space-y-3">
+              <div>
+                <div className="text-[11px] font-mono font-bold uppercase text-[#00478D]">
+                  Murrplastik {eng.group.code} • {eng.group.nameVi}
+                </div>
+                <p className="text-xs text-slate-600 mt-1">{eng.group.description}</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {eng.links.map(link => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xs bg-white border border-slate-200 hover:border-[#00478D] text-xs font-semibold text-slate-800 hover:text-[#00478D]"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* 4. CROSS-BRAND EQUIVALENTS & COMPATIBLE ACCESSORIES */}
       {relatedProducts.length > 0 && (

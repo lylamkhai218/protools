@@ -21,6 +21,7 @@ function production_http($action,$pdo,$user) {
         }
         if ($action==='production_workbench') json_response($service->workbench(isset($_GET['before'])?max(0,(int)$_GET['before']):0,isset($_GET['wip_before'])?max(0,(int)$_GET['wip_before']):0));
         if ($action==='production_staff_list') json_response($service->staffList());
+        if ($action==='production_stock_search') json_response($service->stockSearch(isset($_GET['q'])?$_GET['q']:''));
         if ($action==='production_remnant_resolve') json_response($service->remnant(isset($_GET['code'])?(string)$_GET['code']:''));
         if ($action==='production_remnant_best_fit') json_response($service->bestRemnant(isset($_GET['stock_item_id'])?$_GET['stock_item_id']:0,isset($_GET['advance_length_meters'])?$_GET['advance_length_meters']:''));
         if ($action==='production_tool_resolve') json_response($service->resolve(isset($_GET['code'])?$_GET['code']:''));

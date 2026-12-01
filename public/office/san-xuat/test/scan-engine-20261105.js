@@ -1,14 +1,29 @@
 /* Local-only OCR. No fuzzy matching and no inventory writes from recognition. */
 window.TTVinaScanner = (() => {
-  let stream, worker, timer, busy = false, generation = 0, previous = '', hits = 0, done, resumeWait, lastCandidate = '';
+  let stream, worker, timer, busy = false, generation = 0, previous = '', hits = 0, done, resumeWait, lastCandidate = '', returnFocusTarget = null;
+  let benchmarkMode = false, benchmarkStartedAt = null, benchmarkFrameCount = 0, benchmarkExpectedCode = '', benchmarkStartHandler = null, benchmarkResetHandler = null;
   const dialog = () => document.getElementById('scanner-dialog');
   const status = text => { document.getElementById('scan-status').textContent = text; };
   const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  async function stop() {
+  function canRestoreFocus(target) {
+    return !!target && target !== document.body && target.isConnected !== false && !target.disabled &&
+      typeof target.focus === 'function' && !(typeof target.closest === 'function' && target.closest('[hidden]'));
+  }
+  async function stop(options) {
+    const shouldRestoreFocus = !options || options.restoreFocus !== false;
+    const previousFocusTarget = returnFocusTarget;
+    returnFocusTarget = null;
     generation++;
     clearTimeout(timer);
     if (resumeWait) { resumeWait(false); resumeWait = null; }
     document.getElementById('scan-resume').hidden = true;
+    const benchmarkStartButton = document.getElementById('benchmark-start');
+    if (benchmarkStartButton) benchmarkStartButton.hidden = true;
+    if (benchmarkStartHandler) window.removeEventListener('production-benchmark-start', benchmarkStartHandler);
+    if (benchmarkResetHandler) window.removeEventListener('production-benchmark-reset', benchmarkResetHandler);
+    benchmarkStartHandler = null;
+    benchmarkResetHandler = null;
+    benchmarkMode = false; benchmarkStartedAt = null; benchmarkFrameCount = 0; benchmarkExpectedCode = '';
     if (stream) stream.getTracks().forEach(track => track.stop());
     stream = null;
     const old = worker; worker = null;
@@ -17,10 +32,20 @@ window.TTVinaScanner = (() => {
     const video = document.getElementById('scan-video');
     if (video) video.srcObject = null;
     if (dialog().open) dialog().close();
-    document.getElementById('open-scanner')?.focus();
+    if (shouldRestoreFocus) {
+      const fallback = document.getElementById('open-scanner');
+      const target = canRestoreFocus(previousFocusTarget) ? previousFocusTarget : fallback;
+      if (canRestoreFocus(target)) target.focus();
+    }
   }
-  async function open(callback, tools) {
-    await stop();
+  async function open(callback, tools, options) {
+    const requestedBy = document.activeElement;
+    await stop({ restoreFocus: false });
+    returnFocusTarget = canRestoreFocus(requestedBy) ? requestedBy : document.getElementById('open-scanner');
+    benchmarkMode = !!(options && options.benchmark);
+    benchmarkExpectedCode = benchmarkMode ? String(options.expectedCode || '').trim() : '';
+    benchmarkStartedAt = null; benchmarkFrameCount = 0;
+    window.lastScanWasBarcode = false;
     const session = generation;
     done = callback; previous = ''; hits = 0; lastCandidate = '';
     document.getElementById('scan-use-current').disabled = true;
@@ -72,7 +97,7 @@ window.TTVinaScanner = (() => {
       }
       document.getElementById('scan-use-current').onclick = () => { if (lastCandidate) finish(lastCandidate); };
       async function read() {
-        if (busy || session !== generation || !worker) return;
+        if (busy || session !== generation || !worker || (benchmarkMode && benchmarkStartedAt === null)) return;
         busy = true;
         try {
           const width = video.videoWidth, height = video.videoHeight;
@@ -100,9 +125,30 @@ window.TTVinaScanner = (() => {
             ctx.putImageData(pixels,0,0);
           }
           status('Đang đọc vùng tem, lượt '+attempts+'. Giữ dòng chữ trong khung…');
+          if (benchmarkMode && benchmarkStartedAt !== null) benchmarkFrameCount++;
           const result = await worker.recognize(canvas);
           if (session !== generation) return;
           const text = result.data.text;
+          if (benchmarkMode) {
+            if (benchmarkStartedAt === null) return;
+            const raw = text.trim().slice(0, 300);
+            if (raw) lastCandidate = raw;
+            const elapsedMs = Math.max(0, Math.min(10000, Math.round(performance.now() - benchmarkStartedAt)));
+            window.dispatchEvent(new CustomEvent('production-benchmark-ocr', { detail: {
+              raw: raw,
+              confidence: Number(result.data.confidence) || 0,
+              frameCount: benchmarkFrameCount,
+              elapsedMs: elapsedMs
+            } }));
+            if (raw && benchmarkExpectedCode && raw === benchmarkExpectedCode) {
+              benchmarkStartedAt = null;
+              clearTimeout(timer);
+            }
+            document.getElementById('ocr-text').textContent = raw || '(Chưa đọc được chữ trong lượt khung này)';
+            document.getElementById('ocr-output').hidden = false;
+            status(raw ? 'Đã có chuỗi OCR tạm thời. Đối chiếu độc lập trước khi ghi kết quả.' : 'Chưa đọc được chữ. Giữ tem trong khung hoặc ghi nhận không đọc được.');
+            return;
+          }
           if (tools.length && Number(result.data.confidence) < 55) {
             status('Chữ chưa rõ để nhận mã. Giữ yên, tránh lóa; có thể chụp ảnh và khoanh sát dòng tem.');
             previous = ''; hits = 0;
@@ -141,10 +187,33 @@ window.TTVinaScanner = (() => {
             status(matches.length > 1 ? 'Có nhiều mã trong khung. Đưa riêng một hộp vào.' : 'Chưa khớp chính xác mã. Chỉnh ánh sáng hoặc đưa tem rõ hơn vào khung.');
           }
         } catch (error) { if (session === generation) status(error.message || 'Chưa đọc được tem.'); }
-        finally { if (session === generation) { busy = false; timer = setTimeout(read, 700); } }
+        finally { if (session === generation) { busy = false; if (!benchmarkMode || benchmarkStartedAt !== null) timer = setTimeout(read, 700); } }
       }
       document.getElementById('scan-capture').onclick = () => { clearTimeout(timer); if (!busy) read(); };
-      read();
+      if (benchmarkMode) {
+        benchmarkStartHandler = () => {
+          if (session !== generation || !benchmarkMode || benchmarkStartedAt !== null) return;
+          clearTimeout(timer);
+          previous = ''; hits = 0; lastCandidate = ''; benchmarkFrameCount = 0;
+          benchmarkStartedAt = performance.now();
+          status('Đang đo. Đọc đúng mã rồi bấm kết quả trước khi hết 10 giây.');
+          read();
+        };
+        benchmarkResetHandler = () => {
+          if (session !== generation || !benchmarkMode) return;
+          clearTimeout(timer);
+          benchmarkStartedAt = null; benchmarkFrameCount = 0; lastCandidate = '';
+          previous = ''; hits = 0;
+          status('Camera vẫn sẵn sàng. Đặt tem kế tiếp vào khung rồi bắt đầu lượt mới.');
+        };
+        window.addEventListener('production-benchmark-start', benchmarkStartHandler);
+        window.addEventListener('production-benchmark-reset', benchmarkResetHandler);
+        document.getElementById('benchmark-start').hidden = false;
+        status('Camera và OCR đã sẵn sàng. Đưa tem vào khung, giữ yên rồi bắt đầu tính giờ.');
+        window.dispatchEvent(new CustomEvent('production-scanner-ready', { detail: { benchmark: true } }));
+      } else {
+        read();
+      }
     } catch (error) {
       if (session !== generation) return;
       if (stream) stream.getTracks().forEach(t => t.stop());
@@ -160,11 +229,11 @@ window.TTVinaScanner = (() => {
       const resume = document.getElementById('scan-resume');
       if (stream) { resume.hidden = false; status('Đã thoát trình phát. Bấm Tiếp tục camera; nếu hình đứng, dùng Chụp ảnh tem.'); resume.onclick = async () => { try { await video.play(); resume.hidden = true; } catch (_) { status('Không phát tiếp được. Đóng và dùng Chụp ảnh tem để đọc.'); } }; }
     });
-    document.getElementById('scan-close').onclick = stop;
-    dialog().addEventListener('cancel', event => { event.preventDefault(); stop(); });
-    dialog().addEventListener('click', event => { if (event.target === dialog()) { const r=dialog().getBoundingClientRect(); if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) stop(); } });
+    document.getElementById('scan-close').onclick = () => { if (!window.lastScanWasBarcode) stop(); };
+    dialog().addEventListener('cancel', event => { if (window.lastScanWasBarcode) return; event.preventDefault(); stop(); });
+    dialog().addEventListener('click', event => { if (window.lastScanWasBarcode) return; if (event.target === dialog()) { const r=dialog().getBoundingClientRect(); if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) stop(); } });
   });
-  window.addEventListener('pagehide', stop);
-  document.addEventListener('visibilitychange', () => { if (document.hidden && !document.getElementById('scan-video').webkitDisplayingFullscreen) stop(); });
+  window.addEventListener('pagehide', () => stop({ restoreFocus: false }));
+  document.addEventListener('visibilitychange', () => { if (!window.lastScanWasBarcode && document.hidden && !document.getElementById('scan-video').webkitDisplayingFullscreen) stop(); });
   return { open, stop };
 })();

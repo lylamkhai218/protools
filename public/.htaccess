@@ -102,7 +102,7 @@ Options -Indexes
   RewriteRule \.(sql|log|db|sqlite|ini|env|bak|bak_.*|old|orig|swp|sh|py|md)$ - [F,L,NC]
 
   # Block direct execution of scripts in static and legacy asset/module directories
-  RewriteRule ^(ckeditor|class|images|uploads|gallery|assets|logos|data|documents|template|style|font|js|player|calendar|ajax|function|global|lib|modules|bomvietnam\.com|htmlstyle|old|preview|robot-dresspack|danh-muc|gio-bao-gia|lien-he|san-pham|tai-lieu)/.*\.(php|phtml|phar|php[0-9]|pht|cgi|pl|sh|py)$ - [F,L,NC]
+  RewriteRule ^(ckeditor|class|images|uploads|gallery|assets|logos|data|documents|template|style|font|js|player|calendar|ajax|function|global|lib|modules|bomvietnam\.com|htmlstyle|old|preview|robot-dresspack|danh-muc|gio-bao-gia|lien-he|san-pham|tai-lieu|kdl|kdp)/.*\.(php|phtml|phar|php[0-9]|pht|cgi|pl|sh|py)$ - [F,L,NC]
 
   # --------------------------------------------------------------------
   # GLOBAL EXPLOIT PAYLOAD & STREAM WRAPPER INTERCEPTION
@@ -130,6 +130,50 @@ Options -Indexes
   RewriteCond %{QUERY_STRING} (?:^|&)mode=internal(?:&|$) [NC]
   RewriteRule ^(.*)$ /$1? [R=301,L]
   RewriteRule ^(internal|noi-bo|kiem-duyet)/?$ / [R=301,L]
+
+  # --------------------------------------------------------------------
+  # LEGACY 2014 PROTOOLS URL MIGRATION (301 TO CANONICAL + 410 GONE)
+  # Eliminates soft-404 duplicate SPA fallbacks reported in GSC
+  # --------------------------------------------------------------------
+  RewriteRule ^r-tec-box-1080\.htm$ /san-pham/r-tec-box-mp-1080/ [R=301,L,NC]
+  RewriteRule ^r-tec-liner-1081\.htm$ /san-pham/r-tec-liner-he-thong-thu-hoi-ong-dan-robot-mp-1081/ [R=301,L,NC]
+  RewriteRule ^fhs-uhe-support-bracket-gia-do-fhs-uhe-1076\.htm$ /san-pham/fhs-uhe-support-bracket-gia-do-fhs-uhe-mp-1076/ [R=301,L,NC]
+  RewriteRule ^khan-lau-phong-sach-1024\.htm$ /san-pham/khan-lau-phong-sach-pvn8044/ [R=301,L,NC]
+  RewriteRule ^may-han-quick-205-791\.htm$ /san-pham/tram-han-cao-tan-quick-205-esd-150w-ttpc-0289/ [R=301,L,NC]
+  RewriteRule ^may-cat-bang-dinh-m1000s-1034\.htm$ /san-pham/may-cat-bang-dinh-m1000s-ttpc-0303/ [R=301,L,NC]
+  RewriteRule ^may-cat-bang-dinh-zcut-9-1036\.htm$ /san-pham/may-cat-bang-dinh-zcut-9-pvn1956/ [R=301,L,NC]
+  RewriteRule ^robot-bat-vit-tu-dong-6-truc-1066\.htm$ /san-pham/robot-bat-vit-tu-dong-6-truc-ttpc-07030/ [R=301,L,NC]
+  RewriteRule ^may-tach-tem-nhan-1150d-1045\.htm$ /san-pham/may-tach-tem-nhan-1150d-ttpc-0107/ [R=301,L,NC]
+  RewriteRule ^day-tiep-dat-chong-tinh-dien-1023\.htm$ /san-pham/day-tiep-dat-chong-tinh-dien-ttpc-0658/ [R=301,L,NC]
+  RewriteRule ^day-truyen-dong-goi-khep-kin-1059\.htm$ /san-pham/day-truyen-dong-goi-khep-kin-pvn6174/ [R=301,L,NC]
+
+  RewriteRule ^gioi-thieu-436/?$ /lien-he/ [R=301,L,NC]
+  RewriteRule ^lien-he-207/?$ /lien-he/ [R=301,L,NC]
+  RewriteRule ^energy-chains-503/?$ /danh-muc/murrplastik/ [R=301,L,NC]
+  RewriteRule ^labeling-499/?$ /murrplastik/ [R=301,L,NC]
+  RewriteRule ^nhip-(esd-469|sa-series-471)/?$ /danh-muc/dung-cu-chong-tinh-dien/ [R=301,L,NC]
+  RewriteRule ^(ban-chai-chong-tinh-dien-939|sung-thoi-ion-kho-1011)\.htm$ /danh-muc/dung-cu-chong-tinh-dien/ [R=301,L,NC]
+  RewriteRule ^(may-do-luc-hp-100-955)\.htm$ /danh-muc/thiet-bi-kiem-tra/ [R=301,L,NC]
+  RewriteRule ^(be-han-thiec-cm-282-965)\.htm$ /danh-muc/thiet-bi-han/ [R=301,L,NC]
+  RewriteRule ^(tegreyuv-resistantbarrel-742|tsgreenuvresistantbarrel-741)\.htm$ /danh-muc/dung-cu-bom-keo/ [R=301,L,NC]
+  RewriteRule ^bang-dinh-892\.htm$ /danh-muc/may-cat-bang-dinh-tu-dong/ [R=301,L,NC]
+  RewriteRule ^(may-kiem-tra-nhiet-do-han-449|thiet-bi-kiem-tra-377)/?$ /danh-muc/thiet-bi-kiem-tra/ [R=301,L,NC]
+  RewriteRule ^may-bom-keo-412/?$ /danh-muc/dung-cu-bom-keo/ [R=301,L,NC]
+  RewriteRule ^thiet-bi-han-352/?$ /danh-muc/thiet-bi-han/ [R=301,L,NC]
+  RewriteRule ^(giam-chan-461|lo-xo-460)/?$ /danh-muc/linh-kien-thiet-bi/ [R=301,L,NC]
+  RewriteRule ^(bong-esd-468|ban-thao-tac-480)/?$ /danh-muc/dung-cu-chong-tinh-dien/ [R=301,L,NC]
+  RewriteRule ^tim-kiem/?$ /san-pham/ [R=301,L,NC]
+  RewriteRule ^danh-muc/(thiet-bi-phong-sach-chong-tinh-dien|thiet-bi-phu-tro-phong-sach)/?$ /danh-muc/dung-cu-chong-tinh-dien/ [R=301,L,NC]
+  RewriteRule ^danh-muc/thiet-bi-chuyen-dung-khac/?$ /danh-muc/linh-kien-thiet-bi/ [R=301,L,NC]
+  RewriteRule ^san-pham/khop-noi-goc-90-khop-xoay-360-kfw-d-sat-gf-mp-kfw-series/?$ /san-pham/khop-noi-goc-90-khop-xoay-360-luon-cap-murrplastik-kfw-d-mp-kfw-series/ [R=301,L,NC]
+  RewriteRule ^murrplastik/products/ong-luon-day-cap-va-phu-kien/?$ /danh-muc/murrplastik/ [R=301,L,NC]
+
+  # Block/410 obsolete WordPress probe paths & feeds reported in GSC 404/403
+  RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php|feed|index\.php/feed)(/.*)?$ - [G,L,NC]
+
+  # All other unmapped discontinued 2014 *.htm URLs return 410 Gone (unless an actual static .htm file exists)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule \.htm$ - [G,L,NC]
 
   # Explicit AdminCP & Login mapping
   RewriteRule ^admincp_preview/?(.*)$ /admincp/$1 [R=301,L]

@@ -43,7 +43,6 @@ function get_db() {
             $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
             return $pdo;
         }
-        $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4";
         $options = array(
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -51,6 +50,13 @@ function get_db() {
             PDO::ATTR_TIMEOUT => 1
         );
         try {
+            $port = getenv('DB_PORT');
+            $portPart = '';
+            if ($port !== false && $port !== '') {
+                if (!preg_match('/^[0-9]{1,5}$/D', (string)$port) || (int)$port < 1 || (int)$port > 65535) throw new RuntimeException('Invalid database port');
+                $portPart = ';port=' . (int)$port;
+            }
+            $dsn = 'mysql:host=' . DB_HOST . $portPart . ';dbname=' . DB_NAME . ';charset=utf8mb4';
             $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
             $pdo->exec("SET NAMES utf8mb4");
         } catch (Exception $e) {

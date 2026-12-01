@@ -80,7 +80,7 @@ if (file_exists($rate_limit_file)) {
             http_response_code(429);
             echo json_encode(array(
                 'success' => false,
-                'message' => 'Quý khách đã gửi yêu cầu quá nhanh. Vui lòng đợi 1 phút hoặc liên hệ Hotline 0943.301.886.'
+                'message' => 'Quý khách đã gửi yêu cầu quá nhanh. Vui lòng đợi 1 phút hoặc liên hệ Hotline 0915.168.824.'
             ));
             exit;
         }
@@ -321,20 +321,31 @@ $email_headers = "From: noreply@protools.com.vn\r\n" .
                  "Content-Type: text/plain; charset=UTF-8\r\n" .
                  "X-Mailer: Protools RFQ Engine/1.0";
 
-@mail($notify_email, $email_subject, $email_body, $email_headers);
+$mail_sent = @mail($notify_email, $email_subject, $email_body, $email_headers);
 
-// 10. Return Response to Client
+// 10. Return Fail-Closed Response to Client (never report false success if BOTH DB and email fail)
 $rfq_id = 'RFQ-' . date('Ymd') . '-' . strtoupper(substr(md5(uniqid(mt_rand(), true)), 0, 6));
 if ($db_saved) {
     echo json_encode(array(
         'success' => true,
         'rfq_id'  => $rfq_id,
+        'storage' => 'database',
+        'email_sent' => (bool)$mail_sent,
         'message' => 'Yêu cầu báo giá của quý công ty đã được chuyển thành công đến phòng kinh doanh T&T Vina. Kỹ sư phụ trách sẽ liên hệ phản hồi trong 15-30 phút.'
     ));
-} else {
+} elseif ($mail_sent) {
     echo json_encode(array(
         'success' => true,
         'rfq_id'  => $rfq_id,
-        'message' => 'Yêu cầu báo giá đã được tiếp nhận. Đội ngũ T&T Vina sẽ liên hệ ngay theo số điện thoại ' . $phone . '.'
+        'storage' => 'email_fallback',
+        'email_sent' => true,
+        'message' => 'Yêu cầu báo giá đã được gửi qua hệ thống email tiếp nhận. Đội ngũ T&T Vina sẽ liên hệ ngay theo số điện thoại ' . $phone . '.'
+    ));
+} else {
+    http_response_code(503);
+    error_log("[PROTOOLS API CRITICAL] Mất cả DB và Mail fallback khi tiếp nhận RFQ.");
+    echo json_encode(array(
+        'success' => false,
+        'message' => 'Hệ thống tiếp nhận báo giá đang tạm thời gián đoạn. Quý khách vui lòng gọi trực tiếp Hotline 0915.168.824 hoặc email info@t2tvina.com để được hỗ trợ ngay.'
     ));
 }

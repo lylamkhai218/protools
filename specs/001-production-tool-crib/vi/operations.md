@@ -31,3 +31,10 @@ Chưa được deploy worktree này. Phiên bản hosting/schema, danh mục th�
 ## Thời hạn giữ ảnh
 
 Ảnh JPEG dùng tên do server tạo trong `storage/production-evidence` bị chặn truy cập trực tiếp; chỉ đọc qua `production_evidence` sau khi xác thực quyền/người thực hiện. `scripts/purge_production_evidence.php` xóa ảnh JPEG tên ngẫu nhiên quá 90 ngày. Chỉ lên lịch sau khi được rà soát qua quản trị server; chưa tự cài cron.
+## D005 pin runtime và kiểm thử race HTTP - 2026-12-01
+
+- Chạy `powershell -NoProfile -File tests/run_production_d005_mariadb_http.ps1`. Runner pin runtime MariaDB `scratch/mariadb-runtime/mariadb-10.6.23-winx64/bin`, không nhận `-MariaDbBin`; `basedir` là thư mục cài phía trên `bin`.
+- Trước DDL, root CLI xác minh đúng datadir QA mới, port, bind `127.0.0.1`, MariaDB 10.6.23. Health và Admin API cùng kiểm tra exact version.
+- **ĐÃ XÁC MINH LOCAL:** PASS 49 trên PHP 8.2.35/MariaDB 10.6.23-MariaDB, schema `protools_qa_http_3678b44a5a6a`, port 55857. Hai PHP process riêng qua latch; race cùng token trả 200/409 và chỉ có một movement, audit, request của key thắng.
+- **CLEANUP:** Dừng đúng process handles và dọn QA paths theo run ID; không dùng dữ liệu production hoặc datadir có sẵn.
+- **CHƯA XÁC MINH:** Browser/clock-skew thật, role/thiết bị thật, hosting/production.

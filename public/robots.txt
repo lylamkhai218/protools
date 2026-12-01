@@ -1,15 +1,15 @@
 # PROTOOLS.COM.VN - ROBOTS DIRECTIVE (B2B INDUSTRIAL CATALOG)
 # T&T VINA INDUSTRIAL CO., LTD
-# Target: Legitimate Search Engines & Generative AI Procurement Engines
+# RFC 9309 & sequential-parser safe: Disallow rules placed BEFORE Allow rules.
+# Search & AI Crawlers permitted per DEC-01; private/transactional routes blocked for ALL bots.
 
 User-agent: *
-Allow: /
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /ai-manifest.json
-Allow: /data/catalog_index.json
-Allow: /sitemap.xml
+Disallow: /admincp/
+Disallow: /admin/
+Disallow: /office/
+Disallow: /kho/
 Disallow: /api/
+Disallow: /gio-bao-gia/
 Disallow: /old/
 Disallow: /preview/
 Disallow: /backups/
@@ -20,44 +20,54 @@ Disallow: /*?*cat=
 Disallow: /*?*search=
 Disallow: /*?*q=
 Disallow: /*?*s=
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai-manifest.json
+Allow: /data/catalog_index.json
+Allow: /sitemap.xml
+Allow: /
 
-# Google Search Engine & AI Overviews
+# Named Search & AI Crawlers (DEC-01: explicit Disallow parity per RFC 9309)
 User-agent: Googlebot
 User-agent: Googlebot-Image
 User-agent: Googlebot-News
 User-agent: Google-Extended
-Allow: /
-
-# Microsoft Bing & Copilot
 User-agent: Bingbot
 User-agent: msnbot
-Allow: /
-
-# Apple Search & Apple Intelligence
 User-agent: Applebot
 User-agent: Applebot-Extended
-Allow: /
-
-# OpenAI ChatGPT & SearchGPT
 User-agent: GPTBot
+User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
-Allow: /
-
-# Anthropic Claude & Claude Search
 User-agent: ClaudeBot
-User-agent: Claude-Web
-Allow: /
-
-# Perplexity AI Search Engine
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: PerplexityBot
-Allow: /
-
-# Other Major Enterprise AI Crawlers
+User-agent: Perplexity-User
 User-agent: Amazonbot
 User-agent: Bytespider
 User-agent: cohere-ai
 User-agent: Diffbot
 User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+Disallow: /admincp/
+Disallow: /admin/
+Disallow: /office/
+Disallow: /kho/
+Disallow: /api/
+Disallow: /gio-bao-gia/
+Disallow: /old/
+Disallow: /preview/
+Disallow: /backups/
+Disallow: /*mode=internal
+Disallow: /*?*filter=
+Disallow: /*?*sort=
+Disallow: /*?*cat=
+Disallow: /*?*search=
+Disallow: /*?*q=
+Disallow: /*?*s=
 Allow: /
 
 # XML Sitemaps & Generative Engine Discovery

@@ -313,37 +313,40 @@ def test_korean_flag_and_news_updates():
     print("  ✓ Reduced padding for .news-content-section verified in main.css - OK")
 
 def test_mid_autumn_promo_popup():
-    print("\n--- TEST 10: MID AUTUMN FESTIVAL PROMO POPUP ---")
-    webp_path = 'public/murrplastik/assets/images/Popup_CTA_Mid_Autumn_Festival_2K_20260921155743.webp'
-    jpg_path = 'public/murrplastik/assets/images/Popup_CTA_Mid_Autumn_Festival_2K_20260921155743.jpg'
-    
-    assert os.path.exists(webp_path), f"Missing WebP popup asset: {webp_path}"
-    assert os.path.exists(jpg_path), f"Missing JPG popup asset: {jpg_path}"
-    
-    img_webp = Image.open(webp_path)
-    assert img_webp.format == 'WEBP', f"Expected WEBP format, got {img_webp.format}"
-    assert img_webp.size == (2048, 2048), f"Expected (2048, 2048), got {img_webp.size}"
-    sz_webp = os.path.getsize(webp_path)
-    assert 100000 < sz_webp < 600000, f"WebP size out of expected bounds: {sz_webp} bytes"
-    print(f"  ✓ WebP asset valid: 2048x2048, {sz_webp:,} bytes - OK")
+    print("\n--- TEST 10: YEAR-ROUND PROMO POPUP SCHEDULE & 12 WEBP ASSETS ---")
+    popup_dir = 'public/murrplastik/assets/images/popup_cta_img'
+    expected_slugs = [
+        'chao-nam-moi', 'tet-nguyen-dan', '8-3', 'gio-to-hung-vuong',
+        '30-4-1-5', 'quoc-khanh-2-9', '20-10', 'giang-sinh',
+        'mua-xuan', 'mua-he', 'trung-thu', 'mua-dong',
+    ]
 
-    img_jpg = Image.open(jpg_path)
-    assert img_jpg.size == (2048, 2048), f"Expected (2048, 2048), got {img_jpg.size}"
-    sz_jpg = os.path.getsize(jpg_path)
-    assert sz_jpg > 200000, f"JPG size too small: {sz_jpg} bytes"
-    print(f"  ✓ JPG asset valid: 2048x2048, {sz_jpg:,} bytes - OK")
+    for slug in expected_slugs:
+        webp_path = os.path.join(popup_dir, f'popup-cta-bao-gia-{slug}.webp')
+        assert os.path.exists(webp_path), f"Missing WebP popup asset: {webp_path}"
+        img_webp = Image.open(webp_path)
+        assert img_webp.format == 'WEBP', f"Expected WEBP format for {webp_path}, got {img_webp.format}"
+        assert img_webp.size == (600, 600), f"Expected (600, 600) for {webp_path}, got {img_webp.size}"
+        sz_webp = os.path.getsize(webp_path)
+        assert 20000 < sz_webp < 250000, f"WebP size out of expected bounds for {webp_path}: {sz_webp} bytes"
+    print(f"  ✓ All 12 WebP popup assets valid (600x600 WEBP) - OK")
+
+    assert os.path.exists('public/murrplastik/assets/js/promo-schedule.js'), "Missing synced promo-schedule.js"
 
     with open('public/murrplastik/index.html', 'r', encoding='utf-8') as f:
         html = f.read()
-    assert 'Popup_CTA_Mid_Autumn_Festival_2K_20260921155743.webp' in html, "Missing new WebP popup in index.html"
+    assert 'assets/js/promo-schedule.js' in html, "Missing promo-schedule.js script tag in index.html"
+    assert 'assets/images/popup_cta_img/popup-cta-bao-gia-' in html, "Missing popup_cta_img fallback path in index.html"
     assert 'Popup_CTA_Murrplastik.webp' not in html, "Found residual old Popup_CTA_Murrplastik in index.html"
+    assert 'Popup_CTA_Mid_Autumn_Festival' not in html, "Found residual deleted Mid_Autumn asset reference in index.html"
     assert 'width="600" height="600"' in html, "Expected square dimensions width=600 height=600 for popup img"
-    print("  ✓ index.html references new Mid Autumn WebP popup with square 1:1 aspect ratio - OK")
+    print("  ✓ index.html references dynamic promo-schedule.js and valid 600x600 popup_cta_img fallback - OK")
 
     with open('public/murrplastik/assets/js/main.js', 'r', encoding='utf-8') as f:
         js = f.read()
-    assert 'promo_popup_mid_autumn_2026_dismissed' in js, "Missing promo_popup_mid_autumn_2026_dismissed cookie in main.js"
-    print("  ✓ main.js updated with dedicated campaign cookie promo_popup_mid_autumn_2026_dismissed - OK")
+    assert 'ProtoolsPromoSchedule' in js, "Missing ProtoolsPromoSchedule integration in main.js"
+    assert 'promo_popup_mid_autumn_2026_dismissed' not in js, "Found obsolete hardcoded mid_autumn cookie in main.js"
+    print("  ✓ main.js uses dynamic ProtoolsPromoSchedule campaign cookie - OK")
 
 if __name__ == '__main__':
     print("==================================================")

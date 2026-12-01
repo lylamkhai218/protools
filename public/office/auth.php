@@ -33,7 +33,17 @@ function handle_auth_action($action) {
         
         // Security Rate Limiter: Max 5 failed attempts per 15 mins per IP
         $clientIp = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '0.0.0.0';
-        $rateDir = __DIR__ . '/storage/ratelimit';
+        $qaRateDir = getenv('TTVINA_QA_RATE_LIMIT_DIR');
+        if ($qaRateDir !== false && $qaRateDir !== '') {
+            $projectScratch = realpath(dirname(dirname(__DIR__)) . '/scratch');
+            $realQaRateDir = realpath($qaRateDir);
+            if (!$projectScratch || !$realQaRateDir || dirname($realQaRateDir) !== $projectScratch || !preg_match('/^production-qa-d005-http-ratelimit-[A-Za-z0-9-]+$/D', basename($realQaRateDir))) {
+                json_response(array('ok' => false, 'error' => 'QA login limiter path is invalid'), 503);
+            }
+            $rateDir = $realQaRateDir;
+        } else {
+            $rateDir = __DIR__ . '/storage/ratelimit';
+        }
         if (!is_dir($rateDir)) {
             @mkdir($rateDir, 0755, true);
         }

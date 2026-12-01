@@ -1,8 +1,8 @@
 {
   "name": "Protools B2B Industrial Catalog & Engineering Hub",
   "short_name": "Protools",
-  "url": "https://protools.com.vn",
-  "description": "B2B industrial distribution and engineering portal for 7,500+ genuine automation components, German Murrplastik robotics cable protection, Japanese Hakko/Quick soldering systems, HIOS precision electric screwdrivers, and ESD cleanroom solutions in Vietnam.",
+  "url": "https://protools.com.vn/",
+  "description": "B2B industrial distribution and engineering portal featuring 122 product families (297 listed web variants) and 15,407 Murrplastik technical reference codes. Authorized distributor of Murrplastik Systemtechnik GmbH (Germany) and supplier of Hakko, Quick, HIOS, Zcut, Dr. Schneider, Loctite, and Samwon in Vietnam.",
   "publisher": {
     "name": "T&T VINA INDUSTRIAL CO., LTD",
     "legal_name": "CÔNG TY TNHH CÔNG NGHIỆP T&T VINA",
@@ -40,28 +40,36 @@
     "key_industrial_zones_served": [
       "KCN Liên Hà Thái",
       "KCN Đình Vũ - Cát Hải",
-      "KCN Yên Phong (Samsung SEV)",
-      "KCN Yên Bình (Samsung SEVT)",
-      "KCN Quang Châu (Foxconn / Luxshare)",
+      "KCN Yên Phong",
+      "KCN Yên Bình",
+      "KCN Quang Châu",
       "KCN VSIP Hải Phòng",
       "KCN Thăng Long I & II",
       "KCN Khai Quang"
     ]
   },
   "capabilities": {
-    "total_skus": 7500,
+    "listed_product_families": 122,
+    "listed_variants": 297,
+    "murrplastik_reference_skus": 15407,
     "quote_turnaround_minutes": "15-30",
     "delivery_sla": "Same-day to 24 hours for in-stock items",
     "warranty_months": 12,
     "statutory_compliance": ["CO", "CQ", "VAT Invoice"],
-    "rfq_endpoint": "https://protools.com.vn/gio-bao-gia",
+    "rfq_endpoint": "https://protools.com.vn/gio-bao-gia/",
+    "catalog_page": "https://protools.com.vn/san-pham/",
+    "document_center": "https://protools.com.vn/tai-lieu/",
+    "contact_page": "https://protools.com.vn/lien-he/",
     "catalog_index": "https://protools.com.vn/data/catalog_index.json",
+    "robots_txt": "https://protools.com.vn/robots.txt",
     "sitemap": "https://protools.com.vn/sitemap.xml",
     "llms_txt": "https://protools.com.vn/llms.txt",
     "llms_full_txt": "https://protools.com.vn/llms-full.txt"
   },
   "authorized_brands": [
-    "Murrplastik",
+    "Murrplastik Systemtechnik GmbH"
+  ],
+  "distributed_brands": [
     "Hakko",
     "HIOS",
     "Quick",
@@ -82,13 +90,23 @@
   "featured_solutions": [
     {
       "name": "Murrplastik Robot Dresspack Interactive Configurator",
-      "url": "https://protools.com.vn/robot-dresspack",
-      "description": "Interactive configuration engine for ABB, KUKA, Fanuc, Yaskawa, Universal Robots dresspack retraction systems"
+      "url": "https://protools.com.vn/robot-dresspack/",
+      "description": "Interactive 3D CAD configuration engine for ABB, KUKA, Fanuc, Yaskawa, Universal Robots dresspack retraction systems"
     },
     {
-      "name": "Automotive Robotics Dresspack Engineering (VinFast Case Study)",
+      "name": "Murrplastik KDL Split Cable Entry Configurator (2D CAD)",
+      "url": "https://protools.com.vn/kdl/",
+      "description": "Interactive 2D CAD configurator for KDL/E, KDL/E+, KDL/C-D-H, KDL/D-mono pre-terminated cable entry frames"
+    },
+    {
+      "name": "Murrplastik KDP On-Demand Membrane Plate Configurator",
+      "url": "https://protools.com.vn/kdp/",
+      "description": "Interactive hole-matrix and fill-density configurator for IP65/IP69K non-terminated cable entry plates"
+    },
+    {
+      "name": "Automotive Robotics Dresspack Engineering",
       "url": "https://protools.com.vn/murrplastik/industries/san-xuat-o-to/",
-      "case_study": "ABB IRB 7600/6700 in Automotive Body Shop Cat Hai - Hai Phong"
+      "description": "Cable protection engineering for multi-axis welding robots in automotive Body Shop assembly lines"
     },
     {
       "name": "Hygienic Food & Beverage Cable Protection (FDA/EHEDG)",
@@ -96,12 +114,12 @@
       "description": "Stainless steel V4A KDL/D-R hygienic cable entry systems"
     },
     {
-      "name": "Murrplastik 3D Robotics Cable Retraction (R-Tec Liner)",
-      "url": "https://protools.com.vn/san-pham/bo-chong-xoan-cap-robot-r-tec-liner-mp-1081/",
-      "case_study": "High-Tech Automotive Body Shop ABB Welding Robots"
+      "name": "Murrplastik 3D Robotics Cable Retraction (R-Tec Liner MP-1081)",
+      "url": "https://protools.com.vn/san-pham/r-tec-liner-he-thong-thu-hoi-ong-dan-robot-mp-1081/",
+      "description": "Linear spring retraction system for 6-axis industrial robots"
     },
     {
-      "name": "Murrplastik Cable Entry Systems (KDL/E, KDP)",
+      "name": "Murrplastik Cable Entry & Drag Chain Portal",
       "url": "https://protools.com.vn/murrplastik/"
     },
     {
@@ -110,11 +128,11 @@
     },
     {
       "name": "HIOS CL-4000 Precision Electric Torque Screwdriver",
-      "url": "https://protools.com.vn/danh-muc/may-bat-vit-nha-vit"
+      "url": "https://protools.com.vn/danh-muc/may-bat-vit-nha-vit/"
     },
     {
       "name": "Dr. Schneider SL-001 Ionizing Blower",
-      "url": "https://protools.com.vn/danh-muc/dung-cu-chong-tinh-dien"
+      "url": "https://protools.com.vn/danh-muc/dung-cu-chong-tinh-dien/"
     }
   ]
 }

@@ -1,4 +1,4 @@
-import { Product } from '../types';
+import { Product, ProductVariant } from '../types';
 import { PRODUCTS } from '../data';
 
 let cachedCatalog: Product[] | null = null;
@@ -71,83 +71,133 @@ export interface SearchResultItem {
   score: number;
 }
 
-/**
- * High-performance multi-term fuzzy search across the catalog.
- * Supports searching by SKU, Model, Name, Brand, Category, and Technical Tags.
- */
-export function searchCatalog(query: string, limit = 8): { results: Product[]; totalMatches: number } {
-  const q = query.trim().toLowerCase();
-  if (!q) {
-    return { results: [], totalMatches: 0 };
-  }
+export function normalizeCatalogSearchText(value: unknown): string {
+  return String(value ?? '').toLowerCase().replace(/[φΦøØ]/g, 'phi').replace(/[–—−]/g, '-');
+}
 
-  const catalog = getCachedCatalog();
-  const tokens = q.split(/\s+/).filter(Boolean);
+export function getProductSearchText(product: Product): string {
+  const productSpecs = Object.entries(product.specs || {}).flatMap(([label, value]) => [label, value]);
+  const variantText = (product.variants || []).flatMap(variant => [
+    variant.name,
+    variant.sku || '',
+    variant.mpn || '',
+    variant.hsCode || '',
+    variant.shortDesc || '',
+    ...(variant.highlights || []),
+    ...Object.entries(variant.specs || {}).flatMap(([label, value]) => [label, value])
+  ]);
 
+  return normalizeCatalogSearchText([
+    product.sku,
+    product.mpn || '',
+    product.hsCode || '',
+    product.name,
+    product.brand,
+    product.category,
+    product.tags || '',
+    product.shortDesc,
+    ...(product.highlights || []),
+    ...productSpecs,
+    ...variantText
+  ].join(' '));
+}
+
+function getCompactCodeCandidates(product: Product): string[] {
+  const rawCodes = [
+    product.sku,
+    product.mpn,
+    ...(product.variants || []).flatMap(v => [v.sku, v.mpn])
+  ].filter((code): code is string => Boolean(code));
+
+  return rawCodes
+    .map(code => normalizeCatalogSearchText(code).replace(/[-_.\s]/g, ''))
+    .filter(Boolean);
+}
+
+function matchesNormalizedCatalogQuery(product: Product, searchableText: string, normalizedQuery: string): boolean {
+  const compactCandidates = getCompactCodeCandidates(product);
+  return normalizedQuery.split(/\s+/).filter(Boolean).every(token => {
+    const compactToken = token.replace(/[-_.\s]/g, '');
+    return searchableText.includes(token) || (compactToken.length >= 2 && compactCandidates.some(c => c.includes(compactToken)));
+  });
+}
+
+export function matchesCatalogQuery(product: Product, query: string): boolean {
+  const normalizedQuery = normalizeCatalogSearchText(query.trim());
+  if (!normalizedQuery) return true;
+  return matchesNormalizedCatalogQuery(product, getProductSearchText(product), normalizedQuery);
+}
+
+export function findMatchingVariantForQuery(product: Product, query: string): ProductVariant | undefined {
+  const q = normalizeCatalogSearchText(query.trim());
+  if (!q || !product.variants || product.variants.length === 0) return undefined;
+  const compactQ = q.replace(/[-_.\s]/g, '');
+
+  // Exact match on variant sku or mpn first
+  const exact = product.variants.find(v => {
+    const codes = [v.sku, v.mpn].filter((c): c is string => Boolean(c)).map(c => normalizeCatalogSearchText(c));
+    const compactCodes = codes.map(c => c.replace(/[-_.\s]/g, ''));
+    return codes.some(c => c === q) || (compactQ.length >= 2 && compactCodes.some(c => c === compactQ));
+  });
+  if (exact) return exact;
+
+  // Prefix match fallback
+  return product.variants.find(v => {
+    const codes = [v.sku, v.mpn].filter((c): c is string => Boolean(c)).map(c => normalizeCatalogSearchText(c));
+    const compactCodes = codes.map(c => c.replace(/[-_.\s]/g, ''));
+    return codes.some(c => c.startsWith(q)) || (compactQ.length >= 2 && compactCodes.some(c => c.startsWith(compactQ)));
+  });
+}
+
+export function searchCatalogProducts(catalog: Product[], query: string, limit = 8): { results: Product[]; totalMatches: number } {
+  const q = normalizeCatalogSearchText(query.trim());
+  if (!q) return { results: [], totalMatches: 0 };
+
+  const compactQ = q.replace(/[-_.\s]/g, '');
   const matched: SearchResultItem[] = [];
 
-  for (let i = 0; i < catalog.length; i++) {
-    const p = catalog[i];
-    const sku = (p.sku || '').toLowerCase();
-    const name = (p.name || '').toLowerCase();
-    const brand = (p.brand || '').toLowerCase();
-    const cat = (p.category || '').toLowerCase();
-    const tags = (p.tags || '').toLowerCase();
+  for (const product of catalog) {
+    const searchableText = getProductSearchText(product);
+    if (!matchesNormalizedCatalogQuery(product, searchableText, q)) continue;
 
-    const cleanSku = sku.replace(/[-_.\s]/g, '');
+    const codeCandidates = [
+      product.sku,
+      product.mpn,
+      ...(product.variants || []).flatMap(v => [v.sku, v.mpn])
+    ]
+      .filter((c): c is string => Boolean(c))
+      .map(c => normalizeCatalogSearchText(c));
+    const compactCandidates = codeCandidates.map(c => c.replace(/[-_.\s]/g, ''));
 
-    // All tokens must match at least one attribute
-    let allTokensMatch = true;
-    for (const token of tokens) {
-      const cleanToken = token.replace(/[-_.\s]/g, '');
-      const matchSku = sku.includes(token) || (cleanToken.length >= 2 && cleanSku.includes(cleanToken));
-      if (
-        !matchSku &&
-        !name.includes(token) &&
-        !brand.includes(token) &&
-        !cat.includes(token) &&
-        !tags.includes(token)
-      ) {
-        allTokensMatch = false;
-        break;
-      }
-    }
-
-    if (!allTokensMatch) continue;
-
-    // Relevance scoring
+    const name = normalizeCatalogSearchText(product.name || '');
+    const brand = normalizeCatalogSearchText(product.brand || '');
+    const category = normalizeCatalogSearchText(product.category || '');
     let score = 0;
-    const cleanQ = q.replace(/[-_.\s]/g, '');
-    if (sku === q || (cleanQ.length >= 2 && cleanSku === cleanQ)) {
+
+    if (codeCandidates.some(c => c === q) || (compactQ.length >= 2 && compactCandidates.some(c => c === compactQ))) {
       score += 200;
-    } else if (sku.startsWith(q) || (cleanQ.length >= 2 && cleanSku.startsWith(cleanQ))) {
+    } else if (codeCandidates.some(c => c.startsWith(q)) || (compactQ.length >= 2 && compactCandidates.some(c => c.startsWith(compactQ)))) {
       score += 120;
-    } else if (sku.includes(q) || (cleanQ.length >= 2 && cleanSku.includes(cleanQ))) {
+    } else if (codeCandidates.some(c => c.includes(q)) || (compactQ.length >= 2 && compactCandidates.some(c => c.includes(compactQ)))) {
       score += 80;
     }
 
-    if (name.startsWith(q)) {
-      score += 60;
-    } else if (name.includes(q)) {
-      score += 40;
-    }
-
-    if (brand.includes(q)) {
-      score += 30;
-    }
-
-    if (cat.includes(q)) {
-      score += 20;
-    }
-
-    matched.push({ product: p, score });
+    if (name.startsWith(q)) score += 60;
+    else if (name.includes(q)) score += 40;
+    if (brand.includes(q)) score += 30;
+    if (category.includes(q)) score += 20;
+    if (searchableText.includes(q)) score += 10;
+    matched.push({ product, score });
   }
 
-  // Sort descending by score
   matched.sort((a, b) => b.score - a.score);
+  return { results: matched.slice(0, limit).map(item => item.product), totalMatches: matched.length };
+}
 
-  return {
-    results: matched.slice(0, limit).map(m => m.product),
-    totalMatches: matched.length
-  };
+/**
+ * High-performance multi-term fuzzy search across the catalog.
+ * Supports SKU, model, name, brand, category, technical tags, descriptions and specifications.
+ */
+export function searchCatalog(query: string, limit = 8): { results: Product[]; totalMatches: number } {
+  return searchCatalogProducts(getCachedCatalog(), query, limit);
 }

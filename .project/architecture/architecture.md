@@ -45,3 +45,9 @@ graph TB
 2. **Security & Perimeter Layer (Imunify360 WAF):** Kiểm duyệt 100% traffic, ngăn chặn tấn công khai thác SQL Injection, lọc payload độc hại.
 3. **Application API Layer (Independent Modern Backend):** Cung cấp các RESTful API endpoints an toàn, xử lý logic tạo mã RFQ, sinh file PDF dự toán, và quản lý danh mục.
 4. **Persistence Layer (MariaDB 10.6):** Lưu trữ dữ liệu danh mục sản phẩm, biến thể thông số kỹ thuật và lịch sử RFQ.
+
+## 3. BỔ SUNG 2026-12-01 — KIẾN TRÚC SEARCH, GEO & AI AGENT-READINESS (`ADR-20261201`)
+
+1. **Static HTML Snapshot Layer (`generate_static_snapshots.py`):** Tiền xuất bản metadata, bảng `<table>` thông số kỹ thuật, bảng biến thể SKU/MPN và JSON-LD sạch (không `price: "0"`, không rò rỉ `FAQPage`) vào `dist/**/index.html` để Search Engines và AI Crawlers đọc trực tiếp không phụ thuộc JS.
+2. **Entity SSOT Layer (`.project/data/company-entity.json`):** Một định danh `@id: https://protools.com.vn/#organization` duy nhất cho cả root SPA và phân khu tĩnh `/murrplastik/`; chỉ công bố `Murrplastik Systemtechnik GmbH` là thương hiệu ủy quyền chính thức (`DEC-02`).
+3. **Conversion & Analytics Layer (`submit_quote.php` + `src/utils/analytics.ts`):** Fail-closed RFQ response (HTTP 503 nếu mất lưu trữ DB + mail); đo lường phễu B2B sạch PII hướng tới 1 GA4 Property hợp nhất dưới `khaiy0968@gmail.com`.

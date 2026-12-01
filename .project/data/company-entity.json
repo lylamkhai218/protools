@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-01",
+  "verification_status": "VERIFIED_PUBLIC_AND_OWNER_DEC_02",
+  "legal_entity": {
+    "name_vi": "CÔNG TY TNHH CÔNG NGHIỆP T&T VINA",
+    "name_en": "T&T VINA INDUSTRIAL CO., LTD",
+    "trade_names": ["Protools", "Protools.com.vn", "T&T VINA"],
+    "tax_id": "0108392186",
+    "founded_year": 2018,
+    "canonical_url": "https://protools.com.vn/",
+    "organization_id": "https://protools.com.vn/#organization",
+    "website_id": "https://protools.com.vn/#website"
+  },
+  "locations": [
+    {
+      "role": "Headquarters & Logistics Hub",
+      "name": "T&T Vina Industrial - Trụ Sở & Kho Hưng Yên",
+      "street_address": "Thôn Trà Hồi, Xã Thái Thụy, Tỉnh Hưng Yên (cách KCN Liên Hà Thái 1km)",
+      "locality": "Thái Thụy",
+      "region": "Hưng Yên",
+      "country": "VN"
+    },
+    {
+      "role": "Hanoi Office & Distribution Warehouse",
+      "name": "T&T Vina Industrial - VPGD & Kho Hà Nội",
+      "street_address": "Số 11/68/467 Lĩnh Nam, Phường Vĩnh Hưng",
+      "locality": "Quận Hoàng Mai",
+      "region": "Hà Nội",
+      "postal_code": "100000",
+      "country": "VN",
+      "geo": {
+        "latitude": 20.982887,
+        "longitude": 105.881468
+      },
+      "google_maps_url": "https://maps.app.goo.gl/cMn6HEe4KqVGCpPV7"
+    }
+  ],
+  "contacts": {
+    "primary_hotline": "+84-915-168-824",
+    "primary_hotline_display": "0915.168.824",
+    "primary_email": "info@t2tvina.com",
+    "opening_hours": "Mo-Sa 08:00-17:30",
+    "functional_contacts": [
+      { "role": "Central Hotline & RFQ", "name": "Mrs. Nhung", "phone": "0915.168.824" },
+      { "role": "B2B Sales", "name": "Ms. Nhinh", "phone": "0964.920.025" },
+      { "role": "B2B Sales", "name": "Ms. Hiền", "phone": "0929.938.368" },
+      { "role": "B2B Sales", "name": "Ms. Phương", "phone": "0365.366.455" },
+      { "role": "Murrplastik Sales", "name": "Mr. Bình", "phone": "0868.822.409" },
+      { "role": "Murrplastik Sales", "name": "Mr. Khải", "phone": "0968.597.131" },
+      { "role": "Project Engineering", "name": "Mr. Thanh", "phone": "0943.301.886" },
+      { "role": "Technical Support", "name": "Mr. Phong", "phone": "0983.794.782" },
+      { "role": "Technical Support", "name": "Mr. Hai", "phone": "0981.919.590" }
+    ]
+  },
+  "authorized_brands": [
+    {
+      "brand": "Murrplastik",
+      "manufacturer_legal_name": "Murrplastik Systemtechnik GmbH",
+      "country": "Germany",
+      "relationship": "Authorized Distributor",
+      "portal_url": "https://protools.com.vn/murrplastik/",
+      "product_groups": [
+        { "code": "ACS", "name": "Labelling Systems - Tem nhãn công nghiệp" },
+        { "code": "EFK", "name": "Energy Chains - Xích dẫn cáp" },
+        { "code": "KDH", "name": "Cable Entry Systems - Hệ thống đầu vào cáp KDL/KDP" },
+        { "code": "SUV", "name": "Conduits & Fittings - Ống dẫn và phụ kiện" },
+        { "code": "AUR", "name": "Automation & Robotics - Phụ kiện tự động hóa & R-Tec Liner" }
+      ],
+      "verification_note": "Confirmed by project owner (DEC-02, 2026-12-01). Only Murrplastik is declared as Authorized Brand."
+    }
+  ],
+  "distributed_brands": [
+    "Hakko",
+    "HIOS",
+    "Quick",
+    "Zcut",
+    "Dr. Schneider",
+    "Loctite",
+    "Samwon"
+  ],
+  "public_disclosure_rules": {
+    "allow_customer_names": false,
+    "allow_fabricated_rfq_price_zero": false,
+    "allow_unverified_stock_claims_in_schema": false,
+    "allow_murrplastik_db_prices_in_repo": false
+  }
+}

@@ -29,13 +29,14 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { useTranslation } from '../i18n/LanguageContext';
 import { getLocalizedSolution } from '../i18n/solutionsTranslations';
 import { getLocalizedProduct } from '../i18n/productTranslations';
-import { loadCatalogIndex, searchCatalog } from '../utils/catalogLoader';
+import { loadCatalogIndex, searchCatalog, findMatchingVariantForQuery } from '../utils/catalogLoader';
+import { trackSearch } from '../utils/analytics';
 
 interface HeaderProps {
   currentTab: string;
   cartCount: number;
   onNavigate: (tab: string, filter?: string, search?: string) => void;
-  onSelectProduct: (product: Product) => void;
+  onSelectProduct: (product: Product, variantId?: string) => void;
 }
 
 // 1. Phím tắt từ khóa tìm kiếm nhanh phổ biến
@@ -83,6 +84,7 @@ export default function Header({ currentTab, cartCount, onNavigate, onSelectProd
   const { t, locale } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [activeSearchIndex, setActiveSearchIndex] = useState(-1);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
   const [isToolboxOpen, setIsToolboxOpen] = useState(false);
@@ -159,8 +161,10 @@ export default function Header({ currentTab, cartCount, onNavigate, onSelectProd
   }, []);
 
   const handleProductClick = (product: Product) => {
-    onSelectProduct(product);
+    const matchedVariant = findMatchingVariantForQuery(product, searchQuery);
+    onSelectProduct(product, matchedVariant?.id);
     setIsSearchFocused(false);
+    setActiveSearchIndex(-1);
     setSearchQuery('');
     if (isMobileMenuOpen) setIsMobileMenuOpen(false);
   };
@@ -168,13 +172,34 @@ export default function Header({ currentTab, cartCount, onNavigate, onSelectProd
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Escape') {
       setIsSearchFocused(false);
+      setActiveSearchIndex(-1);
+      return;
+    }
+    if (e.key === 'ArrowDown' && searchResults.length > 0) {
+      e.preventDefault();
+      setIsSearchFocused(true);
+      setActiveSearchIndex(prev => (prev + 1) % searchResults.length);
+      return;
+    }
+    if (e.key === 'ArrowUp' && searchResults.length > 0) {
+      e.preventDefault();
+      setIsSearchFocused(true);
+      setActiveSearchIndex(prev => (prev <= 0 ? searchResults.length - 1 : prev - 1));
       return;
     }
     if (e.key === 'Enter') {
-      if (searchResults.length === 1) {
+      if (searchQuery.trim() !== '') {
+        trackSearch(searchQuery, totalMatches);
+      }
+      if (activeSearchIndex >= 0 && activeSearchIndex < searchResults.length) {
+        e.preventDefault();
+        handleProductClick(searchResults[activeSearchIndex]);
+      } else if (searchResults.length === 1) {
+        e.preventDefault();
         handleProductClick(searchResults[0]);
       } else if (searchQuery.trim() !== '') {
         setIsSearchFocused(false);
+        setActiveSearchIndex(-1);
         onNavigate('home', undefined, searchQuery);
       }
     }
@@ -519,14 +544,21 @@ export default function Header({ currentTab, cartCount, onNavigate, onSelectProd
             <div className="relative">
               <input
                 type="text"
+                role="combobox"
+                aria-label={t('nav.search_placeholder', 'Tìm thiết bị, mã SKU hoặc MPN')}
+                aria-expanded={isSearchFocused && searchQuery.trim() !== ''}
+                aria-controls="header-search-results"
+                aria-autocomplete="list"
+                aria-activedescendant={activeSearchIndex >= 0 ? `header-search-opt-${activeSearchIndex}` : undefined}
                 value={searchQuery}
                 onChange={(e) => {
-
+                  setActiveSearchIndex(-1);
                   setSearchQuery(e.target.value);
+                  setIsSearchFocused(true);
                 }}
                 onKeyDown={handleSearchKeyDown}
+                onClick={() => setIsSearchFocused(true)}
                 onFocus={() => {
-
                   setIsSearchFocused(true);
                   loadCatalogIndex().catch(() => {});
                 }}
@@ -535,8 +567,13 @@ export default function Header({ currentTab, cartCount, onNavigate, onSelectProd
               />
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               {searchQuery && (
-                <button 
-                  onClick={() => setSearchQuery('')}
+                <button
+                  type="button"
+                  aria-label="Xóa từ khóa tìm kiếm"
+                  onClick={() => {
+                    setActiveSearchIndex(-1);
+                    setSearchQuery('');
+                  }}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-slate-700 px-1 py-0.5 rounded-xs hover:bg-slate-200 transition-colors cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -703,7 +740,7 @@ export default function Header({ currentTab, cartCount, onNavigate, onSelectProd
                     }}
                     className="text-xs font-bold text-[#00478D] hover:underline cursor-pointer flex items-center gap-1"
                   >
-                    <span>Xem toàn kho 7.500 SKU</span>
+                    <span>Xem toàn bộ 122 dòng thiết bị</span>
                     <ArrowRight className="w-3 h-3" />
                   </button>
                 </div>
@@ -713,22 +750,34 @@ export default function Header({ currentTab, cartCount, onNavigate, onSelectProd
 
             {/* 2. Live Autocomplete Results Dropdown (Swiss Precision Card Layout) */}
             {isSearchFocused && searchQuery.trim() !== '' && searchResults.length > 0 && (
-              <div className="absolute top-full right-0 sm:left-0 sm:right-auto mt-2 w-[calc(100vw-32px)] sm:w-[520px] md:w-[580px] lg:w-[640px] max-w-[92vw] bg-white rounded-sm shadow-2xl border border-slate-200 py-2.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150 max-h-[80vh] overflow-y-auto">
+              <div
+                id="header-search-results"
+                role="listbox"
+                aria-label="Kết quả tìm kiếm sản phẩm"
+                className="absolute top-full right-0 sm:left-0 sm:right-auto mt-2 w-[calc(100vw-32px)] sm:w-[520px] md:w-[580px] lg:w-[640px] max-w-[92vw] bg-white rounded-sm shadow-2xl border border-slate-200 py-2.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150 max-h-[80vh] overflow-y-auto"
+              >
                 <div className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 flex items-center justify-between">
                   <span>Kết quả ({searchResults.length} / {totalMatches} SKU)</span>
-                  <span className="text-xs text-[#00478D] font-semibold">Bấm để xem thông số chi tiết</span>
+                  <span className="text-xs text-[#00478D] font-semibold">Dùng phím lên/xuống hoặc Enter để mở</span>
                 </div>
 
                 <div className="divide-y divide-slate-100/80">
-                  {searchResults.map((item) => {
+                  {searchResults.map((item, idx) => {
                     const locItem = getLocalizedProduct(item, locale);
+                    const matchedVar = findMatchingVariantForQuery(item, searchQuery);
+                    const isActive = idx === activeSearchIndex;
                     return (
                     <button
+                      id={`header-search-opt-${idx}`}
+                      role="option"
+                      aria-selected={isActive}
                       key={item.id || item.sku}
                       type="button"
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => handleProductClick(item)}
-                      className="w-full px-4 py-3 text-left hover:bg-blue-50/50 flex items-center justify-between gap-3 group transition-colors cursor-pointer"
+                      className={`w-full px-4 py-3 text-left flex items-center justify-between gap-3 group transition-colors cursor-pointer ${
+                        isActive ? 'bg-blue-50/90 ring-1 ring-inset ring-[#00478D]/30' : 'hover:bg-blue-50/50'
+                      }`}
                     >
                       <div className="flex items-center gap-3.5 min-w-0 flex-1">
                         <img 
@@ -746,6 +795,11 @@ export default function Header({ currentTab, cartCount, onNavigate, onSelectProd
                             <span className="font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded-xs font-semibold whitespace-nowrap">
                               Mã: {item.sku}
                             </span>
+                            {matchedVar && (
+                              <span className="font-mono text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-xs font-bold whitespace-nowrap">
+                                Biến thể: {matchedVar.sku || matchedVar.mpn || matchedVar.id}
+                              </span>
+                            )}
                             <span className="bg-blue-50 text-[#00478D] font-bold px-2 py-0.5 rounded-xs whitespace-nowrap">
                               {item.brand || 'T&T Vina'}
                             </span>
@@ -785,13 +839,36 @@ export default function Header({ currentTab, cartCount, onNavigate, onSelectProd
 
             {/* 3. Empty search feedback */}
             {isSearchFocused && searchQuery.trim() !== '' && searchResults.length === 0 && (
-              <div className="absolute top-full right-0 sm:left-0 sm:right-auto mt-2 w-[calc(100vw-32px)] sm:w-[480px] bg-white rounded-sm shadow-2xl border border-slate-200 p-4 z-50 text-center">
+              <div
+                id="header-search-results"
+                role="status"
+                className="absolute top-full right-0 sm:left-0 sm:right-auto mt-2 w-[calc(100vw-32px)] sm:w-[480px] bg-white rounded-sm shadow-2xl border border-slate-200 p-4 z-50 text-center space-y-2.5"
+              >
                 <p className="text-xs text-slate-600 font-medium">
                   Không tìm thấy thiết bị nào khớp với từ khóa &ldquo;<strong className="text-slate-900">{searchQuery}</strong>&rdquo;.
                 </p>
-                <p className="text-xs text-slate-400 mt-1">
-                  Vui lòng thử tìm theo mã SKU, tên hãng (Murrplastik, Hakko, HIOS...) hoặc liên hệ Hotline: <strong className="text-[#00478D]">{COMPANY_INFO.hotline}</strong>
+                <p className="text-xs text-slate-500">
+                  Vui lòng thử tìm theo mã SKU/MPN khác, tên hãng (Murrplastik, Hakko, HIOS...) hoặc gửi yêu cầu tìm mã kỹ thuật:
                 </p>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => {
+                      setIsSearchFocused(false);
+                      onNavigate('cart');
+                    }}
+                    className="px-3.5 py-2 rounded-xs bg-[#00478D] hover:bg-[#003B75] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Gửi yêu cầu tìm mã / Báo giá B2B &rarr;
+                  </button>
+                  <a
+                    href={`tel:${COMPANY_INFO.hotlineRaw}`}
+                    className="px-3 py-2 rounded-xs border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold"
+                  >
+                    Hotline: {COMPANY_INFO.hotline}
+                  </a>
+                </div>
               </div>
             )}
           </div>

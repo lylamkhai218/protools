@@ -6,28 +6,79 @@ export interface SalesRepInfo {
   zaloUrl: string;
 }
 
+export interface ProductVerification {
+  source: string;
+  verifiedBy: string;
+  verifiedAt: string;
+  matchedFields: string[];
+}
+
 export interface ProductVariant {
   id: string;
   name: string;
   sku?: string;
+  mpn?: string;
+  gtin?: string;
+  hsCode?: string;
+  countryOfOrigin?: string;
+  grossWeight?: number;
+  weightUnit?: string;
+  moq?: number;
+  packagingUnit?: number;
+  packUnit?: string;
+  verification?: ProductVerification;
   badge?: string;
   image?: string;
   images?: string[];
   stock?: number;
   shortDesc?: string;
   specs?: Record<string, string>;
+  dimensions?: ProductVariantDimensions;
   highlights?: string[];
   unit?: string;
   price?: string;
 }
 
+/** Explicit metric dimensions, populated only when the source labels the measure. */
+export interface ProductVariantDimensions {
+  cuttingDiameterMm?: number; // D: cutting diameter.
+  shankDiameterMm?: number; // d: shank diameter.
+  fluteLengthMm?: number; // l: cutting-edge/flute length.
+  overallLengthMm?: number; // L: overall length.
+  cornerRadiusMm?: number; // R: corner radius.
+}
+
+/**
+ * Explicit, verified catalog facets. Do not infer these values from free-text
+ * specifications, product-material labels, names, or marketing descriptions.
+ */
+export interface ProductTechnicalFacets {
+  workpieceMaterials?: string[]; // Materials processed by the tool, not tool-body materials.
+  coatings?: string[];
+  workpieceHardnessHrc?: number[]; // Explicit supported workpiece hardness values.
+  fluteCounts?: number[];
+}
+
+export type MurrplastikGroupCode = 'ACS' | 'EFK' | 'KDH' | 'SUV' | 'AUR';
+
 export interface Product {
   id: string;
   name: string;
   sku: string;
+  mpn?: string;
+  gtin?: string;
+  hsCode?: string;
+  countryOfOrigin?: string;
+  grossWeight?: number;
+  weightUnit?: string;
+  moq?: number;
+  packagingUnit?: number;
+  packUnit?: string;
+  verification?: ProductVerification;
   brand: string;
   category: string;
   categorySlug: string;
+  murrplastikGroup?: MurrplastikGroupCode;
   origin: string;
   image: string;
   images?: string[];
@@ -40,6 +91,7 @@ export interface Product {
   shortDesc: string;
   highlights?: string[];
   specs: Record<string, string>;
+  technicalFacets?: ProductTechnicalFacets;
   features?: string[];
   applications?: Array<{ name: string; desc: string; icon?: string }>;
   documents?: Array<{ name: string; type: string; size: string; url?: string }>;

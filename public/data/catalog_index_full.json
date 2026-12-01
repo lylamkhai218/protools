@@ -19,6 +19,7 @@
     ],
     "stock": 500,
     "stockStatus": "In Stock",
+    "hideStockBadge": true,
     "stockLocation": "VPGD & Kho Hà Nội",
     "price": "Liên hệ Báo giá",
     "unit": "túi (10 mũi)",
@@ -68,6 +69,10 @@
           "Đường kính chuôi": "Φ4 mm",
           "Tổng chiều dài": "40 mm",
           "Cổ thu nhỏ": "Φ2.0 mm x dài 20 mm"
+        },
+        "dimensions": {
+          "shankDiameterMm": 4,
+          "overallLengthMm": 40
         }
       },
       {
@@ -88,6 +93,10 @@
           "Đường kính chuôi": "Φ4 mm",
           "Tổng chiều dài": "40 mm",
           "Cổ thu nhỏ": "Φ2.0 mm x dài 20 mm"
+        },
+        "dimensions": {
+          "shankDiameterMm": 4,
+          "overallLengthMm": 40
         }
       },
       {
@@ -108,6 +117,10 @@
           "Đường kính chuôi": "Φ4 mm",
           "Tổng chiều dài": "80 mm",
           "Cổ thu nhỏ": "Φ1.7 mm x dài 30 mm"
+        },
+        "dimensions": {
+          "shankDiameterMm": 4,
+          "overallLengthMm": 80
         }
       },
       {
@@ -128,6 +141,10 @@
           "Đường kính chuôi": "Φ4 mm",
           "Tổng chiều dài": "40 mm",
           "Cổ thu nhỏ": "Φ1.4 mm x dài 20 mm"
+        },
+        "dimensions": {
+          "shankDiameterMm": 4,
+          "overallLengthMm": 40
         }
       },
       {
@@ -148,6 +165,10 @@
           "Đường kính chuôi": "Φ4 mm",
           "Tổng chiều dài": "40 mm",
           "Cổ thu nhỏ": "Φ2.0 mm x dài 20 mm"
+        },
+        "dimensions": {
+          "shankDiameterMm": 4,
+          "overallLengthMm": 40
         }
       },
       {
@@ -168,6 +189,10 @@
           "Đường kính chuôi": "Φ4 mm",
           "Tổng chiều dài": "40 mm",
           "Cổ thu nhỏ": "Thân thẳng Φ4 mm"
+        },
+        "dimensions": {
+          "shankDiameterMm": 4,
+          "overallLengthMm": 40
         }
       },
       {
@@ -188,10 +213,13 @@
           "Đường kính chuôi": "Φ4 mm",
           "Tổng chiều dài": "80 mm",
           "Cổ thu nhỏ": "Φ1.7 mm x dài 30 mm"
+        },
+        "dimensions": {
+          "shankDiameterMm": 4,
+          "overallLengthMm": 80
         }
       }
-    ],
-    "hideStockBadge": true
+    ]
   },
   {
     "id": "TTV-T12-TIPS-SERIES",
@@ -207,6 +235,7 @@
     ],
     "stock": 350,
     "stockStatus": "In Stock",
+    "hideStockBadge": true,
     "stockLocation": "VPGD & Kho Hà Nội",
     "price": "Liên hệ Báo giá",
     "unit": "cái",
@@ -298,8 +327,7 @@
         "unit": "Cái",
         "price": "Liên hệ Báo giá"
       }
-    ],
-    "hideStockBadge": true
+    ]
   },
   {
     "id": "TTV-500-TIPS-SERIES",
@@ -315,6 +343,7 @@
     ],
     "stock": 280,
     "stockStatus": "In Stock",
+    "hideStockBadge": true,
     "stockLocation": "VPGD & Kho Hà Nội",
     "price": "Liên hệ Báo giá",
     "unit": "cái",
@@ -374,8 +403,7 @@
         "unit": "Cái",
         "price": "Liên hệ Báo giá"
       }
-    ],
-    "hideStockBadge": true
+    ]
   },
   {
     "id": "TTV-SYRINGE-JP-3-70CC",
@@ -398,6 +426,7 @@
     ],
     "stock": 1000,
     "stockStatus": "In Stock",
+    "hideStockBadge": true,
     "stockLocation": "VPGD & Kho Hà Nội",
     "price": "Liên hệ Báo giá",
     "unit": "cái",
@@ -476,8 +505,7 @@
         "unit": "Cái",
         "price": "Liên hệ Báo giá"
       }
-    ],
-    "hideStockBadge": true
+    ]
   },
   {
     "id": "TTV-SYRINGE-US-3-70CC",
@@ -500,6 +528,7 @@
     ],
     "stock": 1200,
     "stockStatus": "In Stock",
+    "hideStockBadge": true,
     "stockLocation": "VPGD & Kho Hà Nội",
     "price": "Liên hệ Báo giá",
     "unit": "cái",
@@ -576,8 +605,7 @@
         "unit": "Cái",
         "price": "Liên hệ Báo giá"
       }
-    ],
-    "hideStockBadge": true
+    ]
   },
   {
     "id": "TTV-SYRINGE-BLUE-100-300CC",
@@ -596,6 +624,7 @@
     ],
     "stock": 300,
     "stockStatus": "In Stock",
+    "hideStockBadge": true,
     "stockLocation": "VPGD & Kho Hà Nội",
     "price": "Liên hệ Báo giá",
     "unit": "bộ",
@@ -654,8 +683,7 @@
         "unit": "Bộ",
         "price": "Liên hệ Báo giá"
       }
-    ],
-    "hideStockBadge": true
+    ]
   },
   {
     "id": "TTV-DISP-ADAPTER-HOSE-5-70CC",
@@ -676,6 +704,7 @@
     ],
     "stock": 500,
     "stockStatus": "In Stock",
+    "hideStockBadge": true,
     "stockLocation": "VPGD & Kho Hà Nội",
     "price": "Liên hệ Báo giá",
     "unit": "sợi",
@@ -725,8 +754,7 @@
         "unit": "Sợi",
         "price": "Liên hệ Báo giá"
       }
-    ],
-    "hideStockBadge": true
+    ]
   },
   {
     "id": "TTV-PISTON-US-5-70CC",
@@ -744,6 +772,7 @@
     ],
     "stock": 2000,
     "stockStatus": "In Stock",
+    "hideStockBadge": true,
     "stockLocation": "VPGD & Kho Hà Nội",
     "price": "Liên hệ Báo giá",
     "unit": "cái",
@@ -793,8 +822,7 @@
         "unit": "Cái",
         "price": "Liên hệ Báo giá"
       }
-    ],
-    "hideStockBadge": true
+    ]
   },
   {
     "id": "TTV-PISTON-JP-5-70CC",
@@ -811,6 +839,7 @@
     ],
     "stock": 2000,
     "stockStatus": "In Stock",
+    "hideStockBadge": true,
     "stockLocation": "VPGD & Kho Hà Nội",
     "price": "Liên hệ Báo giá",
     "unit": "cái",
@@ -860,8 +889,7 @@
         "unit": "Cái",
         "price": "Liên hệ Báo giá"
       }
-    ],
-    "hideStockBadge": true
+    ]
   },
   {
     "id": "TTV-PEAK-LUPE-10X-15X",
@@ -877,6 +905,7 @@
     ],
     "stock": 45,
     "stockStatus": "In Stock",
+    "hideStockBadge": true,
     "stockLocation": "VPGD & Kho Hà Nội",
     "price": "Liên hệ Báo giá",
     "unit": "cái",
@@ -919,8 +948,7 @@
         "unit": "Cái",
         "price": "Liên hệ Báo giá"
       }
-    ],
-    "hideStockBadge": true
+    ]
   },
   {
     "id": "TTV-MIXING-NOZZLE-RM12-26",
@@ -936,6 +964,7 @@
     ],
     "stock": 1500,
     "stockStatus": "In Stock",
+    "hideStockBadge": true,
     "stockLocation": "VPGD & Kho Hà Nội",
     "price": "Liên hệ Báo giá",
     "unit": "cái",
@@ -957,8 +986,7 @@
       "Tỷ lệ trộn tương thích": "1:1 / 2:1 / 4:1 / 10:1",
       "Ứng dụng": "Lắp ráp ô tô (Automotive), điện tử, kết cấu công nghiệp, xây dựng",
       "Tình trạng": "Sẵn hàng số lượng lớn"
-    },
-    "hideStockBadge": true
+    }
   },
   {
     "id": "TTV-STAINLESS-STEEL-NEEDLES-8G-30G",
@@ -974,6 +1002,7 @@
     ],
     "stock": 3000,
     "stockStatus": "In Stock",
+    "hideStockBadge": true,
     "stockLocation": "VPGD & Kho Hà Nội",
     "price": "Liên hệ Báo giá",
     "unit": "hộp (12 cái)",
@@ -1069,8 +1098,7 @@
         "unit": "Chiếc",
         "price": "Liên hệ Báo giá"
       }
-    ],
-    "hideStockBadge": true
+    ]
   },
   {
     "id": "TTV-900MT-TIPS-SERIES",
@@ -1090,6 +1118,7 @@
     ],
     "stock": 800,
     "stockStatus": "In Stock",
+    "hideStockBadge": true,
     "stockLocation": "VPGD & Kho Hà Nội",
     "price": "Liên hệ Báo giá",
     "unit": "túi (10 cái)",
@@ -1167,8 +1196,7 @@
         "unit": "Cái",
         "price": "Liên hệ Báo giá"
       }
-    ],
-    "hideStockBadge": true
+    ]
   },
   {
     "id": "MP-FAM-MSV",
@@ -1226,6 +1254,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83602464",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 22.36,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1248,6 +1299,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83602466",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 33.9,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1270,6 +1344,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83602462",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 17.08,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1292,6 +1389,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83602460",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 9.84,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1314,6 +1434,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83602458",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 6.2,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1336,10 +1479,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83602452",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 3.91,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "SUV",
+    "hsCode": "39174000",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-KSV",
@@ -1397,6 +1576,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83611456",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 22.25,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1419,6 +1621,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83611452",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 15,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1441,6 +1666,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83611460",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 64.31,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1463,10 +1711,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83611458",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 36.69,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "SUV",
+    "hsCode": "39174000",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-PVG",
@@ -1524,6 +1808,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83401082",
+        "hsCode": "39174000",
+        "countryOfOrigin": "CN",
+        "grossWeight": 67.8,
+        "weightUnit": "G",
+        "moq": 2,
+        "packagingUnit": 2,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1546,6 +1853,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83401068",
+        "hsCode": "39174000",
+        "countryOfOrigin": "CN",
+        "grossWeight": 19.3,
+        "weightUnit": "G",
+        "moq": 4,
+        "packagingUnit": 4,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1568,6 +1898,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83401078",
+        "hsCode": "39174000",
+        "countryOfOrigin": "CN",
+        "grossWeight": 50.2,
+        "weightUnit": "G",
+        "moq": 2,
+        "packagingUnit": 2,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1590,6 +1943,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83401056",
+        "hsCode": "39174000",
+        "countryOfOrigin": "CN",
+        "grossWeight": 11.5,
+        "weightUnit": "G",
+        "moq": 4,
+        "packagingUnit": 4,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1612,6 +1988,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83401074",
+        "hsCode": "39174000",
+        "countryOfOrigin": "CN",
+        "grossWeight": 28.6,
+        "weightUnit": "G",
+        "moq": 4,
+        "packagingUnit": 4,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1634,10 +2033,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83401062",
+        "hsCode": "39174000",
+        "countryOfOrigin": "CN",
+        "grossWeight": 13.7,
+        "weightUnit": "G",
+        "moq": 4,
+        "packagingUnit": 4,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "SUV",
+    "hsCode": "39174000",
+    "countryOfOrigin": "CN",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-KFW",
@@ -1695,6 +2130,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83561856",
+        "hsCode": "39174000",
+        "countryOfOrigin": "QU",
+        "grossWeight": 80.1,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1717,6 +2175,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83561852",
+        "hsCode": "39174000",
+        "countryOfOrigin": "QU",
+        "grossWeight": 46,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1739,6 +2220,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83561854",
+        "hsCode": "39174000",
+        "countryOfOrigin": "QU",
+        "grossWeight": 36,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1761,6 +2265,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83561850",
+        "hsCode": "39174000",
+        "countryOfOrigin": "QU",
+        "grossWeight": 21.2,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1783,10 +2310,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83561858",
+        "hsCode": "39174000",
+        "countryOfOrigin": "QU",
+        "grossWeight": 139.7,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "SUV",
+    "hsCode": "39174000",
+    "countryOfOrigin": "QU",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-KDPZ",
@@ -1844,6 +2407,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303084",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 39.6,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1866,6 +2452,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303056",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 44,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1888,6 +2497,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303062",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 46.5,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1910,6 +2542,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303010",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 55,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1932,6 +2587,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303050",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 55,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1954,6 +2632,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303054",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 46,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1976,6 +2677,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303058",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 46,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -1998,6 +2722,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303060",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 46,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2020,6 +2767,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303030",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 55,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2042,6 +2812,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303020",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 55,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2064,6 +2857,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303040",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 55,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2086,6 +2902,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303258",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 40.4,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2108,6 +2947,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303230",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 46.4,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2130,6 +2992,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303074",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 0.68,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2152,6 +3037,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303076",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 1.36,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2174,10 +3082,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303095",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 114,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "KDH",
+    "hsCode": "39269097",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-KDPZR",
@@ -2235,6 +3179,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303132",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 42,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2257,6 +3224,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303150",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 55,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2279,6 +3269,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303152",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 56,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2301,6 +3314,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87301911",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 16,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2323,6 +3359,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87301912",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 21,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2345,6 +3404,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87301913",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 31,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2367,6 +3449,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87301914",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 41,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2389,10 +3494,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87303130",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 42,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "KDH",
+    "hsCode": "39269097",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-KDLE",
@@ -2450,6 +3591,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121110",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 97,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2472,6 +3636,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121098",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 45,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2494,6 +3681,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121100",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 53,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2516,6 +3726,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121102",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 58,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2538,6 +3771,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121120",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 97,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2560,6 +3816,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121130",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 97,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2582,6 +3861,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121150",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 80,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2604,6 +3906,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121152",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 80,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2626,6 +3951,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121154",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 73,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2648,6 +3996,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121156",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 78,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2670,6 +4041,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121160",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 59.2,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2692,6 +4086,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121162",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 59.7,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2714,6 +4131,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121180",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 20.2,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2736,6 +4176,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121184",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 46.2,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2758,6 +4221,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121186",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 46.2,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2780,10 +4266,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121020",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 80,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "KDH",
+    "hsCode": "39269097",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-KDLD",
@@ -2841,6 +4363,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87171624",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 55,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2863,10 +4408,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87141044",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 70.5,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "KDH",
+    "hsCode": "39269097",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-ZL",
@@ -2924,6 +4505,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87701022",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 23.92,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2946,6 +4550,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87701024",
+        "hsCode": "39269097",
+        "countryOfOrigin": "CN",
+        "grossWeight": 29,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2968,6 +4595,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87701014",
+        "hsCode": "39269097",
+        "countryOfOrigin": "CN",
+        "grossWeight": 6,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -2990,10 +4640,44 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87701017",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 13,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "KDH",
+    "hsCode": "39269097",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode"
+      ]
+    }
   },
   {
     "id": "MP-FAM-KH",
@@ -3046,7 +4730,30 @@
         "images": [
           "/images/products/murr/studio/murr_87681222_studio.webp",
           "/images/products/murr/warehouse/murr_87681222_real.webp"
-        ]
+        ],
+        "mpn": "87681222",
+        "hsCode": "39269097",
+        "countryOfOrigin": "QU",
+        "grossWeight": 2,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "87705404",
@@ -3062,7 +4769,30 @@
         "images": [
           "/images/products/murr/studio/murr_87705404_studio.webp",
           "/images/products/murr/warehouse/murr_87705404_real.webp"
-        ]
+        ],
+        "mpn": "87705404",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 8.7,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "87705406",
@@ -3078,7 +4808,30 @@
         "images": [
           "/images/products/murr/studio/murr_87705406_studio.webp",
           "/images/products/murr/warehouse/murr_87705406_real.webp"
-        ]
+        ],
+        "mpn": "87705406",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 10.5,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "87621440",
@@ -3094,10 +4847,44 @@
         "images": [
           "/images/products/murr/studio/murr_87621440_studio.webp",
           "/images/products/murr/warehouse/murr_87621440_real.webp"
-        ]
+        ],
+        "mpn": "87621440",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 0.37,
+        "weightUnit": "G",
+        "moq": 200,
+        "packagingUnit": 200,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "KDH",
+    "hsCode": "39269097",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode"
+      ]
+    }
   },
   {
     "id": "MP-FAM-BSP",
@@ -3155,6 +4942,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87822027",
+        "hsCode": "39269097",
+        "countryOfOrigin": "QU",
+        "grossWeight": 1.1,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3177,6 +4987,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87822028",
+        "hsCode": "39269097",
+        "countryOfOrigin": "QU",
+        "grossWeight": 1.3,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3199,6 +5032,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87822029",
+        "hsCode": "39269097",
+        "countryOfOrigin": "QU",
+        "grossWeight": 1.6,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3221,6 +5077,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87822030",
+        "hsCode": "39269097",
+        "countryOfOrigin": "QU",
+        "grossWeight": 2.1,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3243,6 +5122,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87822031",
+        "hsCode": "39269097",
+        "countryOfOrigin": "QU",
+        "grossWeight": 2.1,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3265,6 +5167,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87822032",
+        "hsCode": "39269097",
+        "countryOfOrigin": "QU",
+        "grossWeight": 3.1,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3287,6 +5212,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87822033",
+        "hsCode": "39269097",
+        "countryOfOrigin": "QU",
+        "grossWeight": 3.1,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3309,10 +5257,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87822034",
+        "hsCode": "39269097",
+        "countryOfOrigin": "QU",
+        "grossWeight": 4.25,
+        "weightUnit": "G",
+        "moq": 20,
+        "packagingUnit": 20,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "KDH",
+    "hsCode": "39269097",
+    "countryOfOrigin": "QU",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-MSN",
@@ -3370,6 +5354,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83728515",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 9.4,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3392,6 +5399,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83728529",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 9.8,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3414,6 +5444,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83728521",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 9.7,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3436,6 +5489,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83728519",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 9.8,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3458,6 +5534,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83728523",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 9.5,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3480,10 +5579,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83728527",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 10,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "SUV",
+    "hsCode": "39269097",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-UHE",
@@ -3541,6 +5676,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83621858",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 8,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3563,6 +5721,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83621860",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 10,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3585,6 +5766,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83621852",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 3.5,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3607,6 +5811,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83621854",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 4.5,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3629,6 +5856,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83621862",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 12.5,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3651,10 +5901,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83621856",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 6,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "SUV",
+    "hsCode": "39174000",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-UHS",
@@ -3712,6 +5998,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83641452",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 74,
+        "weightUnit": "G",
+        "moq": 15,
+        "packagingUnit": 15,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3734,6 +6043,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83641450",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 80,
+        "weightUnit": "G",
+        "moq": 15,
+        "packagingUnit": 15,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3756,6 +6088,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83641454",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 107,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3778,6 +6133,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83641456",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 103,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3800,6 +6178,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83641448",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 4.6,
+        "weightUnit": "G",
+        "moq": 15,
+        "packagingUnit": 15,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3822,10 +6223,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83641446",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 3.6,
+        "weightUnit": "G",
+        "moq": 15,
+        "packagingUnit": 15,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "SUV",
+    "hsCode": "39269097",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-FHS",
@@ -3881,6 +6318,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83693526",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 510,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3903,6 +6363,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83693442",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 100,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -3925,10 +6408,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83693525",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 500,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, fhs-c, kẹp giữ ống robot, chính hãng đức, hàng sẵn kho"
+    "tags": "murrplastik, fhs-c, kẹp giữ ống robot, chính hãng đức, hàng sẵn kho",
+    "murrplastikGroup": "AUR",
+    "hsCode": "39269097",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-ET",
@@ -3984,6 +6503,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83723460",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 8.96,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -4006,6 +6548,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83692292",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 55,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -4028,10 +6593,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83723458",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 7.11,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, đầu bịt et, srf, phụ kiện ống luồn cáp, chính hãng đức, hàng sẵn kho"
+    "tags": "murrplastik, đầu bịt et, srf, phụ kiện ống luồn cáp, chính hãng đức, hàng sẵn kho",
+    "murrplastikGroup": "SUV",
+    "hsCode": "39269097",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-SG420",
@@ -4195,7 +6796,8 @@
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "EFK"
   },
   {
     "id": "MP-FAM-SG560",
@@ -4338,7 +6940,8 @@
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "EFK"
   },
   {
     "id": "MP-FAM-RS",
@@ -4796,7 +7399,8 @@
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "EFK"
   },
   {
     "id": "MP-FAM-TR",
@@ -4960,7 +7564,8 @@
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "EFK"
   },
   {
     "id": "MP-FAM-KA",
@@ -5271,7 +7876,8 @@
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "EFK"
   },
   {
     "id": "MP-FAM-EWRPP",
@@ -5329,6 +7935,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83201208",
+        "hsCode": "39173200",
+        "countryOfOrigin": "DE",
+        "grossWeight": 22,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5351,6 +7980,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83201216",
+        "hsCode": "39173200",
+        "countryOfOrigin": "DE",
+        "grossWeight": 45,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5373,6 +8025,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83201220",
+        "hsCode": "39173200",
+        "countryOfOrigin": "DE",
+        "grossWeight": 84,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5395,6 +8070,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83201230",
+        "hsCode": "39173200",
+        "countryOfOrigin": "DE",
+        "grossWeight": 137,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5417,6 +8115,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83201226",
+        "hsCode": "39173200",
+        "countryOfOrigin": "DE",
+        "grossWeight": 79,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5439,10 +8160,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83201210",
+        "hsCode": "39173200",
+        "countryOfOrigin": "DE",
+        "grossWeight": 32,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "SUV",
+    "hsCode": "39173200",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-EWLPAB",
@@ -5500,6 +8257,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83164162",
+        "hsCode": "39173200",
+        "countryOfOrigin": "DE",
+        "grossWeight": 55,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5522,6 +8302,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83164170",
+        "hsCode": "39173200",
+        "countryOfOrigin": "DE",
+        "grossWeight": 128,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5544,6 +8347,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83164168",
+        "hsCode": "39173200",
+        "countryOfOrigin": "DE",
+        "grossWeight": 108,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5566,6 +8392,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83164158",
+        "hsCode": "39173200",
+        "countryOfOrigin": "DE",
+        "grossWeight": 34,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5588,6 +8437,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83164156",
+        "hsCode": "39173200",
+        "countryOfOrigin": "DE",
+        "grossWeight": 22,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5610,10 +8482,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83164166",
+        "hsCode": "39173200",
+        "countryOfOrigin": "DE",
+        "grossWeight": 96,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "SUV",
+    "hsCode": "39173200",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-EWXPAE",
@@ -5663,10 +8571,57 @@
         "image": "/images/products/murr/studio/murr_83182080_studio.webp",
         "images": [
           "/images/products/murr/studio/murr_83182080_studio.webp"
-        ]
+        ],
+        "mpn": "83182080",
+        "hsCode": "39173200",
+        "countryOfOrigin": "DE",
+        "grossWeight": 530,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "SUV",
+    "mpn": "83182080",
+    "hsCode": "39173200",
+    "countryOfOrigin": "DE",
+    "grossWeight": 530,
+    "weightUnit": "G",
+    "moq": 25,
+    "packagingUnit": 25,
+    "packUnit": "M",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "mpn",
+        "hsCode",
+        "countryOfOrigin",
+        "grossWeight",
+        "weightUnit",
+        "moq",
+        "packagingUnit",
+        "packUnit"
+      ]
+    }
   },
   {
     "id": "MP-FAM-GFP",
@@ -5724,6 +8679,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83342026",
+        "hsCode": "58081000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 30,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5746,6 +8724,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83342024",
+        "hsCode": "58081000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 19.2,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5768,6 +8769,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83342020",
+        "hsCode": "58081000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 15.2,
+        "weightUnit": "G",
+        "moq": 100,
+        "packagingUnit": 100,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5790,6 +8814,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83342028",
+        "hsCode": "58081000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 32,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -5812,10 +8859,46 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "83342016",
+        "hsCode": "58081000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 12,
+        "weightUnit": "G",
+        "moq": 200,
+        "packagingUnit": 200,
+        "packUnit": "M",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "SUV",
+    "hsCode": "58081000",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-LPC",
@@ -5920,7 +9003,8 @@
         }
       }
     ],
-    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế"
+    "tags": "murrplastik, chính hãng đức, hàng sẵn kho, bản vẽ 2d, ảnh kho thực tế",
+    "murrplastikGroup": "ACS"
   },
   {
     "id": "1083",
@@ -5928,7 +9012,7 @@
     "sku": "MP-1083",
     "brand": "Murrplastik",
     "category": "Đầu nối / Khớp nối luồn cáp",
-    "categorySlug": "dau-noi-ong-luon-cap",
+    "categorySlug": "murrplastik",
     "origin": "Đức (Germany)",
     "image": "/images/products/murr/studio/murr_83692258_studio.webp",
     "stock": 50,
@@ -5969,7 +9053,30 @@
         "images": [
           "/images/products/murr/studio/murr_83692258_studio.webp",
           "/images/products/murr/warehouse/murr_83692258_real.webp"
-        ]
+        ],
+        "mpn": "83692258",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 19,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "83692260",
@@ -5985,7 +9092,30 @@
         "images": [
           "/images/products/murr/studio/murr_83692260_studio.webp",
           "/images/products/murr/warehouse/murr_83692260_real.webp"
-        ]
+        ],
+        "mpn": "83692260",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 13,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "83692468",
@@ -6001,7 +9131,30 @@
         "images": [
           "/images/products/murr/studio/murr_83692468_studio.webp",
           "/images/products/murr/warehouse/murr_83692468_real.webp"
-        ]
+        ],
+        "mpn": "83692468",
+        "hsCode": "39269097",
+        "countryOfOrigin": "QU",
+        "grossWeight": 190,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "83692802",
@@ -6016,11 +9169,45 @@
         "image": "/images/products/murr/studio/murr_83692802_studio.webp",
         "images": [
           "/images/products/murr/studio/murr_83692802_studio.webp"
-        ]
+        ],
+        "mpn": "83692802",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 180,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       }
     ],
     "variantLabel": "Mã Biến Thể / Kích Cỡ",
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "AUR",
+    "hsCode": "39269097",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode"
+      ]
+    }
   },
   {
     "id": "1082",
@@ -6028,7 +9215,7 @@
     "sku": "MP-1082",
     "brand": "Murrplastik",
     "category": "Đầu nối / Khớp nối luồn cáp",
-    "categorySlug": "dau-noi-ong-luon-cap",
+    "categorySlug": "murrplastik",
     "origin": "Đức (Germany)",
     "image": "/images/products/murr/studio/murr_83691658_studio.webp",
     "stock": 50,
@@ -6068,7 +9255,30 @@
         "images": [
           "/images/products/murr/studio/murr_83691658_studio.webp",
           "/images/products/murr/warehouse/murr_83691658_real.webp"
-        ]
+        ],
+        "mpn": "83691658",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 16,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "83691660",
@@ -6084,11 +9294,45 @@
         "images": [
           "/images/products/murr/studio/murr_83691660_studio.webp",
           "/images/products/murr/warehouse/murr_83691660_real.webp"
-        ]
+        ],
+        "mpn": "83691660",
+        "hsCode": "39269097",
+        "countryOfOrigin": "QU",
+        "grossWeight": 10,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       }
     ],
     "variantLabel": "Kích cỡ / Quy cách",
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "AUR",
+    "hsCode": "39269097",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode"
+      ]
+    }
   },
   {
     "id": "1081",
@@ -6119,7 +9363,8 @@
       "Xuất xứ": "CHLB Đức (Made in Germany)",
       "Tình trạng": "Sẵn hàng tại kho Hà Nội & Hưng Yên"
     },
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "AUR"
   },
   {
     "id": "1080",
@@ -6147,7 +9392,8 @@
       "Xuất xứ": "Đức (Germany)",
       "Tình trạng": "Sẵn hàng tại kho"
     },
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "AUR"
   },
   {
     "id": "1079",
@@ -6175,7 +9421,8 @@
       "Xuất xứ": "Đức (Germany)",
       "Tình trạng": "Sẵn hàng tại kho"
     },
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "AUR"
   },
   {
     "id": "1065",
@@ -7007,7 +10254,8 @@
       "Xuất xứ": "Đức (Germany)",
       "Tình trạng": "Sẵn hàng tại kho"
     },
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "EFK"
   },
   {
     "id": "1072",
@@ -7035,7 +10283,8 @@
       "Xuất xứ": "Đức (Germany)",
       "Tình trạng": "Sẵn hàng tại kho"
     },
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "EFK"
   },
   {
     "id": "1071",
@@ -7063,7 +10312,8 @@
       "Xuất xứ": "Đức (Germany)",
       "Tình trạng": "Sẵn hàng tại kho"
     },
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "EFK"
   },
   {
     "id": "1037",
@@ -8282,7 +11532,7 @@
     "sku": "MP-1078",
     "brand": "Murrplastik",
     "category": "Phụ kiện & Hệ thống giá đỡ FHS",
-    "categorySlug": "phu-kien-fhs",
+    "categorySlug": "murrplastik",
     "origin": "Đức (Germany)",
     "image": "/images/products/murr/studio/murr_83692722_studio.webp",
     "stock": 50,
@@ -8323,7 +11573,30 @@
         "images": [
           "/images/products/murr/studio/murr_83692722_studio.webp",
           "/images/products/murr/warehouse/murr_83692722_real.webp"
-        ]
+        ],
+        "mpn": "83692722",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 400,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "83692724",
@@ -8339,11 +11612,47 @@
         "images": [
           "/images/products/murr/studio/murr_83692724_studio.webp",
           "/images/products/murr/warehouse/murr_83692724_real.webp"
-        ]
+        ],
+        "mpn": "83692724",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 400,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       }
     ],
     "variantLabel": "Kích cỡ ống / Lực kéo",
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "AUR",
+    "hsCode": "39269097",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "1077",
@@ -8371,7 +11680,8 @@
       "Xuất xứ": "Đức (Germany)",
       "Tình trạng": "Sẵn hàng tại kho"
     },
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "AUR"
   },
   {
     "id": "1076",
@@ -8399,7 +11709,8 @@
       "Xuất xứ": "Đức (Germany)",
       "Tình trạng": "Sẵn hàng tại kho"
     },
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "AUR"
   },
   {
     "id": "1075",
@@ -8427,7 +11738,8 @@
       "Xuất xứ": "Đức (Germany)",
       "Tình trạng": "Sẵn hàng tại kho"
     },
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "AUR"
   },
   {
     "id": "1074",
@@ -8455,7 +11767,8 @@
       "Xuất xứ": "Đức (Germany)",
       "Tình trạng": "Sẵn hàng tại kho"
     },
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "AUR"
   },
   {
     "id": "1069",
@@ -8483,7 +11796,8 @@
       "Xuất xứ": "Đức (Germany)",
       "Tình trạng": "Sẵn hàng tại kho"
     },
-    "tags": ""
+    "tags": "",
+    "murrplastikGroup": "ACS"
   },
   {
     "id": "MP-FAM-PRSV",
@@ -8491,7 +11805,7 @@
     "sku": "MP-PRSV-SERIES",
     "brand": "Murrplastik",
     "category": "Ống luồn bảo vệ cáp (Conduit)",
-    "categorySlug": "ong-luon-bao-ve-cap",
+    "categorySlug": "murrplastik",
     "origin": "Đức (Germany)",
     "image": "/images/products/murr/studio/murr_83691267_studio.webp",
     "images": [
@@ -8531,10 +11845,57 @@
         "images": [
           "/images/products/murr/studio/murr_83691267_studio.webp",
           "/images/products/murr/warehouse/murr_83691267_real.webp"
-        ]
+        ],
+        "mpn": "83691267",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 88,
+        "weightUnit": "G",
+        "moq": 1,
+        "packagingUnit": 1,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       }
     ],
-    "tags": "Murrplastik, PR/SV, Protektor, Jumbo 70, Bảo vệ mài mòn"
+    "tags": "Murrplastik, PR/SV, Protektor, Jumbo 70, Bảo vệ mài mòn",
+    "murrplastikGroup": "SUV",
+    "mpn": "83691267",
+    "hsCode": "39174000",
+    "countryOfOrigin": "DE",
+    "grossWeight": 88,
+    "weightUnit": "G",
+    "moq": 1,
+    "packagingUnit": 1,
+    "packUnit": "ST",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "mpn",
+        "hsCode",
+        "countryOfOrigin",
+        "grossWeight",
+        "weightUnit",
+        "moq",
+        "packagingUnit",
+        "packUnit"
+      ]
+    }
   },
   {
     "id": "MP-FAM-SATGF",
@@ -8542,7 +11903,7 @@
     "sku": "MP-SATGF-SERIES",
     "brand": "Murrplastik",
     "category": "Đầu nối / Khớp nối luồn cáp",
-    "categorySlug": "dau-noi-ong-luon-cap",
+    "categorySlug": "murrplastik",
     "origin": "Đức (Germany)",
     "image": "/images/products/murr/studio/murr_83651606_studio.webp",
     "images": [
@@ -8582,7 +11943,30 @@
         "images": [
           "/images/products/murr/studio/murr_83651606_studio.webp",
           "/images/products/murr/warehouse/murr_83651606_real.webp"
-        ]
+        ],
+        "mpn": "83651606",
+        "hsCode": "39174000",
+        "countryOfOrigin": "CN",
+        "grossWeight": 3.1,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "83651608",
@@ -8597,7 +11981,30 @@
         "images": [
           "/images/products/murr/studio/murr_83651608_studio.webp",
           "/images/products/murr/warehouse/murr_83651608_real.webp"
-        ]
+        ],
+        "mpn": "83651608",
+        "hsCode": "39174000",
+        "countryOfOrigin": "CN",
+        "grossWeight": 4.7,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "83651610",
@@ -8612,7 +12019,30 @@
         "images": [
           "/images/products/murr/studio/murr_83651610_studio.webp",
           "/images/products/murr/warehouse/murr_83651610_real.webp"
-        ]
+        ],
+        "mpn": "83651610",
+        "hsCode": "39174000",
+        "countryOfOrigin": "CN",
+        "grossWeight": 10.4,
+        "weightUnit": "G",
+        "moq": 50,
+        "packagingUnit": 50,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "83651612",
@@ -8627,7 +12057,30 @@
         "images": [
           "/images/products/murr/studio/murr_83651612_studio.webp",
           "/images/products/murr/warehouse/murr_83651612_real.webp"
-        ]
+        ],
+        "mpn": "83651612",
+        "hsCode": "39174000",
+        "countryOfOrigin": "CN",
+        "grossWeight": 12.8,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "83651614",
@@ -8642,10 +12095,46 @@
         "images": [
           "/images/products/murr/studio/murr_83651614_studio.webp",
           "/images/products/murr/warehouse/murr_83651614_real.webp"
-        ]
+        ],
+        "mpn": "83651614",
+        "hsCode": "39174000",
+        "countryOfOrigin": "CN",
+        "grossWeight": 25.8,
+        "weightUnit": "G",
+        "moq": 25,
+        "packagingUnit": 25,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       }
     ],
-    "tags": "Murrplastik, SAT-GF, Ống bện, GF-P, Đầu nối"
+    "tags": "Murrplastik, SAT-GF, Ống bện, GF-P, Đầu nối",
+    "murrplastikGroup": "SUV",
+    "hsCode": "39174000",
+    "countryOfOrigin": "CN",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-EMV",
@@ -8653,7 +12142,7 @@
     "sku": "MP-EMV-SERIES",
     "brand": "Murrplastik",
     "category": "Phụ kiện tủ điện & Giảm căng cáp",
-    "categorySlug": "phu-kien-tu-dien-giam-cang-cap",
+    "categorySlug": "murrplastik",
     "origin": "Đức (Germany)",
     "image": "/images/products/murr/studio/murr_87601045_studio.webp",
     "images": [
@@ -8692,7 +12181,30 @@
         "image": "/images/products/murr/studio/murr_87601045_studio.webp",
         "images": [
           "/images/products/murr/studio/murr_87601045_studio.webp"
-        ]
+        ],
+        "mpn": "87601045",
+        "hsCode": "73201090",
+        "countryOfOrigin": "DE",
+        "grossWeight": 8.5,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "87601046",
@@ -8706,7 +12218,30 @@
         "image": "/images/products/murr/studio/murr_87601046_studio.webp",
         "images": [
           "/images/products/murr/studio/murr_87601046_studio.webp"
-        ]
+        ],
+        "mpn": "87601046",
+        "hsCode": "73201090",
+        "countryOfOrigin": "DE",
+        "grossWeight": 8.5,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "87601070",
@@ -8720,7 +12255,30 @@
         "image": "/images/products/murr/studio/murr_87601070_studio.webp",
         "images": [
           "/images/products/murr/studio/murr_87601070_studio.webp"
-        ]
+        ],
+        "mpn": "87601070",
+        "hsCode": "73201090",
+        "countryOfOrigin": "DE",
+        "grossWeight": 6.5,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "87601072",
@@ -8734,7 +12292,30 @@
         "image": "/images/products/murr/studio/murr_87601072_studio.webp",
         "images": [
           "/images/products/murr/studio/murr_87601072_studio.webp"
-        ]
+        ],
+        "mpn": "87601072",
+        "hsCode": "73201090",
+        "countryOfOrigin": "DE",
+        "grossWeight": 7.5,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       },
       {
         "id": "87601067",
@@ -8748,10 +12329,46 @@
         "image": "/images/products/murr/studio/murr_87601067_studio.webp",
         "images": [
           "/images/products/murr/studio/murr_87601067_studio.webp"
-        ]
+        ],
+        "mpn": "87601067",
+        "hsCode": "73201090",
+        "countryOfOrigin": "DE",
+        "grossWeight": 18.7,
+        "weightUnit": "G",
+        "moq": 5,
+        "packagingUnit": 5,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
+        }
       }
     ],
-    "tags": "Murrplastik, EMV, EMC, Tiếp địa, Chống nhiễu, Tủ điện"
+    "tags": "Murrplastik, EMV, EMC, Tiếp địa, Chống nhiễu, Tủ điện",
+    "murrplastikGroup": "KDH",
+    "hsCode": "73201090",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "hsCode",
+        "countryOfOrigin"
+      ]
+    }
   },
   {
     "id": "MP-FAM-KDT",
@@ -8759,7 +12376,7 @@
     "sku": "MP-KDT-SERIES",
     "brand": "Murrplastik",
     "category": "Tấm / Khung & Đệm luồn cáp (KDP/KDL)",
-    "categorySlug": "tam-khung-dem-luon-cap",
+    "categorySlug": "murrplastik",
     "origin": "Đức (Germany)",
     "image": "/images/products/murr/studio/murr_87121310_studio.webp",
     "images": [
@@ -8806,6 +12423,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121310",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 5.2,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -8828,6 +12468,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121312",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 5.2,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -8850,6 +12513,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121316",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 5.1,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -8872,6 +12558,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121318",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 5.1,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -8894,6 +12603,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121320",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 4.9,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -8916,6 +12648,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121322",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 4.9,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -8938,6 +12693,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121324",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 4.9,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -8960,6 +12738,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121326",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 4.8,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -8982,6 +12783,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121328",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 4.7,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9004,6 +12828,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121330",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 4.6,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9026,6 +12873,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121332",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 4.5,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9048,6 +12918,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121334",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 4.4,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9070,6 +12963,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121336",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 17,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9092,6 +13008,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121338",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 17,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9114,6 +13053,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121340",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 16.9,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9136,6 +13098,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121342",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 16.7,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9158,6 +13143,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121344",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 16.5,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9180,6 +13188,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121346",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 16.4,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9202,6 +13233,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121348",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 16.3,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9224,6 +13278,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121350",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 16.1,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9246,6 +13323,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121352",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 15.9,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9268,6 +13368,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121354",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 15.8,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9290,6 +13413,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121356",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 15.6,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9312,6 +13458,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121358",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 15.4,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9334,6 +13503,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121360",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 15.2,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9356,6 +13548,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121362",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 15,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9378,6 +13593,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121364",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 14.7,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9400,6 +13638,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121366",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 15.2,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9422,6 +13683,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121370",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 25,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9444,6 +13728,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121372",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 28.4,
+        "weightUnit": "G",
+        "moq": 4,
+        "packagingUnit": 4,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9466,6 +13773,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121374",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 110.8,
+        "weightUnit": "G",
+        "moq": 4,
+        "packagingUnit": 4,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9488,6 +13818,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121380",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 5,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9510,6 +13863,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121382",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 4.8,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9532,6 +13908,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121384",
+        "hsCode": "39269097",
+        "countryOfOrigin": "DE",
+        "grossWeight": 5.3,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9554,6 +13953,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87141214",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 6,
+        "weightUnit": "G",
+        "moq": 12,
+        "packagingUnit": 12,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9576,6 +13998,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87141218",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 5,
+        "weightUnit": "G",
+        "moq": 12,
+        "packagingUnit": 12,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9598,6 +14043,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87141220",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 5,
+        "weightUnit": "G",
+        "moq": 12,
+        "packagingUnit": 12,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9620,6 +14088,29 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87141270",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 2.833,
+        "weightUnit": "G",
+        "moq": 12,
+        "packagingUnit": 12,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       },
       {
@@ -9642,9 +14133,43 @@
           "Xuất xứ": "CHLB Đức (Made in Germany)",
           "Tiêu chuẩn": "100% Chính Hãng Murrplastik",
           "Tình trạng kho": "Sẵn sàng cung cấp tại VPGD & Kho Hà Nội"
+        },
+        "mpn": "87121314",
+        "hsCode": "39174000",
+        "countryOfOrigin": "DE",
+        "grossWeight": 5.2,
+        "weightUnit": "G",
+        "moq": 10,
+        "packagingUnit": 10,
+        "packUnit": "ST",
+        "verification": {
+          "source": "Check all products Murrplastik.db",
+          "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+          "verifiedAt": "2026-12-01",
+          "matchedFields": [
+            "mpn",
+            "hsCode",
+            "countryOfOrigin",
+            "grossWeight",
+            "weightUnit",
+            "moq",
+            "packagingUnit",
+            "packUnit"
+          ]
         }
       }
     ],
-    "tags": "Murrplastik, KDT/ZE+, Grommet, Gioăng đệm, KDL, Luồn cáp"
+    "tags": "Murrplastik, KDT/ZE+, Grommet, Gioăng đệm, KDL, Luồn cáp",
+    "murrplastikGroup": "KDH",
+    "countryOfOrigin": "DE",
+    "verification": {
+      "source": "Check all products Murrplastik.db",
+      "verifiedBy": "PROTOOLS-CORE-AGENT (DEC-05 allowlist)",
+      "verifiedAt": "2026-12-01",
+      "matchedFields": [
+        "variants.mpn",
+        "countryOfOrigin"
+      ]
+    }
   }
 ]

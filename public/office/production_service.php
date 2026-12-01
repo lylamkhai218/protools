@@ -58,7 +58,18 @@ class ProductionService {
             $old=$this->row('SELECT * FROM tt_production_requests WHERE actor_id=? AND action=? AND request_key=?',array($this->user['id'],$action,$key));
             if ($old) {
                 if (!hash_equals($old['payload_hash'],$hash)) throw new ProductionError('Khóa yêu cầu đã dùng với nội dung khác',409);
-                $this->db->commit(); return json_decode($old['response_json'],true);
+                $response=json_decode($old['response_json'],true);
+                if ($action==='production_scan_create') {
+                    if (!is_array($response)||empty($response['scan_token'])||!isset($response['expires_at'])) throw new ProductionError('Không đọc được kết quả phiên quét đã lưu. Hãy quét lại tem.',409);
+                    $scan=$this->row('SELECT actor_id,expires_at,consumed_at FROM tt_production_scans WHERE token_hash=?'.$this->lock,array(hash('sha256',$response['scan_token'])));
+                    if (!$scan||(int)$scan['actor_id']!==(int)$this->user['id']||$scan['consumed_at']!==null) throw new ProductionError('Phiên quét không còn hiệu lực. Hãy quét lại tem.',409);
+                    $response['expires_at']=(int)$scan['expires_at'];
+                    $response['server_now']=time();
+                    $remaining=$response['expires_at']-$response['server_now'];
+                    if ($remaining<=0) throw new ProductionError('Phiên quét đã hết hạn. Hãy quét lại tem.',409);
+                    $response['expires_in']=$remaining;
+                }
+                $this->db->commit(); return $response;
             }
             $result=$this->dispatch($action,$p);
             $result['ok']=true;
@@ -127,6 +138,16 @@ class ProductionService {
         $length=self::meters((string)$length);
         if ($length<=0) throw new ProductionError('Chiều dài cấp phải lớn hơn 0',422);
         return array('ok'=>true,'remnant'=>$this->bestFitRemnant($stockItemId,$length));
+    }
+    public function stockSearch($query) {
+        $this->allow(array('WAREHOUSE'));
+        if (!is_scalar($query)) throw new ProductionError('Từ khóa tồn kho không hợp lệ',422);
+        $query=trim((string)$query);
+        if (strlen($query)<2||strlen($query)>160) throw new ProductionError('Từ khóa cần từ 2 đến 160 byte',422);
+        $literal=str_replace(array('!','%','_'),array('!!','!%','!_'),$query);
+        $pattern='%'.$literal.'%';
+        $rows=$this->run("SELECT s.id,s.product_id,s.location_code,s.qty_on_hand,s.qty_reserved,p.sku,p.name_vn,p.unit FROM tt_stock_items s JOIN tt_products p ON p.id=s.product_id WHERE p.unit IN ('m','M','Mét','mét','met') AND s.qty_on_hand>s.qty_reserved AND (p.sku LIKE ? ESCAPE '!' OR p.name_vn LIKE ? ESCAPE '!' OR s.location_code LIKE ? ESCAPE '!') ORDER BY p.sku,s.location_code,s.id LIMIT 50",array($pattern,$pattern,$pattern))->fetchAll(PDO::FETCH_ASSOC);
+        return array('ok'=>true,'stocks'=>$rows);
     }
     private function dispatch($a,$p) {
         $now=date('Y-m-d H:i:s');
@@ -228,10 +249,10 @@ class ProductionService {
         if ($a==='production_scan_create') {
             $this->allow(array('WAREHOUSE','CNC')); $t=$this->tool($p); $drawing=$this->text($p,'drawing_code');
             if ($t['current_location']!=='WAREHOUSE'||$t['current_status']==='SCRAPPED') throw new ProductionError('Dao chưa sẵn sàng',409);
-            $token=bin2hex(openssl_random_pseudo_bytes(32));
-            $this->run('INSERT INTO tt_production_scans(token_hash,actor_id,tool_id,drawing_code,expires_at) VALUES(?,?,?,?,?)',array(hash('sha256',$token),$this->user['id'],$t['id'],$drawing,time()+120));
+            $token=bin2hex(openssl_random_pseudo_bytes(32)); $serverNow=time(); $expiresAt=$serverNow+120;
+            $this->run('INSERT INTO tt_production_scans(token_hash,actor_id,tool_id,drawing_code,expires_at) VALUES(?,?,?,?,?)',array(hash('sha256',$token),$this->user['id'],$t['id'],$drawing,$expiresAt));
             if (!empty($p['_evidence_filename'])) $this->run('INSERT INTO tt_production_evidence(token_hash,actor_id,filename,created_at) VALUES(?,?,?,?)',array(hash('sha256',$token),$this->user['id'],$p['_evidence_filename'],date('Y-m-d H:i:s')));
-            return array('scan_token'=>$token,'expires_in'=>120);
+            return array('scan_token'=>$token,'expires_at'=>$expiresAt,'server_now'=>$serverNow,'expires_in'=>$expiresAt-$serverNow);
         }
         if ($a==='production_tool_checkout'||$a==='production_self_checkout') {
             $self=$a==='production_self_checkout'; $this->allow($self?array('CNC'):array('WAREHOUSE'));

@@ -1,6 +1,10 @@
 <?php
-// Uses only the explicit local HTTP fixture, never default database settings.
-putenv('TTVINA_TEST_SQLITE='.dirname(__DIR__).'/scratch/production-test.sqlite');
+// Uses only the explicit disposable local HTTP fixture, never default database settings.
+$fixture=getenv('TTVINA_TEST_SQLITE');
+$root=realpath(dirname(__DIR__));
+$scratch=realpath($root.'/scratch');
+$fixturePath=$fixture?realpath($fixture):false;
+if (!$scratch||!$fixturePath||dirname($fixturePath)!==$scratch||!preg_match('/^production-qa-d005-http-[A-Za-z0-9-]+\.sqlite$/D',basename($fixturePath))) throw new RuntimeException('Set TTVINA_TEST_SQLITE to a dedicated production-qa-d005-http-*.sqlite fixture');
 require dirname(__DIR__).'/public/office/config.php';
 init_session();
 $_SESSION['tt_user_id']=2;$_SESSION['tt_user_role']='SALES';$_SESSION['tt_session_version']=1;

@@ -42,7 +42,7 @@
     if(!input.files[0]||busy)return;
     get('photo-result').hidden=false;status.textContent='Đang mở ảnh…';output.textContent='';read.disabled=true;
     try{
-      if(window.TTVinaScanner)await window.TTVinaScanner.stop();
+      if(window.TTVinaScanner)await window.TTVinaScanner.stop({restoreFocus:false});
       const url=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('Không mở được ảnh.'));r.readAsDataURL(input.files[0]);});
       image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('Chụp lại ảnh JPEG rõ tem.'));image.src=url;});
       view.width=Math.min(700,image.naturalWidth);view.height=Math.round(view.width*image.naturalHeight/image.naturalWidth);

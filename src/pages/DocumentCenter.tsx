@@ -2,15 +2,19 @@ import React, { useState } from 'react';
 import {
   Download,
   Search,
-  BookOpen
+  BookOpen,
+  ArrowRight,
+  Wrench
 } from 'lucide-react';
 import { TECHNICAL_DOCUMENTS, PARTNERS } from '../data';
+import { TECHNICAL_GUIDES } from '../data/technicalGuides';
+import { trackDownloadDatasheet } from '../utils/analytics';
 
 interface DocumentCenterProps {
   onNavigate: (tab: string) => void;
 }
 
-export default function DocumentCenter({ onNavigate: _onNavigate }: DocumentCenterProps) {
+export default function DocumentCenter({ onNavigate }: DocumentCenterProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedType, setSelectedType] = useState('all');
@@ -21,7 +25,10 @@ export default function DocumentCenter({ onNavigate: _onNavigate }: DocumentCent
       doc.sku.toLowerCase().includes(searchQuery.toLowerCase()) ||
       doc.brand.toLowerCase().includes(searchQuery.toLowerCase());
 
-    const matchBrand = selectedBrand === 'all' || doc.brand.toLowerCase() === selectedBrand.toLowerCase();
+    const matchBrand =
+      selectedBrand === 'all' ||
+      doc.brand.toLowerCase().includes(selectedBrand.toLowerCase()) ||
+      selectedBrand.toLowerCase().includes(doc.brand.toLowerCase());
     const matchType = selectedType === 'all' || doc.type === selectedType;
 
     return matchQuery && matchBrand && matchType;
@@ -99,7 +106,7 @@ export default function DocumentCenter({ onNavigate: _onNavigate }: DocumentCent
           </div>
 
           <div className="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
-            <span>Tìm thấy <strong className="text-slate-900">{filteredDocs.length}</strong> tài liệu kỹ thuật</span>
+            <span>Tìm thấy <strong className="text-slate-900">{filteredDocs.length}</strong> tài liệu kỹ thuật xác thực</span>
             {(searchQuery || selectedBrand !== 'all' || selectedType !== 'all') && (
               <button
                 onClick={() => {
@@ -114,6 +121,50 @@ export default function DocumentCenter({ onNavigate: _onNavigate }: DocumentCent
             )}
           </div>
 
+        </div>
+
+        {/* 2.5 ENGINEERING GUIDES & CAD CONFIGURATOR CROSS-LINKS */}
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {TECHNICAL_GUIDES.map(guide => (
+            <div key={guide.slug} className="bg-white p-5 rounded-sm border border-slate-200 flex flex-col justify-between gap-3">
+              <div>
+                <span className="inline-block px-2 py-0.5 rounded-xs bg-blue-50 text-[#00478D] text-[10px] font-mono font-bold uppercase mb-2">
+                  {guide.code} • {guide.groupCode} Engineering Guide
+                </span>
+                <h2 className="font-display text-sm sm:text-base font-bold text-slate-900">
+                  {guide.title}
+                </h2>
+                <p className="text-xs text-slate-600 mt-1 line-clamp-2">{guide.subtitle}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={`/tai-lieu/${guide.slug}/`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(guide.slug === 'huong-dan-chon-robot-dresspack' ? 'guide-robot-dresspack' : 'guide-kdl-kdp');
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00478D] hover:underline"
+                >
+                  <span>Đọc hướng dẫn chọn mã</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+                {guide.configurators.map(cfg => (
+                  <a
+                    key={cfg.href}
+                    href={cfg.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(cfg.tab);
+                    }}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#00478D]"
+                  >
+                    <Wrench className="w-3 h-3" />
+                    <span>{cfg.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -161,17 +212,34 @@ export default function DocumentCenter({ onNavigate: _onNavigate }: DocumentCent
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-[11px] text-slate-400">
-                  Lượt tải: <strong className="text-slate-700">{doc.downloadCount}</strong>
+                <span className="text-[11px] font-mono text-slate-500">
+                  {doc.type} • {doc.size}
                 </span>
 
-                <button
-                  onClick={() => alert(`Bắt đầu tải tài liệu: ${doc.title}`)}
-                  className="px-4 py-2 rounded-xs bg-[#00478D] hover:bg-[#003B75] text-white text-xs font-display font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Tải Về Ngay</span>
-                </button>
+                {doc.url ? (
+                  <a
+                    href={doc.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download
+                    onClick={() => trackDownloadDatasheet(doc.sku || doc.title, doc.type)}
+                    className="px-4 py-2 rounded-xs bg-[#00478D] hover:bg-[#003B75] text-white text-xs font-display font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-2xs"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Tải Về Ngay</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      trackDownloadDatasheet(doc.sku || doc.title, doc.type);
+                      onNavigate('cart');
+                    }}
+                    className="px-4 py-2 rounded-xs bg-slate-700 hover:bg-slate-800 text-white text-xs font-display font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <span>Yêu Cầu Datasheet</span>
+                  </button>
+                )}
               </div>
 
             </div>

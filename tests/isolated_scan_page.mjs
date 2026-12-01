@@ -20,7 +20,7 @@ check(/aria-describedby="scanner-description"/.test(page), 'scanner dialog has a
 check(/<meta name="robots" content="noindex, nofollow, noarchive">/.test(page), 'test page is excluded from indexing');
 
 const scriptTags = [...page.matchAll(/<script\b([^>]*)\bsrc="([^"]+)"([^>]*)>/gi)];
-check(scriptTags.length >= 5, 'page loads its pinned local OCR and UI scripts');
+check(scriptTags.length >= 6, 'page loads its pinned local OCR, benchmark, and UI scripts');
 const appScriptSources = scriptTags.map(([, before, src, after]) => {
   check(/\bdefer\b/i.test(before + after), `deferred script ${src}`);
   check(src.startsWith('/office/san-xuat/test/'), `script stays inside isolated route: ${src}`);
@@ -41,6 +41,15 @@ const scanner = await readFile(path.join(root, 'public/office/san-xuat/test/scan
 check(scanner.includes("Tesseract.createWorker('eng'") && scanner.includes("workerBlobURL: false"), 'OCR runs in the browser with local worker files');
 check(scanner.includes("addEventListener('cancel'") && scanner.includes('event.preventDefault(); stop()'), 'Escape cancellation stops the camera and worker');
 check(scanner.includes('getBoundingClientRect()') && scanner.includes('stop(); } });'), 'backdrop close stops the camera and worker');
+check(scanner.includes('returnFocusTarget') && scanner.includes('target.focus()'), 'scanner returns keyboard focus to the control that opened it');
+check(scanner.includes('if (window.lastScanWasBarcode) return'), 'OCR modal handlers leave the barcode scanner modal alone');
+check(scanner.includes('onclick = () => { if (!window.lastScanWasBarcode) stop(); }'), 'OCR close button does not stop the barcode scanner');
+check(appCode.includes('stop({restoreFocus:false})'), 'barcode and photo transitions do not steal focus to the OCR trigger');
+check(appCode.includes('TTVinaScanBenchmark') && appCode.includes('production-benchmark-ocr'), 'benchmark controller consumes the local OCR timing events');
+check(/id="benchmark-export"/.test(page) && appCode.includes('URL.createObjectURL') && appCode.includes('toCsv(benchmarkRows)'), 'benchmark exports the in-memory field log as CSV');
+check(/id="benchmark-sample-id"/.test(page) && /id="benchmark-verified-by"/.test(page) && /data-benchmark-outcome="wrong_valid"/.test(page), 'field log captures the acceptance protocol identity and independent review');
+check(!/localStorage|sessionStorage|indexedDB|sendBeacon|XMLHttpRequest|WebSocket/i.test(appCode), 'benchmark rows are not persisted or transmitted by application scripts');
+check(/Chỉ trong bộ nhớ tab/.test(page) && /đóng hoặc tải lại trang sẽ xóa/i.test(page), 'page explains that benchmark rows remain only in tab memory until CSV download');
 
 check(routeRules.includes('camera=(self)') && routeRules.includes('microphone=()') && routeRules.includes('geolocation=()'), 'route grants camera only');
 check(routeRules.includes("connect-src 'self'") && routeRules.includes("frame-src 'none'") && routeRules.includes("object-src 'none'"), 'route CSP limits connections and embedding');

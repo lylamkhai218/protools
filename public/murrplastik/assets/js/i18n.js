@@ -1559,8 +1559,8 @@ function applyTranslations() {
     btn.classList.toggle('active', btn.dataset.lang === currentLang);
   });
 
-  // Update alternate link
-  const altLink = document.querySelector('link[rel="alternate"]');
+  // Update alternate hreflang link only (never mutate llms.txt alternate discovery links)
+  const altLink = document.querySelector('link[rel="alternate"][hreflang]');
   if (altLink) altLink.setAttribute('hreflang', currentLang);
 }
 

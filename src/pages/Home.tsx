@@ -34,6 +34,7 @@ interface HomeProps {
   onAddToCart: (product: Product) => void;
   initialFilter?: string;
   initialSearch?: string;
+  isRootHome?: boolean;
 }
 
 export default function Home({ 
@@ -41,7 +42,8 @@ export default function Home({
   onSelectProduct, 
   onAddToCart, 
   initialFilter, 
-  initialSearch 
+  initialSearch,
+  isRootHome = true
 }: HomeProps) {
   const { t, locale } = useTranslation();
   const [activeCategory, setActiveCategory] = useState<string>(initialFilter || 'all');
@@ -130,11 +132,14 @@ export default function Home({
   return (
     <div className="flex-1 bg-white relative w-full max-w-full overflow-x-clip">
       
-      {/* Schema.org FAQPage SEO Rich Snippet */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      {/* Schema.org FAQPage SEO Rich Snippet (Root Homepage only) */}
+      {isRootHome && (
+        <script
+          id="protools-dynamic-faq-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       
       {/* 1. HERO SECTION (Swiss Precision Light Luxury) */}
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-slate-50/80 via-white to-slate-50/30 py-10 sm:py-16 bg-swiss-grid w-full max-w-full">

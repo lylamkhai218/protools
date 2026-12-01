@@ -9,10 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/office/san-xuat/test/scan-test-20261105.css?v=10">
+  <link rel="stylesheet" href="/office/san-xuat/test/scan-test-20261105.css?v=11">
   <script src="/office/san-xuat/test/vendor/ocr/tesseract.min.js" defer></script>
-  <script src="/office/san-xuat/test/scan-engine-20261105.js?v=9" defer></script>
-  <script src="/office/san-xuat/test/scan-test-20261105.js?v=10" defer></script>
+  <script src="/office/san-xuat/test/scan-engine-20261105.js?v=10" defer></script>
+  <script src="/office/san-xuat/test/scan-benchmark-core.js?v=1" defer></script>
+  <script src="/office/san-xuat/test/scan-test-20261105.js?v=11" defer></script>
   <script src="/office/san-xuat/test/barcode-scan-v1.js?v=3" defer></script>
   <script src="/office/san-xuat/test/photo-scan-v5.js?v=7" defer></script>
 </head>
@@ -53,7 +54,7 @@
       <button id="choose-barcode" class="secondary-button" type="button">Chọn ảnh barcode</button>
       <input id="barcode-photo" type="file" accept="image/*" hidden>
       <p id="barcode-status" class="field-help" role="status" aria-live="polite">Quét barcode hoặc QR trên tem. Sau khi quét cần kiểm tra lại mã và cán dao.</p>
-      <label class="field-label" for="expected-code">Mã trên tem hộp (không bắt buộc, dùng cho thử OCR)</label>
+      <label class="field-label" for="expected-code">Mã trên tem hộp (không bắt buộc khi quét thử; bắt buộc với đo T032)</label>
       <div class="code-entry">
         <input id="expected-code" name="expected-code" type="text" maxlength="50" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="code-help" placeholder="Ví dụ: RSDN1203MO…">
         <button id="take-photo" class="primary-button" type="button">Chụp ảnh tem để đọc</button>
@@ -110,8 +111,51 @@
       <p id="permission-help" class="permission-help">Nếu đã từ chối camera, mở phần quyền của trang web trong Safari, bật Camera rồi tải lại trang.</p>
     </section>
 
+    <section class="benchmark-panel" aria-labelledby="benchmark-heading">
+      <div class="panel-heading">
+        <div>
+          <p class="step-label">ĐO THỰC ĐỊA · T032</p>
+          <h2 id="benchmark-heading">Ghi nhận kết quả OCR</h2>
+        </div>
+        <span class="test-badge">Chỉ trong bộ nhớ tab</span>
+      </div>
+      <p class="field-help">Trước khi thử, hai người độc lập xác nhận mã hộp và mã trên cán trùng nhau. Mỗi lượt đo tối đa 10 giây; hệ thống không lưu ảnh, không gọi API và không ghi kho. Cần ít nhất 30 hộp, 300 lượt, đúng trong 3 giây từ 95% và không có mã hợp lệ bị đọc nhầm.</p>
+      <div class="benchmark-fields">
+        <label>Hộp / mã mẫu
+          <input id="benchmark-sample-id" type="text" maxlength="80" autocomplete="off" placeholder="Ví dụ: BOX-01">
+        </label>
+        <label>Thiết bị
+          <input id="benchmark-device" type="text" maxlength="160" autocomplete="off" placeholder="Ví dụ: iPhone 13">
+        </label>
+        <label>Trình duyệt
+          <input id="benchmark-browser" type="text" maxlength="120" autocomplete="off" placeholder="Ví dụ: Safari 18">
+        </label>
+        <label>Ánh sáng
+          <select id="benchmark-lighting"><option value="normal">Bình thường</option><option value="night">Ca đêm</option></select>
+        </label>
+        <label>Hướng tem
+          <select id="benchmark-orientation"><option value="horizontal">Ngang</option><option value="vertical">Dọc</option></select>
+        </label>
+        <label>Hai người xác minh mã hộp/cán
+          <input id="benchmark-verified-by" type="text" maxlength="160" autocomplete="off" placeholder="Tên người 1; tên người 2">
+        </label>
+      </div>
+      <button id="benchmark-open" class="primary-button" type="button">Mở camera và chuẩn bị lượt đo</button>
+      <div id="benchmark-summary" class="benchmark-summary" role="status" aria-live="polite" aria-atomic="true">Chưa có lượt đo. Tiến độ nghiệm thu: 0 / 300.</div>
+      <div class="benchmark-actions">
+        <button id="benchmark-export" class="secondary-button" type="button" disabled>Tải CSV nghiệm thu</button>
+      </div>
+      <div class="benchmark-table-wrap" tabindex="0" aria-label="Bảng các lượt đo OCR, có thể cuộn ngang">
+        <table class="benchmark-table">
+          <thead><tr><th>Lượt</th><th>Mã mẫu</th><th>Mã chuẩn</th><th>Mã đọc được</th><th>Thời gian</th><th>Thử lại</th><th>Kết quả</th><th>Ánh sáng</th></tr></thead>
+          <tbody id="benchmark-rows"><tr><td colspan="8">Chưa ghi nhận kết quả.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="field-help">CSV dùng đúng các cột của `ocr-field-results.csv` và bổ sung số khung OCR cùng thời điểm ghi. Dữ liệu chưa được lưu cho đến khi tải tệp; đóng hoặc tải lại trang sẽ xóa các lượt đo.</p>
+    </section>
+
     <footer class="page-footer">
-      <span>Phiên thử nghiệm · Không lưu lịch sử quét</span>
+      <span>Phiên thử nghiệm · Lịch sử đo chỉ tồn tại trong tab này</span>
       <a href="/office/san-xuat/dao-cnc">Kho sản xuất</a>
     </footer>
   </main>
@@ -134,7 +178,18 @@
     <div class="dialog-actions">
       <button type="button" id="scan-resume" class="secondary-button" hidden>Tiếp tục camera</button>
       <button type="button" id="scan-use-current" class="primary-button" disabled>Dừng và kiểm tra mã</button>
+      <button type="button" id="benchmark-start" class="primary-button" hidden>Bắt đầu đo 10 giây</button>
       <button type="button" id="scan-capture" class="secondary-button">Đọc lại tem</button>
+    </div>
+    <div id="benchmark-outcome-actions" class="benchmark-outcome-actions" hidden>
+      <p>Đối chiếu với mã chuẩn và mã trên cán. Nếu có mã dao hợp lệ khác xuất hiện trong lượt, hãy ghi sai mã hợp lệ dù OCR sau đó đã sửa đúng.</p>
+      <label id="benchmark-candidate-label" hidden>Mã khác đã xuất hiện trong lượt
+        <select id="benchmark-candidate-code" aria-label="Chọn mã OCR khác để phân loại"></select>
+      </label>
+      <button type="button" data-benchmark-outcome="correct" disabled>Đúng chính xác</button>
+      <button type="button" data-benchmark-outcome="wrong_valid" disabled>Sai nhưng là mã hợp lệ khác</button>
+      <button type="button" data-benchmark-outcome="wrong_unverified" disabled>Sai, chưa xác minh được</button>
+      <button type="button" data-benchmark-outcome="unreadable" disabled>Không đọc được chữ</button>
     </div>
   </dialog>
 </body>

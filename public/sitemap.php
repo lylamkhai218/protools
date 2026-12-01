@@ -10,18 +10,20 @@ $baseUrl = 'https://protools.com.vn';
 
 // Static key pages with realistic lastmod
 $staticPages = array(
-    array('loc' => $baseUrl . '/', 'priority' => '1.0', 'changefreq' => 'daily', 'lastmod' => '2026-10-24'),
-    array('loc' => $baseUrl . '/san-pham', 'priority' => '0.9', 'changefreq' => 'daily', 'lastmod' => '2026-10-24'),
-    array('loc' => $baseUrl . '/robot-dresspack', 'priority' => '0.95', 'changefreq' => 'weekly', 'lastmod' => '2026-10-24'),
-    array('loc' => $baseUrl . '/tai-lieu', 'priority' => '0.8', 'changefreq' => 'weekly', 'lastmod' => '2026-10-20'),
-    array('loc' => $baseUrl . '/gio-bao-gia', 'priority' => '0.8', 'changefreq' => 'weekly', 'lastmod' => '2026-10-22'),
-    array('loc' => $baseUrl . '/lien-he', 'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-10-24'),
-    array('loc' => $baseUrl . '/murrplastik/', 'priority' => '0.95', 'changefreq' => 'weekly', 'lastmod' => '2026-10-20'),
-    array('loc' => $baseUrl . '/murrplastik/industries/san-xuat-o-to/', 'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-10-14'),
-    array('loc' => $baseUrl . '/murrplastik/industries/thuc-pham-va-do-uong/', 'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-10-14'),
-    array('loc' => $baseUrl . '/murrplastik/tin-tuc/', 'priority' => '0.8', 'changefreq' => 'weekly', 'lastmod' => '2026-10-24'),
-    array('loc' => $baseUrl . '/murrplastik/tin-tuc/trien-lam-vec-2026/', 'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-10-14'),
-    array('loc' => $baseUrl . '/murrplastik/tin-tuc/thu-nghiem-do-ben-r-tec-liner-17-trieu-chu-ky/', 'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-10-14')
+    array('loc' => $baseUrl . '/', 'priority' => '1.0', 'changefreq' => 'daily', 'lastmod' => '2026-11-14'),
+    array('loc' => $baseUrl . '/san-pham/', 'priority' => '0.9', 'changefreq' => 'daily', 'lastmod' => '2026-11-14'),
+    array('loc' => $baseUrl . '/robot-dresspack/', 'priority' => '0.95', 'changefreq' => 'weekly', 'lastmod' => '2026-11-14'),
+    array('loc' => $baseUrl . '/kdl/', 'priority' => '0.9', 'changefreq' => 'weekly', 'lastmod' => '2026-11-14'),
+    array('loc' => $baseUrl . '/kdp/', 'priority' => '0.9', 'changefreq' => 'weekly', 'lastmod' => '2026-11-14'),
+    array('loc' => $baseUrl . '/tai-lieu/', 'priority' => '0.8', 'changefreq' => 'weekly', 'lastmod' => '2026-11-14'),
+    array('loc' => $baseUrl . '/gio-bao-gia/', 'priority' => '0.8', 'changefreq' => 'weekly', 'lastmod' => '2026-11-14'),
+    array('loc' => $baseUrl . '/lien-he/', 'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-11-14'),
+    array('loc' => $baseUrl . '/murrplastik/', 'priority' => '0.95', 'changefreq' => 'weekly', 'lastmod' => '2026-11-14'),
+    array('loc' => $baseUrl . '/murrplastik/industries/san-xuat-o-to/', 'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-11-14'),
+    array('loc' => $baseUrl . '/murrplastik/industries/thuc-pham-va-do-uong/', 'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-11-14'),
+    array('loc' => $baseUrl . '/murrplastik/tin-tuc/', 'priority' => '0.8', 'changefreq' => 'weekly', 'lastmod' => '2026-11-14'),
+    array('loc' => $baseUrl . '/murrplastik/tin-tuc/trien-lam-vec-2026/', 'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-11-14'),
+    array('loc' => $baseUrl . '/murrplastik/tin-tuc/thu-nghiem-do-ben-r-tec-liner-17-trieu-chu-ky/', 'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-11-14')
 );
 
 // 15 Key Product Categories
@@ -76,8 +78,8 @@ foreach ($staticPages as $p) {
 // Render Categories
 foreach ($categories as $cat) {
     echo "  <url>\n";
-    echo "    <loc>" . $baseUrl . "/danh-muc/" . $cat . "</loc>\n";
-    echo "    <lastmod>2026-10-24</lastmod>\n";
+    echo "    <loc>" . $baseUrl . "/danh-muc/" . $cat . "/</loc>\n";
+    echo "    <lastmod>2026-11-14</lastmod>\n";
     echo "    <changefreq>daily</changefreq>\n";
     echo "    <priority>0.9</priority>\n";
     echo "  </url>\n";
@@ -95,7 +97,7 @@ try {
                 $slug = make_product_slug($row['name_vn'], $row['sku']);
                 $lastmod = !empty($row['updated_at']) ? date('Y-m-d', strtotime($row['updated_at'])) : '2026-10-24';
                 echo "  <url>\n";
-                echo "    <loc>" . $baseUrl . "/san-pham/" . htmlspecialchars($slug) . "</loc>\n";
+                echo "    <loc>" . $baseUrl . "/san-pham/" . htmlspecialchars($slug) . "/</loc>\n";
                 echo "    <lastmod>" . $lastmod . "</lastmod>\n";
                 echo "    <changefreq>weekly</changefreq>\n";
                 echo "    <priority>0.8</priority>\n";
@@ -124,7 +126,7 @@ if (!$dbLoaded && file_exists(__DIR__ . '/data/catalog_index.json')) {
             $seen[$slug] = true;
             $itemMod = !empty($p['updated_at']) ? date('Y-m-d', strtotime($p['updated_at'])) : $fileModTime;
             echo "  <url>\n";
-            echo "    <loc>" . $baseUrl . "/san-pham/" . htmlspecialchars($slug) . "</loc>\n";
+            echo "    <loc>" . $baseUrl . "/san-pham/" . htmlspecialchars($slug) . "/</loc>\n";
             echo "    <lastmod>" . $itemMod . "</lastmod>\n";
             echo "    <changefreq>weekly</changefreq>\n";
             echo "    <priority>0.8</priority>\n";

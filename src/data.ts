@@ -1,4 +1,6 @@
-import { Product, Document, Partner, Solution, IndustryApplication, SalesRepInfo } from './types';
+import { Product, Document, Partner, Solution, IndustryApplication, SalesRepInfo, ProductVerification } from './types';
+import { MURRPLASTIK_MPN_METADATA, MURRPLASTIK_VERIFICATION_PROVENANCE, MurrplastikSafeMetadata } from './data/murrplastikMpnMetadata';
+import { classifyMurrplastikGroup, isMurrplastikProduct } from './utils/murrplastikTaxonomy';
 
 // THÔNG TIN DOANH NGHIỆP CHÍNH XÁC 100% TỪ PROTOOLS.COM.VN
 export const COMPANY_INFO = {
@@ -527,7 +529,8 @@ export const PRODUCTS: Product[] = [
                   "Đường kính chuôi": "Φ4 mm",
                   "Tổng chiều dài": "40 mm",
                   "Cổ thu nhỏ": "Φ2.0 mm x dài 20 mm"
-              }
+              },
+              "dimensions": { "shankDiameterMm": 4, "overallLengthMm": 40 }
           },
           {
               "id": "HHB-4X40-2X20-T6",
@@ -547,7 +550,8 @@ export const PRODUCTS: Product[] = [
                   "Đường kính chuôi": "Φ4 mm",
                   "Tổng chiều dài": "40 mm",
                   "Cổ thu nhỏ": "Φ2.0 mm x dài 20 mm"
-              }
+              },
+              "dimensions": { "shankDiameterMm": 4, "overallLengthMm": 40 }
           },
           {
               "id": "HHB-4X80-1.7X30-T5",
@@ -567,7 +571,8 @@ export const PRODUCTS: Product[] = [
                   "Đường kính chuôi": "Φ4 mm",
                   "Tổng chiều dài": "80 mm",
                   "Cổ thu nhỏ": "Φ1.7 mm x dài 30 mm"
-              }
+              },
+              "dimensions": { "shankDiameterMm": 4, "overallLengthMm": 80 }
           },
           {
               "id": "HHB-4X40-1.4X20-PH00",
@@ -587,7 +592,8 @@ export const PRODUCTS: Product[] = [
                   "Đường kính chuôi": "Φ4 mm",
                   "Tổng chiều dài": "40 mm",
                   "Cổ thu nhỏ": "Φ1.4 mm x dài 20 mm"
-              }
+              },
+              "dimensions": { "shankDiameterMm": 4, "overallLengthMm": 40 }
           },
           {
               "id": "HHB-4X40-2.0X20-PH0",
@@ -607,7 +613,8 @@ export const PRODUCTS: Product[] = [
                   "Đường kính chuôi": "Φ4 mm",
                   "Tổng chiều dài": "40 mm",
                   "Cổ thu nhỏ": "Φ2.0 mm x dài 20 mm"
-              }
+              },
+              "dimensions": { "shankDiameterMm": 4, "overallLengthMm": 40 }
           },
           {
               "id": "HHB-4X40-PH1",
@@ -627,7 +634,8 @@ export const PRODUCTS: Product[] = [
                   "Đường kính chuôi": "Φ4 mm",
                   "Tổng chiều dài": "40 mm",
                   "Cổ thu nhỏ": "Thân thẳng Φ4 mm"
-              }
+              },
+              "dimensions": { "shankDiameterMm": 4, "overallLengthMm": 40 }
           },
           {
               "id": "HHB-4X80-1.7X30-PH00",
@@ -647,7 +655,8 @@ export const PRODUCTS: Product[] = [
                   "Đường kính chuôi": "Φ4 mm",
                   "Tổng chiều dài": "80 mm",
                   "Cổ thu nhỏ": "Φ1.7 mm x dài 30 mm"
-              }
+              },
+              "dimensions": { "shankDiameterMm": 4, "overallLengthMm": 80 }
           }
       ]
   },
@@ -10107,4 +10116,245 @@ export const PRODUCTS: Product[] = [
   }
 ];
 
-export const TECHNICAL_DOCUMENTS: Document[] = [];
+function applySafeMpnMetadata(
+  target: {
+    mpn?: string;
+    hsCode?: string;
+    countryOfOrigin?: string;
+    grossWeight?: number;
+    weightUnit?: string;
+    moq?: number;
+    packagingUnit?: number;
+    packUnit?: string;
+    verification?: ProductVerification;
+  },
+  meta: MurrplastikSafeMetadata
+): void {
+  const matchedFields: string[] = ['mpn'];
+  target.mpn = meta.mpn;
+  if (meta.hsCode) {
+    target.hsCode = meta.hsCode;
+    matchedFields.push('hsCode');
+  }
+  if (meta.countryOfOrigin) {
+    target.countryOfOrigin = meta.countryOfOrigin;
+    matchedFields.push('countryOfOrigin');
+  }
+  if (meta.grossWeight !== undefined) {
+    target.grossWeight = meta.grossWeight;
+    matchedFields.push('grossWeight');
+    if (meta.weightUnit) {
+      target.weightUnit = meta.weightUnit;
+      matchedFields.push('weightUnit');
+    }
+  }
+  if (meta.moq !== undefined) {
+    target.moq = meta.moq;
+    matchedFields.push('moq');
+  }
+  if (meta.packagingUnit !== undefined) {
+    target.packagingUnit = meta.packagingUnit;
+    matchedFields.push('packagingUnit');
+  }
+  if (meta.packUnit) {
+    target.packUnit = meta.packUnit;
+    matchedFields.push('packUnit');
+  }
+  target.verification = {
+    ...MURRPLASTIK_VERIFICATION_PROVENANCE,
+    matchedFields,
+  };
+}
+
+for (const product of PRODUCTS) {
+  if (isMurrplastikProduct(product)) {
+    product.categorySlug = 'murrplastik';
+    const mpGroup = classifyMurrplastikGroup(product);
+    if (mpGroup) {
+      product.murrplastikGroup = mpGroup;
+    }
+  }
+
+  const parentMeta = MURRPLASTIK_MPN_METADATA[String(product.sku || '').trim()];
+  if (parentMeta) {
+    applySafeMpnMetadata(product, parentMeta);
+  }
+
+  const variants = product.variants || [];
+  const matchedVariants: MurrplastikSafeMetadata[] = [];
+  for (const variant of variants) {
+    const meta = MURRPLASTIK_MPN_METADATA[String(variant.sku || '').trim()];
+    if (!meta) continue;
+    applySafeMpnMetadata(variant, meta);
+    matchedVariants.push(meta);
+  }
+
+  if (matchedVariants.length > 0 && !parentMeta) {
+    const productMatchedFields: string[] = ['variants.mpn'];
+    if (variants.length === 1 && matchedVariants.length === 1) {
+      applySafeMpnMetadata(product, matchedVariants[0]);
+      continue;
+    }
+    const uniqueHs = new Set(matchedVariants.map(m => m.hsCode).filter(Boolean));
+    const uniqueOrigins = new Set(matchedVariants.map(m => m.countryOfOrigin).filter(Boolean));
+    if (uniqueHs.size === 1) {
+      product.hsCode = Array.from(uniqueHs)[0];
+      productMatchedFields.push('hsCode');
+    }
+    if (uniqueOrigins.size === 1) {
+      product.countryOfOrigin = Array.from(uniqueOrigins)[0];
+      productMatchedFields.push('countryOfOrigin');
+    }
+    product.verification = {
+      ...MURRPLASTIK_VERIFICATION_PROVENANCE,
+      matchedFields: productMatchedFields,
+    };
+  }
+}
+
+export const TECHNICAL_DOCUMENTS: Document[] = [
+  {
+    id: 'doc-mp-abb-irb6700-cad',
+    title: 'Bản vẽ 2D/3D CAD Murrplastik Robot Dresspack - ABB IRB 6700',
+    sku: 'MP-CAD-ABB-IRB6700',
+    brand: 'Murrplastik',
+    size: '613 KB',
+    category: 'AUR - Robot Dresspack CAD',
+    type: 'CAD',
+    updatedAt: '2026-12-01',
+    downloadCount: 0,
+    url: '/documents/cad/abb_irb6700_cad.pdf'
+  },
+  {
+    id: 'doc-mp-fanuc-m710ic-cad',
+    title: 'Bản vẽ 2D/3D CAD Murrplastik Robot Dresspack - Fanuc M-710iC',
+    sku: 'MP-CAD-FANUC-M710IC',
+    brand: 'Murrplastik',
+    size: '318 KB',
+    category: 'AUR - Robot Dresspack CAD',
+    type: 'CAD',
+    updatedAt: '2026-12-01',
+    downloadCount: 0,
+    url: '/documents/cad/fanuc_m710ic_cad.pdf'
+  },
+  {
+    id: 'doc-mp-ur-ur20-cad',
+    title: 'Bản vẽ 2D/3D CAD Murrplastik Robot Dresspack - Universal Robots UR20',
+    sku: 'MP-CAD-UR-UR20',
+    brand: 'Murrplastik',
+    size: '388 KB',
+    category: 'AUR - Robot Dresspack CAD',
+    type: 'CAD',
+    updatedAt: '2026-12-01',
+    downloadCount: 0,
+    url: '/documents/cad/ur_ur20_cad.pdf'
+  },
+  {
+    id: 'doc-mp-yaskawa-gp50-full-cad',
+    title: 'Bản vẽ CAD Murrplastik Robot Dresspack - Yaskawa GP50 (Full Set)',
+    sku: 'MP-CAD-YASKAWA-GP50-FULL',
+    brand: 'Murrplastik',
+    size: '572 KB',
+    category: 'AUR - Robot Dresspack CAD',
+    type: 'CAD',
+    updatedAt: '2026-12-01',
+    downloadCount: 0,
+    url: '/documents/cad/yaskawa_gp50_full_cad.pdf'
+  },
+  {
+    id: 'doc-mp-yaskawa-gp50-jumbo-cad',
+    title: 'Bản vẽ CAD Murrplastik Robot Dresspack - Yaskawa GP50 (Jumbo)',
+    sku: 'MP-CAD-YASKAWA-GP50-JUMBO',
+    brand: 'Murrplastik',
+    size: '710 KB',
+    category: 'AUR - Robot Dresspack CAD',
+    type: 'CAD',
+    updatedAt: '2026-12-01',
+    downloadCount: 0,
+    url: '/documents/cad/yaskawa_gp50_jumbo_cad.pdf'
+  },
+  {
+    id: 'doc-mp-yaskawa-gp50-m40-cad',
+    title: 'Bản vẽ CAD Murrplastik Robot Dresspack - Yaskawa GP50 (M40)',
+    sku: 'MP-CAD-YASKAWA-GP50-M40',
+    brand: 'Murrplastik',
+    size: '382 KB',
+    category: 'AUR - Robot Dresspack CAD',
+    type: 'CAD',
+    updatedAt: '2026-12-01',
+    downloadCount: 0,
+    url: '/documents/cad/yaskawa_gp50_m40_cad.pdf'
+  },
+  {
+    id: 'doc-mp-yaskawa-gp50-m50-cad',
+    title: 'Bản vẽ CAD Murrplastik Robot Dresspack - Yaskawa GP50 (M50)',
+    sku: 'MP-CAD-YASKAWA-GP50-M50',
+    brand: 'Murrplastik',
+    size: '381 KB',
+    category: 'AUR - Robot Dresspack CAD',
+    type: 'CAD',
+    updatedAt: '2026-12-01',
+    downloadCount: 0,
+    url: '/documents/cad/yaskawa_gp50_m50_cad.pdf'
+  },
+  {
+    id: 'doc-mp-rtec-test-report',
+    title: 'Báo cáo thử nghiệm độ bền nội bộ Murrplastik R-Tec Liner (>17.7M chu kỳ)',
+    sku: 'MP-REPORT-RTEC-LINER',
+    brand: 'Murrplastik',
+    size: '181 KB',
+    category: 'AUR - Báo cáo thử nghiệm R-Tec Liner',
+    type: 'Cert',
+    updatedAt: '2026-12-01',
+    downloadCount: 0,
+    url: '/murrplastik/assets/docs/Internal%20Test%20Report%20R-Tec%20Liner.pdf'
+  },
+  {
+    id: 'doc-mp-iso-9001-2015',
+    title: 'Chứng nhận chất lượng ISO 9001:2015 - Murrplastik Systemtechnik GmbH',
+    sku: 'MP-CERT-ISO9001-2015',
+    brand: 'Murrplastik',
+    size: '431 KB',
+    category: 'Chứng nhận chất lượng hãng',
+    type: 'Cert',
+    updatedAt: '2026-12-01',
+    downloadCount: 0,
+    url: '/murrplastik/assets/docs/Certificate-ISO%209001_2015-murrplastik_en.PDF'
+  },
+  {
+    id: 'doc-mp-fda-cable-entry-vn',
+    title: 'Brochure Hệ Thống Luồn Cáp Chuẩn FDA Thực Phẩm & Đồ Uống (Tiếng Việt)',
+    sku: 'MP-BROCHURE-KDH-FDA-VN',
+    brand: 'Murrplastik',
+    size: '9.3 MB',
+    category: 'KDH - Hệ thống đầu vào cáp tủ điện',
+    type: 'PDF',
+    updatedAt: '2026-12-01',
+    downloadCount: 0,
+    url: '/murrplastik/industries/thuc-pham-va-do-uong/Catalog/cable_entry_systems_FDA_broshure_murrplastik_vn.pdf'
+  },
+  {
+    id: 'doc-mp-pepsico-case-study',
+    title: 'Tài liệu ứng dụng sản xuất liên tục ngành F&B - Murrplastik Case Study',
+    sku: 'MP-CASE-FB-PRODUCTION',
+    brand: 'Murrplastik',
+    size: '7.5 MB',
+    category: 'KDH / SUV - Tài liệu ứng dụng ngành F&B',
+    type: 'PDF',
+    updatedAt: '2026-12-01',
+    downloadCount: 0,
+    url: '/murrplastik/industries/thuc-pham-va-do-uong/Catalog/PepsiCo_Uninterrupted_Production.pdf'
+  },
+  {
+    id: 'doc-mp-fb-poster-vn',
+    title: 'Tổng quan Giải pháp Bảo vệ Cáp Ngành Thực Phẩm & Đồ Uống (Poster A2 Tiếng Việt)',
+    sku: 'MP-POSTER-FB-VN',
+    brand: 'Murrplastik',
+    size: '5.9 MB',
+    category: 'SUV / KDH - Giải pháp vệ sinh IP69K',
+    type: 'PDF',
+    updatedAt: '2026-12-01',
+    downloadCount: 0,
+    url: '/murrplastik/industries/thuc-pham-va-do-uong/Catalog/Poster_A2_FoodBeverage_murrplastik_preview_VN.pdf'
+  }
+];

@@ -82,3 +82,17 @@ Mọi thao tác ghi (`POST`) yêu cầu phiên đăng nhập hợp lệ, kiểm 
   }
 }
 ```
+
+## Local follow-up - WMS-018 Sandbox reset contract - 2026-11-28
+
+- `POST /kho/api.php?action=init_sandbox&sandbox=1` is permitted only in Sandbox mode and for `ADMIN`, `APPROVER`, or `PREPARER`.
+- The first Sandbox seed and reset read `data/wms_500kg.json` as a read-only source. Sandbox primary and backup paths must remain inside the WMS data directory; seed JSON must contain array-valued `batches` and `items`.
+- Reset serializes on the Sandbox primary snapshot lock and records a transaction journal before replacing the primary snapshot or resetting idempotency. The pre-reset primary snapshot becomes the backup.
+- Existing Sandbox audit lines are retained. A successful reset appends `INIT_SANDBOX` with the acting user and role. Successful reset clears the Sandbox idempotency store; failed/interrupted reset restores the previous idempotency contents through journal recovery.
+- Failure returns an error without claiming `sandbox_reset: true`. The next API request must recover any pending reset journal before serving normal actions.
+- **UNVERIFIED:** This contract is covered by synthetic local fixtures only; it does not establish production filesystem durability, host behavior, actual role acceptance, Sapo import, or deployment.
+
+### WMS-018 filesystem safety follow-up - 2026-11-28
+
+- Sandbox path validation runs before journal recovery and rejects symlinked storage targets.
+- Snapshot replacement uses same-directory temp files and direct rename. If the active filesystem cannot atomically replace an existing snapshot, the operation fails closed and keeps the current canonical file; it must not move the current backup aside as a fallback.

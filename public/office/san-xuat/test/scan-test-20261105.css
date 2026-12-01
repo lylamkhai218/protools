@@ -151,3 +151,32 @@ h1 { margin-bottom: 8px; color: var(--brand-dark); font-size: clamp(24px, 4vw, 3
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.benchmark-panel { margin-top: 24px; padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.benchmark-panel h2 { margin: 0; color: var(--text); font-size: 20px; }
+.benchmark-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.benchmark-fields label { display: grid; align-content: start; gap: 6px; color: var(--text); font-size: 13px; font-weight: 700; }
+.benchmark-fields input, .benchmark-fields select { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--border-dark); border-radius: var(--radius); color: var(--text); background: var(--surface); font: 14px 'Plus Jakarta Sans', sans-serif; }
+.benchmark-fields input:focus-visible, .benchmark-fields select:focus-visible, .benchmark-table-wrap:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.benchmark-summary { margin-top: 16px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); background: var(--surface-subtle); font-size: 13px; font-variant-numeric: tabular-nums; }
+.benchmark-actions { display: flex; justify-content: flex-end; margin: 10px 0; }
+.benchmark-table-wrap { max-width: 100%; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+.benchmark-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.benchmark-table th, .benchmark-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.benchmark-table th { color: var(--text-muted); background: var(--surface-subtle); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.benchmark-table td:nth-child(3), .benchmark-table td:nth-child(4) { max-width: 220px; overflow-wrap: anywhere; font-family: 'JetBrains Mono', monospace; }
+.benchmark-outcome-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.benchmark-outcome-actions[hidden] { display: none; }
+.benchmark-outcome-actions p { grid-column: 1 / -1; margin: 0; color: var(--text-muted); font-size: 12px; }
+.benchmark-outcome-actions label { display: grid; grid-column: 1 / -1; gap: 6px; color: var(--text); font-size: 12px; font-weight: 700; }
+.benchmark-outcome-actions select { width: 100%; min-width: 0; min-height: 48px; padding: 8px 10px; border: 1px solid var(--border-dark); border-radius: var(--radius); color: var(--text); background: var(--surface); font: 13px 'JetBrains Mono', monospace; }
+.benchmark-outcome-actions button { min-height: 48px; padding: 8px 10px; border: 1px solid var(--border-dark); border-radius: var(--radius); color: var(--text); background: var(--surface); font: 600 12px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+.benchmark-outcome-actions button:disabled { color: #64748b; background: #e2e8f0; cursor: not-allowed; }
+.benchmark-outcome-actions button:not(:disabled):focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .benchmark-panel { padding: 14px; }
+  .benchmark-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .benchmark-fields label { font-size: 12px; }
+  .benchmark-outcome-actions { grid-template-columns: 1fr; }
+  .benchmark-table { min-width: 700px; }
+}

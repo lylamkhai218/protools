@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data';
 import { useTranslation } from '../i18n/LanguageContext';
+import { trackContactClick } from '../utils/analytics';
 
 interface FloatingWidgetsProps {
   onOpenCart?: () => void;
@@ -137,6 +138,7 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({ onOpenCart: _o
               <div className="flex items-center gap-1.5 p-1 rounded-xs bg-slate-50 hover:bg-slate-100/90 border border-slate-200 transition-all group">
                 <a
                   href={`tel:${COMPANY_INFO.hotlineRaw}`}
+                  onClick={() => trackContactClick('phone', 'floating_widget_hotline')}
                   className="flex-1 flex items-center justify-between p-1.5 min-w-0"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -181,6 +183,7 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({ onOpenCart: _o
                     href={rep.zaloUrl}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() => trackContactClick('zalo', 'floating_widget_sales')}
                     className="flex-1 flex items-center justify-between p-1.5 min-w-0"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -413,6 +416,7 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({ onOpenCart: _o
               <div className="flex items-center gap-1.5 p-1 rounded-xs bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition-all group">
                 <a
                   href={`mailto:${COMPANY_INFO.email}`}
+                  onClick={() => trackContactClick('email', 'floating_widget')}
                   className="flex-1 flex items-center justify-between p-1.5 min-w-0"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">

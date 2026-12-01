@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useTransition } from 'react';
+import React, { useState, useEffect, useMemo, useTransition, useDeferredValue } from 'react';
 import { 
   Search, 
   Grid, 
@@ -17,8 +17,15 @@ import { Product } from '../types';
 import { getSalesRepForProduct, PRODUCTS, COMPANY_INFO } from '../data';
 import { useTranslation } from '../i18n/LanguageContext';
 import { getLocalizedProduct, CATEGORY_TRANSLATIONS } from '../i18n/productTranslations';
-import { loadCatalogIndex } from '../utils/catalogLoader';
+import { loadCatalogIndex, matchesCatalogQuery, normalizeCatalogSearchText } from '../utils/catalogLoader';
 import { getSafeBrand, cleanProductName } from '../utils/brandNormalizer';
+import {
+  buildCatalogBrandFacets,
+  buildCatalogTechnicalFacets,
+  matchesCatalogBrandFacet,
+  matchesCatalogTechnicalFacets
+} from '../utils/catalogFacets';
+import { trackViewItemList } from '../utils/analytics';
 
 interface VirtualCatalogGridProps {
   onSelectProduct: (product: Product) => void;
@@ -67,8 +74,13 @@ export const VirtualCatalogGrid: React.FC<VirtualCatalogGridProps> = ({
 
   // Search & Filter States
   const [searchTerm, setSearchTerm] = useState<string>(initialSearch || '');
+  const deferredSearchTerm = useDeferredValue(searchTerm);
   const [selectedCategory, setSelectedCategory] = useState<string>(normalizeCategorySlug(initialCategory));
   const [selectedBrand, setSelectedBrand] = useState<string>(initialBrand || 'all');
+  const [selectedWorkpieceMaterial, setSelectedWorkpieceMaterial] = useState<string>('all');
+  const [selectedCoating, setSelectedCoating] = useState<string>('all');
+  const [selectedWorkpieceHardness, setSelectedWorkpieceHardness] = useState<string>('all');
+  const [selectedFluteCount, setSelectedFluteCount] = useState<string>('all');
   const [onlyInStock, setOnlyInStock] = useState<boolean>(false);
   const [selectedRep, setSelectedRep] = useState<string>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
@@ -91,11 +103,9 @@ export const VirtualCatalogGrid: React.FC<VirtualCatalogGridProps> = ({
     }
   }, [initialSearch]);
 
-  // Sync initialBrand if passed
+  // Sync the brand filter when navigation changes the selected brand.
   useEffect(() => {
-    if (initialBrand && initialBrand !== 'all') {
-      setSelectedBrand(initialBrand);
-    }
+    setSelectedBrand(initialBrand || 'all');
   }, [initialBrand]);
 
   // Load shared 7,500+ SKU index
@@ -130,42 +140,24 @@ export const VirtualCatalogGrid: React.FC<VirtualCatalogGridProps> = ({
     return Object.values(catMap).sort((a, b) => b.count - a.count);
   }, [catalogItems, locale]);
 
-  // Compute Brands with Count (strictly sanitizes and protects internal procurement vendors)
+  // Compute selectable brands from client-safe catalog names only.
   const brandsList = useMemo(() => {
-    const brandMap: Record<string, { name: string; count: number }> = {};
-    for (const item of catalogItems) {
-      const b = getSafeBrand(item.brand, item.name);
-      if (!b) continue;
-      const key = b.toLowerCase();
-      if (!brandMap[key]) {
-        brandMap[key] = { name: b, count: 0 };
-      }
-      brandMap[key].count++;
-    }
-    return Object.values(brandMap).sort((a, b) => b.count - a.count);
+    return buildCatalogBrandFacets(catalogItems);
   }, [catalogItems]);
+  const technicalFacetOptions = useMemo(() => buildCatalogTechnicalFacets(catalogItems), [catalogItems]);
+  const selectedBrandOption = selectedBrand === 'all'
+    ? 'all'
+    : brandsList.find(brand => brand.name.toLowerCase() === selectedBrand.trim().toLowerCase())?.name || selectedBrand;
+  const selectedBrandExists = brandsList.some(brand => brand.name.toLowerCase() === selectedBrand.trim().toLowerCase());
 
   // Fast In-Memory Filtering with Robust Category & Brand Facets
   const filteredProducts = useMemo(() => {
-    const q = searchTerm.trim().toLowerCase();
+    const q = normalizeCatalogSearchText(deferredSearchTerm.trim());
     
     return catalogItems.filter(item => {
       // 1. Search filter
       if (q) {
-        const cleanQ = q.replace(/[-_.\s]/g, '');
-        const cleanSku = (item.sku || '').toLowerCase().replace(/[-_.\s]/g, '');
-        const matchSku = item.sku.toLowerCase().includes(q) || (cleanQ.length >= 2 && cleanSku.includes(cleanQ));
-        const matchVariantSku = item.variants?.some(v => 
-          (v.sku && (v.sku.toLowerCase().includes(q) || v.sku.toLowerCase().replace(/[-_.\s]/g, '').includes(cleanQ))) ||
-          (v.name && v.name.toLowerCase().includes(q))
-        );
-        const matchName = item.name.toLowerCase().includes(q);
-        const matchBrand = getSafeBrand(item.brand, item.name).toLowerCase().includes(q);
-        const matchCategory = (item.category || '').toLowerCase().includes(q);
-        const matchTags = (item.tags || '').toLowerCase().includes(q);
-        if (!matchSku && !matchVariantSku && !matchName && !matchBrand && !matchCategory && !matchTags) {
-          return false;
-        }
+        if (!matchesCatalogQuery(item, q)) return false;
       }
 
       // 2. Category filter with alias normalization
@@ -184,21 +176,24 @@ export const VirtualCatalogGrid: React.FC<VirtualCatalogGridProps> = ({
       }
 
       // 3. Brand facet filter
-      if (selectedBrand !== 'all') {
-        const itemBrand = getSafeBrand(item.brand, item.name).trim().toLowerCase();
-        if (itemBrand !== selectedBrand.trim().toLowerCase()) {
-          return false;
-        }
-      }
+      if (!matchesCatalogBrandFacet(item, selectedBrand)) return false;
 
-      // 4. In-stock filter
+      // 4. Explicitly authored technical facets only; do not infer from free text.
+      if (!matchesCatalogTechnicalFacets(item, {
+        workpieceMaterial: selectedWorkpieceMaterial,
+        coating: selectedCoating,
+        workpieceHardnessHrc: selectedWorkpieceHardness === 'all' ? undefined : Number(selectedWorkpieceHardness),
+        fluteCount: selectedFluteCount === 'all' ? undefined : Number(selectedFluteCount)
+      })) return false;
+
+      // 5. In-stock filter
       if (onlyInStock) {
         if ((item.stock || 0) <= 0 && item.stockStatus !== 'In Stock') {
           return false;
         }
       }
 
-      // 5. Sales rep filter
+      // 6. Sales rep filter
       if (selectedRep !== 'all') {
         const rep = getSalesRepForProduct(item);
         if (!rep.name.toLowerCase().includes(selectedRep.toLowerCase())) {
@@ -208,12 +203,18 @@ export const VirtualCatalogGrid: React.FC<VirtualCatalogGridProps> = ({
 
       return true;
     });
-  }, [catalogItems, searchTerm, selectedCategory, selectedBrand, onlyInStock, selectedRep]);
+  }, [catalogItems, deferredSearchTerm, selectedCategory, selectedBrand, selectedWorkpieceMaterial, selectedCoating, selectedWorkpieceHardness, selectedFluteCount, onlyInStock, selectedRep]);
 
   // Reset pagination when filters change
   useEffect(() => {
     setVisibleCount(36);
-  }, [searchTerm, selectedCategory, selectedBrand, onlyInStock, selectedRep]);
+  }, [searchTerm, selectedCategory, selectedBrand, selectedWorkpieceMaterial, selectedCoating, selectedWorkpieceHardness, selectedFluteCount, onlyInStock, selectedRep]);
+
+  useEffect(() => {
+    if (selectedCategory && selectedCategory !== 'all') {
+      trackViewItemList(selectedCategory, filteredProducts.length);
+    }
+  }, [selectedCategory, filteredProducts.length]);
 
   // Paginated Window
   const visibleProducts = useMemo(() => {
@@ -296,25 +297,55 @@ export const VirtualCatalogGrid: React.FC<VirtualCatalogGridProps> = ({
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
+                id="catalog-search"
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder={t('catalog.search_placeholder', 'Tìm nhanh theo mã SKU, tên thiết bị, quy cách ren/phi, nhãn hiệu...')}
-                className="w-full h-10 pl-9 pr-9 bg-white border border-slate-200 rounded-xs text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00478D] focus:ring-1 focus:ring-[#00478D]"
+                aria-label={t('catalog.search_label', 'Tìm SKU và thông số kỹ thuật')}
+                placeholder={t('catalog.search_placeholder', 'Tìm SKU, HRC, phi/đường kính, quy cách, nhãn hiệu...')}
+                className="w-full h-12 pl-9 pr-12 bg-white border border-slate-200 rounded-xs text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00478D] focus:ring-1 focus:ring-[#00478D]"
               />
               {searchTerm && (
                 <button
+                  type="button"
+                  aria-label={t('catalog.clear_search', 'Xóa từ khóa tìm kiếm')}
                   onClick={() => setSearchTerm('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer p-1"
+                  className="absolute right-0.5 top-1/2 -translate-y-1/2 h-11 w-11 inline-flex items-center justify-center text-slate-500 hover:text-slate-800 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
-            {/* Sales Rep Selector */}
-            <div className="flex items-center gap-2">
-              <label htmlFor="sales-rep-filter" className="text-xs font-bold text-slate-600 whitespace-nowrap hidden lg:inline">
+          </div>
+
+          {/* Brand & sales contact selectors */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="flex flex-col gap-1">
+              <label htmlFor="catalog-brand-filter" className="text-xs font-bold text-slate-600">
+                {t('catalog.brand_filter_label', 'Thương hiệu')}
+              </label>
+              <select
+                id="catalog-brand-filter"
+                aria-label={t('catalog.brand_filter_label', 'Lọc theo thương hiệu')}
+                value={selectedBrandOption}
+                onChange={(e) => setSelectedBrand(e.target.value)}
+                className="h-12 w-full px-3 bg-white border border-slate-200 rounded-xs text-base sm:text-sm font-semibold text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D] cursor-pointer"
+              >
+                <option value="all">{t('catalog.all_brands', 'Tất cả thương hiệu')}</option>
+                {selectedBrand !== 'all' && !selectedBrandExists && (
+                  <option value={selectedBrandOption}>{selectedBrand}</option>
+                )}
+                {brandsList.map(brand => (
+                  <option key={brand.name.toLowerCase()} value={brand.name}>
+                    {brand.name} ({brand.count.toLocaleString(numLocale)})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label htmlFor="sales-rep-filter" className="text-xs font-bold text-slate-600">
                 {t('catalog.sales_rep_label', 'Phụ trách:')}
               </label>
               <select
@@ -322,7 +353,7 @@ export const VirtualCatalogGrid: React.FC<VirtualCatalogGridProps> = ({
                 aria-label={t('catalog.sales_rep_label', 'Lọc theo nhân viên kinh doanh phụ trách')}
                 value={selectedRep}
                 onChange={(e) => setSelectedRep(e.target.value)}
-                className="h-10 px-3 bg-white border border-slate-200 rounded-xs text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#00478D] cursor-pointer"
+                className="h-12 w-full px-3 bg-white border border-slate-200 rounded-xs text-base sm:text-sm font-semibold text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D] cursor-pointer"
               >
                 <option value="all">{t('catalog.all_reps', 'Tất cả NVKD / Hotline')}</option>
                 <option value="Phương">Ms. Phương (0365.366.455)</option>
@@ -338,11 +369,80 @@ export const VirtualCatalogGrid: React.FC<VirtualCatalogGridProps> = ({
             </div>
           </div>
 
+          {(technicalFacetOptions.workpieceMaterials.length > 0 || technicalFacetOptions.coatings.length > 0 ||
+            technicalFacetOptions.workpieceHardnessHrc.length > 0 || technicalFacetOptions.fluteCounts.length > 0) && (
+            <div id="catalog-technical-facets" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+              {technicalFacetOptions.workpieceMaterials.length > 0 && (
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="catalog-workpiece-material-filter" className="text-xs font-bold text-slate-600">
+                    {t('catalog.workpiece_material_filter_label', 'Vật liệu phôi')}
+                  </label>
+                  <select id="catalog-workpiece-material-filter" value={selectedWorkpieceMaterial}
+                    onChange={event => setSelectedWorkpieceMaterial(event.target.value)}
+                    className="h-12 w-full px-3 bg-white border border-slate-200 rounded-xs text-base sm:text-sm font-semibold text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D] cursor-pointer">
+                    <option value="all">{t('catalog.all_workpiece_materials', 'Tất cả vật liệu phôi')}</option>
+                    {technicalFacetOptions.workpieceMaterials.map(option => (
+                      <option key={option.value.toLowerCase()} value={option.value}>{option.value} ({option.count.toLocaleString(numLocale)})</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              {technicalFacetOptions.coatings.length > 0 && (
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="catalog-coating-filter" className="text-xs font-bold text-slate-600">
+                    {t('catalog.coating_filter_label', 'Lớp phủ')}
+                  </label>
+                  <select id="catalog-coating-filter" value={selectedCoating}
+                    onChange={event => setSelectedCoating(event.target.value)}
+                    className="h-12 w-full px-3 bg-white border border-slate-200 rounded-xs text-base sm:text-sm font-semibold text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D] cursor-pointer">
+                    <option value="all">{t('catalog.all_coatings', 'Tất cả lớp phủ')}</option>
+                    {technicalFacetOptions.coatings.map(option => (
+                      <option key={option.value.toLowerCase()} value={option.value}>{option.value} ({option.count.toLocaleString(numLocale)})</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              {technicalFacetOptions.workpieceHardnessHrc.length > 0 && (
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="catalog-workpiece-hardness-filter" className="text-xs font-bold text-slate-600">
+                    {t('catalog.workpiece_hardness_filter_label', 'Độ cứng phôi (HRC)')}
+                  </label>
+                  <select id="catalog-workpiece-hardness-filter" value={selectedWorkpieceHardness}
+                    onChange={event => setSelectedWorkpieceHardness(event.target.value)}
+                    className="h-12 w-full px-3 bg-white border border-slate-200 rounded-xs text-base sm:text-sm font-semibold text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D] cursor-pointer">
+                    <option value="all">{t('catalog.all_workpiece_hardness', 'Tất cả mức HRC')}</option>
+                    {technicalFacetOptions.workpieceHardnessHrc.map(option => (
+                      <option key={option.value} value={option.value}>HRC {option.value} ({option.count.toLocaleString(numLocale)})</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              {technicalFacetOptions.fluteCounts.length > 0 && (
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="catalog-flute-count-filter" className="text-xs font-bold text-slate-600">
+                    {t('catalog.flute_count_filter_label', 'Số me cắt')}
+                  </label>
+                  <select id="catalog-flute-count-filter" value={selectedFluteCount}
+                    onChange={event => setSelectedFluteCount(event.target.value)}
+                    className="h-12 w-full px-3 bg-white border border-slate-200 rounded-xs text-base sm:text-sm font-semibold text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00478D] cursor-pointer">
+                    <option value="all">{t('catalog.all_flute_counts', 'Tất cả số me')}</option>
+                    {technicalFacetOptions.fluteCounts.map(option => (
+                      <option key={option.value} value={option.value}>{option.value} ({option.count.toLocaleString(numLocale)})</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Category Chips Scroll */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-1 text-xs whitespace-nowrap scrollbar-thin">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 text-xs whitespace-nowrap scrollbar-thin">
             <button
               onClick={() => setSelectedCategory('all')}
-              className={`px-3 py-1.5 rounded-xs text-xs font-bold transition-all cursor-pointer ${
+              className={`min-h-12 px-3 rounded-xs text-xs font-bold transition-all cursor-pointer ${
                 selectedCategory === 'all'
                   ? 'bg-[#00478D] text-white shadow-2xs'
                   : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
@@ -356,7 +456,7 @@ export const VirtualCatalogGrid: React.FC<VirtualCatalogGridProps> = ({
                 <button
                   key={cat.slug}
                   onClick={() => setSelectedCategory(cat.slug)}
-                  className={`px-3 py-1.5 rounded-xs text-xs font-bold transition-all cursor-pointer ${
+                  className={`min-h-12 px-3 rounded-xs text-xs font-bold transition-all cursor-pointer ${
                     selectedCategory === cat.slug
                       ? 'bg-[#00478D] text-white shadow-2xs'
                       : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
@@ -668,6 +768,12 @@ export const VirtualCatalogGrid: React.FC<VirtualCatalogGridProps> = ({
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>{locale === 'vi' ? 'Đặt Lại Tất Cả Bộ Lọc' : 'Reset All Filters'}</span>
               </button>
+              <a
+                href="/gio-bao-gia/"
+                className="h-10 px-5 rounded-xs bg-white hover:bg-blue-50 text-[#00478D] border border-[#00478D] font-display text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>Gửi Yêu Cầu Tìm Mã / Báo Giá</span>
+              </a>
               <a
                 href={`tel:${COMPANY_INFO.hotlineRaw}`}
                 className="h-10 px-5 rounded-xs bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-display text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2 cursor-pointer"

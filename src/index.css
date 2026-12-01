@@ -57,6 +57,26 @@ body {
   background-image: radial-gradient(circle, rgba(0, 71, 141, 0.08) 1px, transparent 1px);
 }
 
+/* Keep the SKU visible while comparing wide variant tables in narrow containers. */
+.variant-spec-grid-scroll {
+  container: variant-spec-grid / inline-size;
+}
+
+@container variant-spec-grid (max-width: 48rem) {
+  .variant-spec-grid-table th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background-color: #f8fafc;
+    box-shadow: 1px 0 0 #e2e8f0;
+  }
+
+  .variant-spec-grid-table tbody th:first-child {
+    z-index: 1;
+    background-color: #fff;
+  }
+}
+
 /* Frosted Luxury Glass */
 .glass-panel {
   background: rgba(255, 255, 255, 0.85);
