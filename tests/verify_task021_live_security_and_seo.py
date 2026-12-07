@@ -96,20 +96,20 @@ def main() -> None:
         except Exception:
             pass
 
-    # 4. REG-T01: All 152 sitemap URLs 200 OK & 0 price keys in catalog_index.json
+    # 4. REG-T01: All 154 sitemap URLs 200 OK & 0 price keys in catalog_index.json
     _, sm_code, _, sm_xml = fetch_status_and_headers(f"{BASE_URL}/sitemap.xml", method="GET")
     assert sm_code == 200
     locs = [
         el.text.strip()
         for el in ET.fromstring(sm_xml).findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
     ]
-    assert len(locs) == 152, f"Expected 152 sitemap URLs, got {len(locs)}"
+    assert len(locs) == 154, f"Expected 154 sitemap URLs, got {len(locs)}"
 
     with ThreadPoolExecutor(max_workers=12) as pool:
         statuses = list(pool.map(lambda u: fetch_status_and_headers(u, method="HEAD")[:2], locs))
     bad_urls = [(u, c) for u, c in statuses if c != 200]
     assert not bad_urls, f"Live non-200 sitemap URLs: {bad_urls[:5]}"
-    print(f"  [REG-MAP] 152/152 live sitemap URLs returned HTTP 200 OK PASS")
+    print(f"  [REG-MAP] {len(locs)}/{len(locs)} live sitemap URLs returned HTTP 200 OK PASS")
 
     _, cat_code, _, cat_txt = fetch_status_and_headers(f"{BASE_URL}/data/catalog_index.json", method="GET")
     assert cat_code == 200

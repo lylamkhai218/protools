@@ -61,6 +61,8 @@ def main() -> None:
         DIST / "tai-lieu" / "index.html",
         DIST / "tai-lieu" / "huong-dan-chon-robot-dresspack" / "index.html",
         DIST / "tai-lieu" / "huong-dan-chon-khung-tam-luon-cap-kdl-kdp" / "index.html",
+        DIST / "tai-lieu" / "huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt" / "index.html",
+        DIST / "tai-lieu" / "tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw" / "index.html",
         DIST / "gio-bao-gia" / "index.html",
         DIST / "lien-he" / "index.html",
     ]:
@@ -77,7 +79,12 @@ def main() -> None:
     assert "(14 Dòng)" in dispense_cat_html, "/danh-muc/dung-cu-bom-keo/ must list its 14 real dispensing items"
     docs_html = read_text(DIST / "tai-lieu" / "index.html")
     assert "Internal%20Test%20Report%20R-Tec%20Liner.pdf" in docs_html, "/tai-lieu/ missing verified R-Tec Liner PDF link"
-    for g_slug in ("huong-dan-chon-robot-dresspack", "huong-dan-chon-khung-tam-luon-cap-kdl-kdp"):
+    for g_slug in (
+        "huong-dan-chon-robot-dresspack",
+        "huong-dan-chon-khung-tam-luon-cap-kdl-kdp",
+        "huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt",
+        "tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw",
+    ):
         g_html = read_text(DIST / "tai-lieu" / g_slug / "index.html")
         assert '"TechArticle"' in g_html, f"Guide {g_slug} missing TechArticle JSON-LD"
 
@@ -121,7 +128,7 @@ def main() -> None:
     sm_root = ET.fromstring(sm_txt)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [el.text.strip() for el in sm_root.findall(".//s:loc", ns)]
-    assert len(locs) == 152, f"Expected 152 URLs in sitemap.xml (150 + 2 guides), got {len(locs)}"
+    assert len(locs) == 154, f"Expected 154 URLs in sitemap.xml (150 + 4 guides), got {len(locs)}"
     for u in locs:
         assert u.endswith("/"), f"Sitemap URL missing trailing slash: {u}"
         rel = u.replace("https://protools.com.vn", "").strip("/")

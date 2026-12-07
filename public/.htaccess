@@ -168,7 +168,32 @@ Options -Indexes
   RewriteRule ^san-pham/khop-noi-goc-90-khop-xoay-360-kfw-d-sat-gf-mp-kfw-series/?$ /san-pham/khop-noi-goc-90-khop-xoay-360-luon-cap-murrplastik-kfw-d-mp-kfw-series/ [R=301,L,NC]
   RewriteRule ^murrplastik/products/ong-luon-day-cap-va-phu-kien/?$ /danh-muc/murrplastik/ [R=301,L,NC]
 
-  # Block/410 obsolete WordPress probe paths & feeds reported in GSC 404/403
+  # Legacy GSC/Bing SKU & Category 301 Rescues (2026-12-07 Crawl Hygiene Phase)
+  RewriteRule ^ball-joint-kegzl-hose-ring-srfzl-khop-bi-kegzl-vong-ong-srfzl--1083\.htm$ /san-pham/khop-cau-chong-gap-cap-keg-zl-au-noi-thoat-cap-keg-k-v-zlt-robot-murrplastik-mp-1083/ [R=301,L,NC]
+  RewriteRule ^relay-samwon-r4t-16p-s-1052\.htm$ /san-pham/relay-samwon-r4t-16p-s-pvn10052/ [R=301,L,NC]
+  RewriteRule ^robot-han-tu-dong-3-truc-1063\.htm$ /san-pham/robot-han-tu-ong-3-truc-ttpc-0594/ [R=301,L,NC]
+  RewriteRule ^nhip-nhua-93302-926\.htm$ /san-pham/nhip-nhua-93302-93308-ttpc-0456/ [R=301,L,NC]
+  RewriteRule ^cau-dau-xtb-20h-1051\.htm$ /san-pham/cau-au-xtb-20h-pvn6277/ [R=301,L,NC]
+  RewriteRule ^he-thong-thu-hoi-fhs-2129-1078\.htm$ /san-pham/he-thong-thu-hoi-luc-keo-ong-luon-cap-robot-murrplastik-fhs-ewx-feedback-system-20n-mp-1078/ [R=301,L,NC]
+  RewriteRule ^day-cable-c20hh-10sl-2-1050\.htm$ /san-pham/day-cable-c20hh-10sl-2-pvn6834/ [R=301,L,NC]
+  RewriteRule ^ong-hut-mui-hut-khoi-1027\.htm$ /san-pham/ong-hut-mui-hut-khoi-pvn6631/ [R=301,L,NC]
+  RewriteRule ^may-bat-vit-hios-cl-4000-1041\.htm$ /san-pham/may-bat-vit-hios-cl-4000-pvn5224/ [R=301,L,NC]
+  RewriteRule ^soldering-tips-500-series-798\.htm$ /san-pham/mui-han-cao-tan-500-series-chinh-xac-ben-bi-500-2-4d-500-k-500-3-2d-500-sk-ttv-500-series/ [R=301,L,NC]
+  RewriteRule ^soldering-tip-200-850\.htm$ /danh-muc/thiet-bi-han/ [R=301,L,NC]
+  RewriteRule ^(tay-han-hakko-fx-600-967|may-han-quick-860a-796|be-han-thiec-cm-101-962|quat-hut-khoi-hakko-fa-400-981|huong-dan-han-va-chon-chi-han-733)\.htm$ /danh-muc/thiet-bi-han/ [R=301,L,NC]
+  RewriteRule ^may-bat-vit-bsd-3300-966\.htm$ /danh-muc/may-bat-vit-nha-vit/ [R=301,L,NC]
+  RewriteRule ^xi-lanh-bom-keo-trang-971\.htm$ /danh-muc/dung-cu-bom-keo/ [R=301,L,NC]
+  RewriteRule ^kinh-lup-lt-3-816\.htm$ /danh-muc/thiet-bi-kiem-tra/ [R=301,L,NC]
+  RewriteRule ^tu-dung-dung-cu-843\.htm$ /danh-muc/linh-kien-thiet-bi/ [R=301,L,NC]
+  RewriteRule ^(conduits-and-fittings-501|automation-and-robotics-504)/?$ /danh-muc/murrplastik/ [R=301,L,NC]
+  RewriteRule ^kinh-soi-cong-nghiep-416/?$ /danh-muc/thiet-bi-kiem-tra/ [R=301,L,NC]
+  RewriteRule ^kim-bom-keo-407/?$ /danh-muc/dung-cu-bom-keo/ [R=301,L,NC]
+  RewriteRule ^gallery-341/?$ /tai-lieu/ [R=301,L,NC]
+  RewriteRule ^murrplastik/assets/3d/vec26-booth/?$ /murrplastik/tin-tuc/trien-lam-vec-2026/ [R=301,L,NC]
+
+  # Block/410 obsolete WordPress probe paths, junk slugs & phishing paths reported in GSC 404
+  RewriteRule ^l9a8n7n5u9(/.*)?$ - [G,L,NC]
+  RewriteRule ^(-0|mau-chon-loc--)/?$ - [G,L,NC]
   RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php|feed|index\.php/feed)(/.*)?$ - [G,L,NC]
 
   # All other unmapped discontinued 2014 *.htm URLs return 410 Gone (unless an actual static .htm file exists)

@@ -65,3 +65,12 @@
 - **DEV LOCAL:** Tách thao tác tạo/revoke object URL, click link download và mở/in cửa sổ PDF thành `src/utils/rfqBrowserActions.ts`; `CartQuote` dùng helper này cho CSV/XLSX/PDF, giữ nguyên builder và định dạng đầu ra.
 - **ĐÃ XÁC MINH LOCAL:** `pnpm exec tsx tests/rfq_browser_actions.ts` kiểm tra filename, object URL cleanup, tháo link tạm, popup bị chặn, ghi HTML, logo load/error, focus và gọi print. `tests/rfq_export.ts`, `tests/rfq_submission_response.ts` và `pnpm lint` đều PASS.
 - **CHƯA XÁC MINH:** Đây là kiểm tra handler bằng stub; browser download thực, UI lưu/in PDF, backend RFQ và deployment chưa nghiệm thu. D5/TEST-05 vẫn partial. Không gửi RFQ, ghi database hoặc deploy.
+
+## Cập nhật 2026-12-07 - Live CSV & XLSX browser export verification (`ec93ffe9`)
+
+- **ĐÃ XÁC MINH LIVE (`https://protools.com.vn/gio-bao-gia/`):**
+  - Thêm `PVN-8440` vào giỏ nháp (`3 -> 4`) và bấm tải thực tế cả 2 nút xuất file trên trình duyệt:
+    - **`Xuất CSV`**: tải xuống `TTVina_RFQ-DRAFT-20261207-55KUH6.csv` (`1.521` bytes, `text/csv`).
+    - **`Xuất Excel (.xlsx)`**: tải xuống `TTVina_RFQ-DRAFT-20261207-55KUH6.xlsx` (`7.556` bytes).
+  - Đã xóa sạch `PVN-8440` khỏi giỏ sau test (`pvnStillPresent: 0`, `0` lỗi console); không gửi form RFQ thật.
+- **CÒN MỞ:** Kiểm tra trực quan hộp thoại Print/Save PDF hệ điều hành trên màn hình người dùng cuối.

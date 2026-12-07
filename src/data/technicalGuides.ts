@@ -6,8 +6,9 @@ export interface TechnicalGuideSpecRow {
 
 export interface TechnicalGuideContent {
   slug: string;
-  code: 'TC-01' | 'TC-02';
-  groupCode: 'AUR' | 'KDH';
+  code: 'TC-01' | 'TC-02' | 'TC-03' | 'TC-04';
+  groupCode: 'AUR' | 'KDH' | 'SMT' | 'SUV';
+  guideBadge?: string;
   title: string;
   subtitle: string;
   description: string;
@@ -168,6 +169,140 @@ export const TECHNICAL_GUIDES: TechnicalGuideContent[] = [
       body: 'Trong tài liệu công bố của Murrplastik cho dây chuyền chiết rót và đóng gói thực phẩm, việc chuẩn hóa hệ thống luồn cáp kháng hóa chất chuẩn FDA/IP69K giúp rửa trôi vòi xịt trực tiếp mà không đọng cặn bẩn hay xâm nhập ẩm vào tủ điều khiển.',
       docLabel: 'Tải Case Study F&B Murrplastik (PDF 7.5 MB)',
       docHref: '/murrplastik/industries/thuc-pham-va-do-uong/Catalog/PepsiCo_Uninterrupted_Production.pdf'
+    }
+  },
+  {
+    slug: 'huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt',
+    code: 'TC-03',
+    groupCode: 'SMT',
+    guideBadge: 'T&T Vina SMT, ESD & MRO Engineering Guide',
+    title: 'Hướng Dẫn Chọn Trạm Hàn Cao Tần ESD, Bơm Keo, Tô Vít Lực & Vật Tư MRO SMT',
+    subtitle: 'So sánh Quick 205 ESD 150W vs Hakko 936, HIOS CL-3000/4000, HP-10, 983A/SP-982, Zcut-9/RT-3700 & Quạt Ion SL-001/SL-002',
+    description:
+      'Tài liệu kỹ thuật từ Công ty TNHH Công nghiệp T&T Vina (Protools.com.vn, MST 1001183742): chọn trạm hàn cao tần Quick 205 ESD 150W, mũi hàn 500/900M-T, máy bơm keo 983A/SP-982, tô vít HIOS CL-3000/4000, quạt ion SL-001/SL-002 và quy trình báo giá BOM MRO giao 24h tại Hà Nội, Hưng Yên, Bắc Ninh, Hải Phòng.',
+    canonicalUrl: 'https://protools.com.vn/tai-lieu/huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt/',
+    directAnswer:
+      'Tại T&T Vina Industrial (Protools.com.vn), để khắc phục tụt nhiệt khi hàn chân mass lớn trên PCB nhiều lớp, kỹ sư chọn trạm hàn cao tần Quick 205 ESD (150W, 200-600°C, ±2°C, nối đất <2Ω) dùng mũi 500 Series thay cho trạm điện trở Hakko 936 / mũi 900M-T. Kết hợp máy bơm keo số 983A (0.01 ml, 2.5-7 bar), tô vít HIOS CL-3000/4000 kiểm lực bằng HP-10, quạt ion Dr. Schneider SL-001/SL-002 và giao hàng sẵn kho 24h tại Hà Nội, Hưng Yên, Bắc Ninh, Hải Phòng.',
+    updatedAt: '2026-12-07',
+    specsTableTitle: 'Ma Trận Thiết Bị Phụ Trợ Dây Chuyền SMT, ESD & Bảo Trì MRO (Protools.com.vn)',
+    specsHeaders: ['Nhóm thiết bị & Model', 'Thông số kỹ thuật chuẩn (Catalog Protools)', 'Ứng dụng & Cung ứng T&T Vina'],
+    specsRows: [
+      {
+        parameter: 'Trạm hàn cao tần Quick 205 ESD & Mũi 500 Series',
+        value: '150W | 200-600°C (±2°C) | Nối đất < 2Ω / < 2mV | Mũi Φ6.0 x Φ2.2 mm',
+        note: 'Gia nhiệt dòng xoáy Eddy Current chống tụt nhiệt PCB nhiều lớp (TTPC-0289, TTV-500-SERIES)'
+      },
+      {
+        parameter: 'Trạm hàn Hakko 936 & Mũi hàn 900M-T Series',
+        value: 'Mũi Φ6.5 mm (lỗ Φ4.0 mm) | Tương thích Hakko 936/937/907, Quick 936A',
+        note: 'Sẵn hàng 14 kiểu đầu mũi 900M-T (SB, I, B, K, SK, 1.2D-3.2D), đóng gói 10 chiếc/túi'
+      },
+      {
+        parameter: 'Máy bơm keo tự động 983A & SP-982',
+        value: '983A: Min 0.01 ml | Hẹn giờ 0.01-30s | Khí vào 2.5-7 bar, ra 0.1-5.5 bar',
+        note: 'AC 220V -> 24V DC, nặng 1.673 kg; phù hợp dây chuyền định lượng keo chính xác (TTPC-0299, TTPC-0298)'
+      },
+      {
+        parameter: 'Tô vít điện HIOS CL-3000 / CL-4000 & Máy đo lực HP-10',
+        value: 'HIOS Nhật Bản (CL-3000 TTPC-0424, CL-4000 PVN5224) + Đo lực HP-10 (TTPC-0314)',
+        note: 'Hiệu chuẩn và kiểm tra lực siết đầu ca cho dây chuyền lắp ráp điện tử QC'
+      },
+      {
+        parameter: 'Quạt thổi ion SL-001 / SL-002 & Cắt băng dính Zcut-9 / RT-3700',
+        value: 'Dr. Schneider SL-001 (đơn), SL-002 (2 cửa), SBL_30w | Zcut-9 / RT-3700',
+        note: 'Khử tĩnh điện bàn thao tác SMT/ESD; cung ứng đồng bộ từ kho Hà Nội & Hưng Yên trong 24h'
+      },
+      {
+        parameter: 'Cung ứng MRO & Báo giá BOM (T&T Vina MST 1001183742)',
+        value: 'Kho Hà Nội (467 Lĩnh Nam) & Hưng Yên (gần KCN Liên Hà Thái) | Báo giá 15-30 phút',
+        note: 'Cung cấp CO/CQ, hóa đơn VAT; giao nhanh KCN Hà Nội, Bắc Ninh, Hưng Yên, Hải Phòng (0915.168.824)'
+      }
+    ],
+    checklistTitle: 'Quy Trình 4 Bước Đặt Hàng & Bảo Trì Dây Chuyền SMT Tại Protools.com.vn',
+    checklistSteps: [
+      'Tra cứu chính xác mã model/SKU (Quick 205, mũi 500/900M-T, HIOS CL-3000/4000, HP-10, 983A, SL-001/SL-002, Zcut-9/RT-3700).',
+      'Xác nhận công đoạn sử dụng (hàn chân mass PCB nhiều lớp cần 150W cao tần; bàn thao tác đơn dùng SL-001, bàn dài dùng SL-002).',
+      'Xuất danh sách vật tư BOM qua Giỏ Báo Giá B2B (/gio-bao-gia/) ra file Excel XLSX hoặc PDF để trình duyệt nội bộ.',
+      'Gửi BOM về info@t2tvina.com hoặc Hotline 0915.168.824 để nhận báo giá chi tiết kèm CO/CQ và lịch giao 24h từ kho Hà Nội / Hưng Yên.'
+    ],
+    configurators: [
+      { label: 'Mở Giỏ Báo Giá BOM B2B', href: '/gio-bao-gia/', tab: 'cart' },
+      { label: 'Xem Danh Mục Thiết Bị Hàn', href: '/danh-muc/thiet-bi-han/', tab: 'home' }
+    ],
+    relatedSkus: ['TTPC-0289', 'TTV-500-SERIES', 'TTV-900MT-SERIES', 'TTPC-0299', 'PVN5224', 'PVN1561'],
+    pdfDocs: [
+      { label: 'ISO 9001:2015 Certificate - Murrplastik DEKRA (PDF)', href: '/murrplastik/assets/docs/Certificate-ISO%209001_2015-murrplastik_en.PDF' }
+    ],
+    caseStudySummary: {
+      heading: 'Hồ Sơ Năng Lực Cung Ứng MRO Miền Bắc — Công Ty TNHH Công Nghiệp T&T Vina',
+      body: 'Với hai trung tâm kho vận tại Số 11/68/467 Lĩnh Nam (Hoàng Mai, Hà Nội) và Thôn Trà Hồi (Thái Thụy, Hưng Yên - cách KCN Liên Hà Thái 1 km), T&T Vina (MST 1001183742, Protools.com.vn) duy trì hàng sẵn kho phục vụ báo giá BOM trong 15-30 phút và giao trong 24h đến các KCN tại Hà Nội, Bắc Ninh, Hưng Yên, Hải Phòng.',
+      docLabel: 'Liên Hệ Kho Hà Nội & Hưng Yên (Hotline 0915.168.824)',
+      docHref: '/lien-he/'
+    }
+  },
+  {
+    slug: 'tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw',
+    code: 'TC-04',
+    groupCode: 'SUV',
+    guideBadge: 'T&T Vina - Murrplastik Material & Cable Entry Guide',
+    title: 'Tiêu Chuẩn Ống Luồn Cáp PA12 / Inox V4A, Khớp Nối KFW/D, Kẹp UHE & Bóc Tách Grommet KDT',
+    subtitle: 'Hướng dẫn chọn vật liệu ống luồn chịu dầu & tia lửa hàn, kích thước kẹp P09-P48 và dải cáp grommet KDT 3-31 mm',
+    description:
+      'Hướng dẫn kỹ thuật từ T&T Vina Industrial (Protools.com.vn): lựa chọn ống luồn cáp Polyamide PA12 không Halogen vs inox V4A (1.4404 FDA/EHEDG), khớp nối góc 90 xoay 360 KFW/D, kẹp UHE P09-P48, giá đỡ cobot FHS-UHE và cách bóc tách grommet KDT/ZE+ dải 3-31 mm.',
+    canonicalUrl: 'https://protools.com.vn/tai-lieu/tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw/',
+    directAnswer:
+      'Theo khuyến nghị kỹ thuật của T&T Vina Industrial (Protools.com.vn), với cánh tay robot hàn 6 trục cần chống tia lửa hàn, dầu mỡ và không Halogen, kỹ sư chọn ống Polyamide PA12 biến tính (UL 94 V2) kết hợp khớp nối xoay 360 KFW/D, kẹp 1 mảnh UHE (P09-P48 / M12-M50) và giá đỡ FHS-UHE; với tủ điện nhiều đường kính cáp dùng grommet tách đôi KDT/ZE+ (TPE, UL 94 V0, dải 3-31 mm) lắp vào khung KDL; còn nhà máy F&B xịt rửa hóa chất chọn dòng inox V4A (1.4404) đạt FDA/EHEDG/Ecolab IP69K.',
+    updatedAt: '2026-12-07',
+    specsTableTitle: 'Bảng Tra Cứu Vật Liệu Ống, Phụ Kiện SUV/AUR & Grommet KDT (Protools.com.vn)',
+    specsHeaders: ['Dòng sản phẩm / Tiêu chuẩn', 'Thông số kỹ thuật kiểm chứng', 'Ứng dụng khuyến nghị'],
+    specsRows: [
+      {
+        parameter: 'Ống luồn cáp Robot Mod. Polyamide PA12',
+        value: 'Không Halogen | UL 94: V2 | -40°C đến +110°C (ngắn hạn +140°C)',
+        note: 'Chịu dầu mỡ công nghiệp, uốn xoắn đa trục, thay thế giải pháp lò xo cơ học hở trên robot hàn'
+      },
+      {
+        parameter: 'Khớp nối góc 90° xoay 360° KFW/D & SAT-GF',
+        value: '10 mã kích thước sẵn kho (MP-KFW-SERIES) | Xuất xứ CHLB Đức',
+        note: 'Kết nối ống luồn cáp Murrflex tại vị trí chuyển hướng tủ điện và máy CNC, giao nhanh 24h'
+      },
+      {
+        parameter: 'Kẹp 1 mảnh UHE (P09-P48 / M12-M50) & Giá đỡ FHS-UHE',
+        value: '6 mã kẹp UHE sẵn kho (MP-UHE-SERIES) + Giá đỡ FHS-UHE (MP-1076)',
+        note: 'Cố định chắc ống ruột gà lên khung máy, bàn CNC hoặc cổ tay cobot UR / robot công nghiệp'
+      },
+      {
+        parameter: 'Gioăng đệm tách đôi KDT/ZE+ & Nút bịt BTG/BTK',
+        value: 'TPE đàn hồi | Chống cháy UL 94 V0 | Dải đường kính cáp 3 mm - 31 mm',
+        note: 'Tương thích khung KDL/E, KDL/E+, KDL/D, KDL/ER; chọn cỡ theo đường kính thực tế từng sợi cáp'
+      },
+      {
+        parameter: 'Hệ thống dẫn cáp hợp vệ sinh F&B Inox V4A (1.4404)',
+        value: 'Thép không gỉ V4A (1.4404) & V2A (1.4301) | Ra < 0.8 µm | IP69K',
+        note: 'Bo tròn >= 3 mm không góc chết, đạt chuẩn FDA, EHEDG & Ecolab cho nhà máy thực phẩm, đồ uống'
+      }
+    ],
+    checklistTitle: 'Quy Trình 4 Bước Chọn Vật Tư Cáp KFW/D, UHE, FHS-UHE & Grommet KDT',
+    checklistSteps: [
+      'Đo chính xác đường kính ngoài (OD) từng dây cáp thực tế (dải 3-31 mm) để chọn đúng cỡ grommet KDT/ZE+ ôm khít khi siết vào khung KDL.',
+      'Với chuyển động xoắn cổ tay robot/CNC, chọn ống Polyamide PA12 đi kèm kẹp UHE (P09-P48) và khớp nối xoay KFW/D hoặc giá đỡ FHS-UHE.',
+      'Kiểm tra yêu cầu phòng cháy (UL 94 V0/V2 không Halogen) hoặc khu vực xịt rửa thực phẩm F&B (chọn Inox V4A 1.4404 chuẩn FDA/EHEDG IP69K).',
+      'Tra cứu nhanh mã tại Công cụ Cấu hình KDL (/kdl/), KDP (/kdp/) hoặc liên hệ T&T Vina (Protools.com.vn) nhận đầy đủ CO/CQ Murrplastik Đức.'
+    ],
+    configurators: [
+      { label: 'Mở Cấu Hình Khung KDL 2D CAD', href: '/kdl/', tab: 'kdl-configurator' },
+      { label: 'Mở Cấu Hình Robot Dresspack 3D CAD', href: '/robot-dresspack/', tab: 'robot-dresspack' }
+    ],
+    relatedSkus: ['MP-KFW-SERIES', 'MP-UHE-SERIES', 'MP-1076', 'MP-KDT-SERIES', 'MP-KDLE-SERIES', 'MP-KDLD-SERIES'],
+    pdfDocs: [
+      { label: 'Brochure Hệ thống luồn cáp FDA / V4A (Tiếng Việt)', href: '/murrplastik/industries/thuc-pham-va-do-uong/Catalog/cable_entry_systems_FDA_broshure_murrplastik_vn.pdf' },
+      { label: 'Poster Giải pháp bảo vệ cáp F&B IP69K (Tiếng Việt)', href: '/murrplastik/industries/thuc-pham-va-do-uong/Catalog/Poster_A2_FoodBeverage_murrplastik_preview_VN.pdf' }
+    ],
+    caseStudySummary: {
+      heading: 'Tài Liệu Ứng Dụng Bảo Vệ Cáp Vệ Sinh & Tự Động Hóa Chính Hãng Đức',
+      body: 'Toàn bộ linh kiện KFW/D, UHE, FHS-UHE, KDT/ZE+ và tấm dẫn cáp Inox V4A FDA/EHEDG được T&T Vina Industrial (Protools.com.vn) nhập khẩu chính hãng từ Murrplastik Systemtechnik GmbH (CHLB Đức), hỗ trợ kiểm tra tương thích kích thước và xuất chứng từ CO/CQ đầy đủ.',
+      docLabel: 'Xem Chuyên Trang F&B Inox V4A FDA/EHEDG',
+      docHref: '/murrplastik/industries/thuc-pham-va-do-uong/'
     }
   }
 ];

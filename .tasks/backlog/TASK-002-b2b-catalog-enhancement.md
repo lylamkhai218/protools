@@ -32,3 +32,10 @@
 - **ĐÃ XÁC MINH LOCAL:** Read-only inventory of the checkout counted 122 products and found 0 products with populated typed `technicalFacets`; existing `tests/catalog_search.ts` also contains the empty-catalog/non-inference contract.
 - **CHƯA XÁC MINH:** Không tìm thấy trong inventory checkout một nguồn hãng có revision/vị trí tra cứu để map vật liệu phôi, coating, workpiece HRC hoặc flute count. HRC 58-62 của HHB mô tả thép S2 của thân dụng cụ, không phải HRC phôi.
 - **BLOCKED-DATA:** Giữ selector facet ẩn và không ghi giá trị suy diễn. Dùng `.project/data/catalog-source-mapping-intake.md` để BA/Data owner thu thập nguồn hãng theo SKU, revision, vị trí và người xác nhận. Chưa có browser acceptance hoặc deployment.
+
+## Cập nhật 2026-12-07 - Live browser verification (`ec93ffe9`)
+
+- **ĐÃ XÁC MINH LIVE (`https://protools.com.vn/san-pham/`):**
+  - Bộ chọn `Thương hiệu` hiển thị 11 hãng (`Murrplastik (44)`, `T&T Vina Industrial (44)`, `Dr. Schneider (5)`, `Zcut Automation (5)`, `Hakko (4)`, `Quick (4)`, `HIOS (3)`, `CM Solder (2)`, `Ansell (1)`, `HHB (1)`, `PEAK (1)`). Chọn `Murrplastik` lọc đúng `44` sản phẩm.
+  - Từ khóa `phi` trong ô `Tìm SKU và thông số kỹ thuật` trả đúng `5` sản phẩm (`TTV-HHB-PHI4-SERIES`, `TTV-500-SERIES`, `TTV-PEAK-LUPE`, `TTV-900MT-SERIES`, `MP-1083`), `0` lỗi console/CSP.
+- **GIỮ MỞ DATA GATE:** `4` selector facet phôi/coating/HRC/flute count vẫn ẩn có chủ đích theo `DEC` chống suy diễn đến khi có dữ liệu hãng có nguồn.

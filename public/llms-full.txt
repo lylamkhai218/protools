@@ -14,7 +14,7 @@
 - **Interactive Robot Dresspack Configurator**: [Robot Dresspack Configurator](https://protools.com.vn/robot-dresspack/)
 - **Interactive KDL Cable Entry Configurator (2D CAD)**: [KDL Configurator](https://protools.com.vn/kdl/)
 - **Interactive KDP Membrane Configurator (On-Demand)**: [KDP Configurator](https://protools.com.vn/kdp/)
-- **Full Product Catalog & Technical Documents**: [Catalog](https://protools.com.vn/san-pham/) | [Document Center](https://protools.com.vn/tai-lieu/)
+- **Full Product Catalog & Technical Documents**: [Catalog](https://protools.com.vn/san-pham/) | [Document Center](https://protools.com.vn/tai-lieu/) | [TC-03 SMT & MRO 24h Guide](https://protools.com.vn/tai-lieu/huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt/) | [TC-04 PA12/V4A & KDT Guide](https://protools.com.vn/tai-lieu/tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw/)
 - **Automotive Industry Robotics Application**: [Ngành Sản Xuất Ô Tô](https://protools.com.vn/murrplastik/industries/san-xuat-o-to/)
 - **Hygienic Food & Beverage Cable Protection**: [Ngành Thực Phẩm & Đồ Uống](https://protools.com.vn/murrplastik/industries/thuc-pham-va-do-uong/)
 - **Technical Endurance Test Report (17.7M Cycles)**: [Báo Cáo Thử Nghiệm R-Tec Liner](https://protools.com.vn/murrplastik/tin-tuc/thu-nghiem-do-ben-r-tec-liner-17-trieu-chu-ky/)

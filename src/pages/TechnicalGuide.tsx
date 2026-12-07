@@ -32,7 +32,7 @@ export default function TechnicalGuide({ slug, onNavigate, onSelectProduct }: Te
 
           <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xs bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-mono uppercase">
             <BookOpen className="w-3.5 h-3.5" />
-            <span>Murrplastik {guide.groupCode} Engineering Guide</span>
+            <span>{guide.guideBadge || `Murrplastik ${guide.groupCode} Engineering Guide`}</span>
           </div>
 
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">

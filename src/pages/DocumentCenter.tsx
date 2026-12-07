@@ -141,7 +141,13 @@ export default function DocumentCenter({ onNavigate }: DocumentCenterProps) {
                   href={`/tai-lieu/${guide.slug}/`}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate(guide.slug === 'huong-dan-chon-robot-dresspack' ? 'guide-robot-dresspack' : 'guide-kdl-kdp');
+                    const tabBySlug: Record<string, string> = {
+                      'huong-dan-chon-robot-dresspack': 'guide-robot-dresspack',
+                      'huong-dan-chon-khung-tam-luon-cap-kdl-kdp': 'guide-kdl-kdp',
+                      'huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt': 'guide-smt-mro',
+                      'tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw': 'guide-pa12-kdt',
+                    };
+                    onNavigate(tabBySlug[guide.slug] || 'guide-robot-dresspack');
                   }}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00478D] hover:underline"
                 >

@@ -91,6 +91,8 @@ function resolveTabFromPath(pathname: string): string {
   if (cleanPath === '/tai-lieu') return 'document-center';
   if (cleanPath === '/tai-lieu/huong-dan-chon-robot-dresspack') return 'guide-robot-dresspack';
   if (cleanPath === '/tai-lieu/huong-dan-chon-khung-tam-luon-cap-kdl-kdp') return 'guide-kdl-kdp';
+  if (cleanPath === '/tai-lieu/huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt') return 'guide-smt-mro';
+  if (cleanPath === '/tai-lieu/tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw') return 'guide-pa12-kdt';
   if (cleanPath.startsWith('/san-pham/')) return 'product-detail';
   return 'home';
 }
@@ -125,6 +127,16 @@ const STATIC_ROUTE_SEO: Record<string, { title: string; description: string; can
     title: 'Hướng Dẫn Chọn Khung KDL & Tấm Màng Luồn Cáp KDP Tủ Điện | Murrplastik Đức',
     description: 'So sánh kỹ thuật khung luồn cáp chia đôi KDL và tấm màng KDP On-Demand của Murrplastik Đức: lựa chọn theo loại đầu jack, IP65/IP69K, đường kính cáp 2-35 mm.',
     canonicalUrl: 'https://protools.com.vn/tai-lieu/huong-dan-chon-khung-tam-luon-cap-kdl-kdp/'
+  },
+  'guide-smt-mro': {
+    title: 'Hướng Dẫn Chọn Trạm Hàn ESD, Bơm Keo & Thiết Bị Phụ Trợ SMT B2B | T&T Vina (Protools)',
+    description: 'Chọn trạm hàn cao tần Quick 205 ESD 150W, mũi hàn 500/900M-T, máy bơm keo 983A/SP-982, tô vít HIOS CL-3000/4000, quạt ion SL-001/SL-002 và giao MRO 24h tại Hà Nội, Hưng Yên, Bắc Ninh, Hải Phòng.',
+    canonicalUrl: 'https://protools.com.vn/tai-lieu/huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt/'
+  },
+  'guide-pa12-kdt': {
+    title: 'Tiêu Chuẩn Ống Luồn Cáp PA12 / Inox V4A, Khớp Nối KFW/D, Kẹp UHE & Grommet KDT | Protools',
+    description: 'So sánh ống Polyamide PA12 không Halogen vs inox V4A (1.4404) FDA/EHEDG, khớp nối KFW/D xoay 360, kẹp 1 mảnh UHE P09-P48, giá đỡ FHS-UHE và grommet tách đôi KDT/ZE+ 3-31 mm.',
+    canonicalUrl: 'https://protools.com.vn/tai-lieu/tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw/'
   },
   'cart': {
     title: 'Giỏ Báo Giá B2B Hỏa Tốc | T&T VINA Industrial',
@@ -271,6 +283,10 @@ export default function App() {
         targetPath = '/tai-lieu/huong-dan-chon-robot-dresspack/';
       } else if (tab === 'guide-kdl-kdp') {
         targetPath = '/tai-lieu/huong-dan-chon-khung-tam-luon-cap-kdl-kdp/';
+      } else if (tab === 'guide-smt-mro') {
+        targetPath = '/tai-lieu/huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt/';
+      } else if (tab === 'guide-pa12-kdt') {
+        targetPath = '/tai-lieu/tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw/';
       } else if (tab === 'cart') {
         targetPath = '/gio-bao-gia/';
       } else if (tab === 'robot-dresspack') {
@@ -550,9 +566,17 @@ export default function App() {
               />
             )}
 
-            {(currentTab === 'guide-robot-dresspack' || currentTab === 'guide-kdl-kdp') && (
+            {(currentTab === 'guide-robot-dresspack' || currentTab === 'guide-kdl-kdp' || currentTab === 'guide-smt-mro' || currentTab === 'guide-pa12-kdt') && (
               <TechnicalGuide
-                slug={currentTab === 'guide-robot-dresspack' ? 'huong-dan-chon-robot-dresspack' : 'huong-dan-chon-khung-tam-luon-cap-kdl-kdp'}
+                slug={
+                  currentTab === 'guide-robot-dresspack'
+                    ? 'huong-dan-chon-robot-dresspack'
+                    : currentTab === 'guide-kdl-kdp'
+                      ? 'huong-dan-chon-khung-tam-luon-cap-kdl-kdp'
+                      : currentTab === 'guide-smt-mro'
+                        ? 'huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt'
+                        : 'tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw'
+                }
                 onNavigate={handleNavigate}
                 onSelectProduct={handleSelectProduct}
               />

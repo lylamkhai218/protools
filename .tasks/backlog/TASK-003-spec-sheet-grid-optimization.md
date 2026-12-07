@@ -36,3 +36,11 @@
 - **ĐÃ XÁC MINH LOCAL:** Catalog hiện có 297 biến thể; 7 biến thể thuộc một họ HHB có typed dimensions (`d=4 mm`, `L=40/80 mm`). Độ phủ toàn catalog là 7/297, không đại diện cho tỷ lệ hoàn tất của các SKU đủ điều kiện.
 - **CHƯA XÁC MINH:** `D`, `l`, `R` và dimension của các họ khác chưa có giá trị typed. Bảy mapping HHB hiện dựa trên nhãn local trong `src/data.ts`, chưa có xác minh độc lập từ tài liệu hãng.
 - **BLOCKED-DATA:** Không ánh xạ `Cổ thu nhỏ` thành D/d/l/L/R. Dùng `.project/data/catalog-source-mapping-intake.md` để ghi nhãn/value nguyên văn, nguồn/version/vị trí và người xác nhận. Browser/mobile acceptance vẫn là gate riêng; không deployment.
+
+## Cập nhật 2026-12-07 - Live mobile browser verification (`ec93ffe9`, viewport `390x844`)
+
+- **ĐÃ XÁC MINH LIVE MOBILE (`https://protools.com.vn/san-pham/mui-vit-hhb-dau-4-nhom-thep-s2-phi-4mm-ttv-hhb-phi4-series/`):**
+  - Viewport `390x844`: khung cuộn bảng rộng `302px`, bảng bên trong rộng `980.56px` (`679px` cuộn ngang hoạt động tốt).
+  - Cột mã SKU (`PVN-8440`) giữ cố định (`stickySkuStayedPinned: true` ở `x = 42` trước và sau khi cuộn ngang).
+  - Chiều cao ô nhập số lượng và nút Thêm vào báo giá đạt **`48px`** (`80x48px` và `113.17x48px`).
+- **CÒN MỞ DATA GATE:** Độ phủ typed dimensions cho `D`, `l`, `R` và các họ sản phẩm khác vẫn chờ tài liệu hãng có nguồn.
