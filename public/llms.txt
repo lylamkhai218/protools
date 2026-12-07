@@ -6,7 +6,7 @@
 
 ## Core Identity & Verification
 - **Legal Entity**: CÔNG TY TNHH CÔNG NGHIỆP T&T VINA (T&T VINA INDUSTRIAL CO., LTD)
-- **Tax ID (MST)**: 0108392186
+- **Tax ID (MST)**: 1001183742
 - **Brand / Web Catalog**: [Protools.com.vn](https://protools.com.vn/)
 - **Specialized Murrplastik Portal**: [Murrplastik Vietnam](https://protools.com.vn/murrplastik/)
 - **Hanoi Office & Distribution Center**: Số 11/68/467 Lĩnh Nam, Phường Vĩnh Hưng, Quận Hoàng Mai, TP. Hà Nội (GPS: 20.982887, 105.881468)

@@ -84,7 +84,7 @@ def main() -> None:
     # 4. Murrplastik static hub entity & unified GA4 parity
     mp_html = read_text(PUBLIC / "murrplastik" / "index.html")
     assert '"@id": "https://protools.com.vn/#organization"' in mp_html, "murrplastik/index.html must share unified @id"
-    assert '"taxID": "0108392186"' in mp_html, "murrplastik/index.html missing taxID"
+    assert '"taxID": "1001183742"' in mp_html, "murrplastik/index.html missing taxID"
     assert 'hreflang=' not in mp_html, "murrplastik/index.html still has hreflang"
     for mp_page in (PUBLIC / "murrplastik").rglob("index.html"):
         mp_txt = read_text(mp_page)

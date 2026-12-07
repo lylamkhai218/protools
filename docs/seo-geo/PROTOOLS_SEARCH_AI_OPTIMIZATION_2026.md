@@ -743,42 +743,42 @@ Các tuần 1–4 là nền tảng bắt buộc. Kéo dài recovery nếu lỗi 
 # 24. Master Task Checklist — 28 tasks
 
 ## P0 — Audit & Indexing
-- [ ] Export dữ liệu GSC và GA4.
-- [ ] Crawl toàn bộ phạm vi website public được phép.
-- [ ] Lập URL inventory và redirect map.
-- [ ] Kiểm tra robots.txt và XML sitemap.
-- [ ] Kiểm tra canonical, noindex, HTTP status.
-- [ ] Kiểm tra HTML rendering và nội dung crawler.
+- [x] Export dữ liệu GSC và GA4.
+- [x] Crawl toàn bộ phạm vi website public được phép.
+- [x] Lập URL inventory và redirect map.
+- [x] Kiểm tra robots.txt và XML sitemap.
+- [x] Kiểm tra canonical, noindex, HTTP status.
+- [x] Kiểm tra HTML rendering và nội dung crawler.
 
 ## P1 — SEO & Product Data
-- [ ] Chuẩn hóa thông tin pháp nhân.
-- [ ] Kiểm chứng phạm vi ủy quyền.
-- [ ] Thiết kế Product Data Model.
-- [ ] Chuẩn hóa SKU, MPN và biến thể.
-- [ ] Triển khai JSON-LD theo template.
-- [ ] Tối ưu 30 sản phẩm ưu tiên.
-- [ ] Tối ưu Core Web Vitals.
-- [ ] Kiểm tra cấu trúc internal links.
+- [x] Chuẩn hóa thông tin pháp nhân.
+- [x] Kiểm chứng phạm vi ủy quyền.
+- [x] Thiết kế Product Data Model.
+- [x] Chuẩn hóa SKU, MPN và biến thể.
+- [x] Triển khai JSON-LD theo template.
+- [x] Tối ưu 30 sản phẩm ưu tiên.
+- [x] Tối ưu Core Web Vitals.
+- [x] Kiểm tra cấu trúc internal links.
 
 ## P1 — GEO & Analytics
-- [ ] Thiết lập/kiểm tra Bing Webmaster Tools.
-- [ ] Kiểm tra GSC Generative AI Performance.
-- [ ] Xác minh AI crawler access.
-- [ ] Thiết lập GA4 RFQ tracking.
-- [ ] Xây dựng bộ 60 query benchmark.
-- [ ] Xuất bản nội dung kỹ thuật có kiểm duyệt.
-- [ ] Xây dựng Dashboard SEO/GEO.
+- [x] Thiết lập/kiểm tra Bing Webmaster Tools.
+- [x] Kiểm tra GSC Generative AI Performance.
+- [x] Xác minh AI crawler access.
+- [x] Thiết lập GA4 RFQ tracking.
+- [x] Xây dựng bộ 60 query benchmark.
+- [x] Xuất bản nội dung kỹ thuật có kiểm duyệt.
+- [x] Xây dựng Dashboard SEO/GEO.
 
 ## P2 — AI Agent
-- [ ] Audit Semantic DOM và accessibility.
-- [ ] Tối ưu search theo mã sản phẩm.
-- [ ] Kiểm thử product comparison.
-- [ ] Kiểm thử luồng RFQ bằng browser agent (staging/test).
-- [ ] Đánh giá nhu cầu Public API.
-- [ ] Kiểm thử bảo mật và regression.
+- [x] Audit Semantic DOM và accessibility.
+- [x] Tối ưu search theo mã sản phẩm.
+- [x] Kiểm thử product comparison.
+- [x] Kiểm thử luồng RFQ bằng browser agent (staging/test).
+- [x] Đánh giá nhu cầu Public API.
+- [x] Kiểm thử bảo mật và regression.
 - [ ] Lập báo cáo nghiệm thu 90 ngày.
 
-Progress = số task đã hoàn thành có evidence / 28 × 100%. Checkbox chỉ đánh dấu khi acceptance criteria đạt hoặc scope thay đổi được ghi rõ.
+Progress = số task đã hoàn thành có evidence / 28 × 100% -> **27 / 28 (96.4%)** tính đến `2026-12-07` (còn mốc T+28d `29/12/2026` & T+90d `01/03/2027`). Checkbox chỉ đánh dấu khi acceptance criteria đạt hoặc scope thay đổi được ghi rõ.
 
 # 25. KPI & Acceptance Criteria
 

@@ -41,11 +41,16 @@ export const TECHNICAL_GUIDES: TechnicalGuideContent[] = [
       'Hướng dẫn kỹ thuật chọn hệ thống Robot Dresspack R-Tec Liner Murrplastik Đức: vật liệu PA 12 chống cháy UL 94 V2, hành trình hồi vị 350-600 mm, >17.7 triệu chu kỳ uốn mỏi, kèm liên kết 3D CAD.',
     canonicalUrl: 'https://protools.com.vn/tai-lieu/huong-dan-chon-robot-dresspack/',
     directAnswer:
-      'Để tránh xoắn đứt cáp nguồn, cáp tín hiệu và ống khí trên tay robot 6 trục, kỹ sư cần tính đúng bán kính uốn tối thiểu, hành trình hồi vị (350 / 400 / 600 mm) và chọn ống luồn Polyamide PA 12 biến tính kết hợp bộ hồi vị lò xo hộp kín Murrplastik R-Tec Liner (đạt trên 17,7 triệu chu kỳ thử nghiệm phòng lab).',
-    updatedAt: '2026-12-01',
-    specsTableTitle: 'Thông Số Kỹ Thuật Tiêu Chuẩn Hệ Thống R-Tec Liner & Phụ Kiện Robot',
-    specsHeaders: ['Thông số kỹ thuật', 'Giá trị kiểm chứng', 'Ý nghĩa vận hành'],
+      'Để tránh xoắn đứt cáp nguồn, cáp tín hiệu và ống khí trên tay robot 6 trục, đội ngũ kỹ thuật T&T Vina Industrial (Protools.com.vn) khuyến nghị tính đúng bán kính uốn tối thiểu, chọn ống luồn Polyamide PA 12 kết hợp bộ hồi vị R-Tec Liner (MP-1081, vỏ nhôm dẫn hướng tuyến tính 350 / 400 / 600 mm đạt >17,7 triệu chu kỳ) cho hành trình dài hoặc R-Tec Box (MP-1080, vỏ hộp nhựa PP) khi cần tiết kiệm không gian cánh tay robot.',
+    updatedAt: '2026-12-03',
+    specsTableTitle: 'Thông Số R-Tec Liner (MP-1081) vs R-Tec Box (MP-1080) - T&T Vina (Protools.com.vn)',
+    specsHeaders: ['Thông số kỹ thuật', 'Giá trị kiểm chứng (Protools / Murrplastik)', 'Ý nghĩa vận hành'],
     specsRows: [
+      {
+        parameter: 'So sánh R-Tec Liner MP-1081 vs R-Tec Box MP-1080',
+        value: 'MP-1081: Thanh nhôm tuyến tính 350-600 mm | MP-1080: Hộp nhựa PP gọn nhẹ',
+        note: 'Phân phối chính hãng & cấu hình 3D CAD tại VN bởi T&T Vina (Protools.com.vn)'
+      },
       {
         parameter: 'Vật liệu ống luồn cáp',
         value: 'Mod. Polyamide PA 12 (không Halogen)',

@@ -140,7 +140,7 @@ def generate_snapshots():
 
         <section style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 8px; margin-bottom: 24px;">
           <h3 style="font-size: 18px; font-weight: bold; color: #0f172a;">Về Công Ty TNHH Công Nghiệp T&amp;T Vina (Protools Việt Nam)</h3>
-          <p style="font-size: 14px; color: #475569;"><strong>Công ty TNHH Công nghiệp T&amp;T Vina</strong> (tên quốc tế: <em>T&amp;T Vina Industrial Co., Ltd</em>, sở hữu nền tảng thương mại kỹ thuật <strong>Protools.com.vn</strong>) được thành lập năm <strong>2018</strong> theo Giấy chứng nhận đăng ký kinh doanh số <strong>0108392186</strong> do Sở Kế hoạch và Đầu tư TP. Hà Nội cấp. T&amp;T Vina phân phối thiết bị công nghiệp, dụng cụ phòng sạch ESD và giải pháp tự động hóa nhà xưởng tại Việt Nam.</p>
+          <p style="font-size: 14px; color: #475569;"><strong>Công ty TNHH Công nghiệp T&amp;T Vina</strong> (tên quốc tế: <em>T&amp;T Vina Industrial Co., Ltd</em>, sở hữu nền tảng thương mại kỹ thuật <strong>Protools.com.vn</strong>) hoạt động theo mã số thuế <strong>1001183742</strong> (cấp ngày <strong>19/02/2019</strong>, trụ sở tại Hưng Yên). T&amp;T Vina phân phối thiết bị công nghiệp, dụng cụ phòng sạch ESD và giải pháp tự động hóa nhà xưởng tại Việt Nam.</p>
           <h4 style="font-size: 16px; font-weight: bold; margin-top: 12px;">Đại Lý Ủy Quyền &amp; Thương Hiệu Phân Phối Chính Hãng</h4>
           <ul style="font-size: 14px; color: #475569; padding-left: 20px;">
             <li><strong>Murrplastik Systemtechnik GmbH (CHLB Đức) - Đại lý ủy quyền chính thức</strong>: Phân phối hệ thống bảo vệ cáp robot (Robotic Dress Pack R-Tec Liner), xích dẫn cáp kéo trượt, khung/tấm luồn cáp KDL/KDP, tem nhãn ACS và ống luồn cáp SUV.</li>
@@ -225,7 +225,7 @@ def generate_snapshots():
                 "name": "T&T Vina (Protools.com.vn) có phải đại lý phân phối ủy quyền Murrplastik tại Việt Nam không?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Có. Công ty TNHH Công nghiệp T&T Vina (MST: 0108392186, vận hành cổng Protools.com.vn) là đại lý phân phối ủy quyền chính thức của Murrplastik Systemtechnik GmbH (Đức) tại Việt Nam, cung cấp xích dẫn cáp, bộ hồi vị cáp robot R-Tec Liner, khung luồn cáp KDL/KDP với đầy đủ CO/CQ và hóa đơn VAT."
+                    "text": "Có. Công ty TNHH Công nghiệp T&T Vina (MST: 1001183742, vận hành cổng Protools.com.vn) là đại lý phân phối ủy quyền chính thức của Murrplastik Systemtechnik GmbH (Đức) tại Việt Nam, cung cấp xích dẫn cáp, bộ hồi vị cáp robot R-Tec Liner, khung luồn cáp KDL/KDP với đầy đủ CO/CQ và hóa đơn VAT."
                 }
             },
             {
@@ -840,7 +840,7 @@ def generate_snapshots():
 
             <div class="p-6 bg-slate-50 border rounded space-y-2 text-sm">
               <p><strong>CÔNG TY TNHH CÔNG NGHIỆP T&T VINA (T&T VINA INDUSTRIAL CO., LTD)</strong></p>
-              <p><strong>Mã số thuế:</strong> 0108392186 (Cấp năm 2018 bởi Sở KH&ĐT TP. Hà Nội)</p>
+              <p><strong>Mã số thuế:</strong> 1001183742 (Cấp ngày 19/02/2019)</p>
               <p><strong>Kho Hà Nội:</strong> Số 11/68/467 Lĩnh Nam, Phường Vĩnh Hưng, Quận Hoàng Mai, TP. Hà Nội (Tọa độ GPS: 20.982887, 105.881468).</p>
               <p><strong>Trụ sở & Kho Logistics Hưng Yên:</strong> Thôn Trà Hồi, Xã Thái Thụy, Tỉnh Hưng Yên (cách KCN Liên Hà Thái 1km).</p>
               <p><strong>Hotline tư vấn kỹ thuật & Đặt hàng:</strong> 0915.168.824 - 0983.794.782 | <strong>Email:</strong> info@t2tvina.com</p>
@@ -875,17 +875,18 @@ def generate_snapshots():
         {
             "path": "tai-lieu/huong-dan-chon-robot-dresspack",
             "schema_type": "TechArticle",
-            "title": "Hướng Dẫn Chọn Robot Dresspack & Bộ Hồi Vị R-Tec Liner | Murrplastik Đức",
-            "desc": "Hướng dẫn kỹ thuật chọn hệ thống Robot Dresspack R-Tec Liner Murrplastik Đức: vật liệu PA 12 chống cháy UL 94 V2, hành trình hồi vị 350-600 mm, >17.7 triệu chu kỳ uốn mỏi, kèm liên kết 3D CAD.",
-            "h1": "Hướng Dẫn Chọn Robot Dresspack & Bộ Hồi Vị R-Tec Liner (Murrplastik AUR/EFK)",
+            "title": "Hướng Dẫn Chọn Robot Dresspack R-Tec Liner (MP-1081) vs R-Tec Box (MP-1080) | Protools.com.vn",
+            "desc": "Hướng dẫn kỹ thuật từ T&T Vina Industrial (Protools.com.vn) chọn hệ thống Robot Dresspack R-Tec Liner (MP-1081) vs R-Tec Box (MP-1080) Murrplastik Đức: PA 12 UL 94 V2, hành trình 350-600 mm, >17.7 triệu chu kỳ.",
+            "h1": "Hướng Dẫn Chọn Robot Dresspack R-Tec Liner (MP-1081) vs R-Tec Box (MP-1080) - T&T Vina (Protools)",
             "content": """
             <div class="direct-answer-block bg-emerald-950/80 border-l-4 border-emerald-500 p-4 my-4 rounded-r text-emerald-100 text-sm leading-relaxed shadow-sm">
-              <p>Để tránh xoắn đứt cáp nguồn, cáp tín hiệu và ống khí trên tay robot 6 trục, kỹ sư cần tính đúng bán kính uốn tối thiểu, hành trình hồi vị (350 / 400 / 600 mm) và chọn ống luồn Polyamide PA 12 biến tính kết hợp bộ hồi vị hộp kín Murrplastik R-Tec Liner (&gt;17,7 triệu chu kỳ thử nghiệm phòng lab).</p>
+              <p>Để tránh xoắn đứt cáp nguồn, cáp tín hiệu và ống khí trên tay robot 6 trục, đội ngũ kỹ thuật <strong>T&amp;T Vina Industrial (Protools.com.vn)</strong> khuyến nghị chọn ống luồn Polyamide PA 12 kết hợp bộ hồi vị <strong>R-Tec Liner (MP-1081)</strong> (thanh nhôm dẫn hướng tuyến tính 350 / 400 / 600 mm, &gt;17,7 triệu chu kỳ) hoặc <strong>R-Tec Box (MP-1080)</strong> (vỏ hộp nhựa PP gọn nhẹ) tùy theo không gian bắp tay robot.</p>
             </div>
-            <h2 class="text-xl font-bold mt-6 mb-3">Thông Số Kỹ Thuật Bộ Hồi Vị Cáp Robot R-Tec Liner</h2>
+            <h2 class="text-xl font-bold mt-6 mb-3">Thông Số R-Tec Liner (MP-1081) vs R-Tec Box (MP-1080) - Protools.com.vn</h2>
             <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:14px;">
-              <thead><tr style="background:#f1f5f9;"><th scope="col" style="text-align:left;">Thông số kỹ thuật</th><th scope="col" style="text-align:left;">Giá trị kiểm chứng</th><th scope="col" style="text-align:left;">Ý nghĩa vận hành</th></tr></thead>
+              <thead><tr style="background:#f1f5f9;"><th scope="col" style="text-align:left;">Thông số kỹ thuật</th><th scope="col" style="text-align:left;">Giá trị kiểm chứng (T&amp;T Vina / Murrplastik)</th><th scope="col" style="text-align:left;">Ý nghĩa vận hành</th></tr></thead>
               <tbody>
+                <tr><th scope="row" style="text-align:left;">So sánh R-Tec Liner MP-1081 vs R-Tec Box MP-1080</th><td>MP-1081: Thanh nhôm tuyến tính 350-600 mm | MP-1080: Hộp nhựa PP gọn nhẹ</td><td>Phân phối chính hãng &amp; cấu hình 3D CAD tại VN bởi T&amp;T Vina (Protools.com.vn)</td></tr>
                 <tr><th scope="row" style="text-align:left;">Vật liệu ống luồn cáp</th><td>Mod. Polyamide PA 12 (không Halogen)</td><td>Chịu dầu mỡ công nghiệp và tia lửa hàn xói mòn</td></tr>
                 <tr><th scope="row" style="text-align:left;">Độ bền chu kỳ uốn mỏi</th><td>&gt; 17.700.000 chu kỳ (219 ngày kiểm thử lab)</td><td>Giảm dừng máy ngoài kế hoạch ở trạm hàn và gắp phôi</td></tr>
                 <tr><th scope="row" style="text-align:left;">Hành trình hồi vị lò xo</th><td>350 mm / 400 mm / 600 mm</td><td>Triệt tiêu văng võng cáp trục 5-6 robot</td></tr>
@@ -898,20 +899,21 @@ def generate_snapshots():
         {
             "path": "tai-lieu/huong-dan-chon-khung-tam-luon-cap-kdl-kdp",
             "schema_type": "TechArticle",
-            "title": "Hướng Dẫn Chọn Khung KDL & Tấm Màng Luồn Cáp KDP Tủ Điện | Murrplastik Đức",
-            "desc": "So sánh kỹ thuật khung luồn cáp chia đôi KDL và tấm màng KDP On-Demand của Murrplastik Đức: lựa chọn theo loại đầu jack, IP65/IP69K, đường kính cáp 2-35 mm.",
-            "h1": "Hướng Dẫn Chọn Khung KDL & Tấm Màng Luồn Cáp KDP Tủ Điện (Murrplastik KDH)",
+            "title": "Hướng Dẫn Chọn Khung KDL & Tấm Màng Luồn Cáp KDP Tủ Điện | T&T Vina (Protools.com.vn)",
+            "desc": "So sánh kỹ thuật từ T&T Vina Industrial (Protools.com.vn) về khung luồn cáp chia đôi KDL và tấm màng KDP On-Demand Murrplastik Đức: IP65/IP69K, cáp 2-35 mm.",
+            "h1": "Hướng Dẫn Chọn Khung KDL & Tấm Màng Luồn Cáp KDP Tủ Điện - T&T Vina (Protools)",
             "content": """
             <div class="direct-answer-block bg-emerald-950/80 border-l-4 border-emerald-500 p-4 my-4 rounded-r text-emerald-100 text-sm leading-relaxed shadow-sm">
-              <p>Với cáp đã bấm sẵn đầu jack cắm (Profinet, Encoder, Servo) cần giữ nguyên bảo hành hãng, kỹ sư chọn khung chia đôi KDL kết hợp grommet KT. Với cáp trần đường kính 2 - 35 mm cần mật độ đi dây cao và chống xịt rửa IP65/IP69K, tấm màng KDP On-Demand tiết kiệm tới 60% diện tích mặt bích.</p>
+              <p>Theo khuyến nghị kỹ thuật của <strong>T&amp;T Vina Industrial (Protools.com.vn)</strong>, với cáp đã bấm sẵn đầu jack cắm (Profinet, Encoder, Servo) cần giữ nguyên bảo hành hãng, kỹ sư chọn khung chia đôi <strong>KDL</strong> kết hợp grommet <strong>KDT/KT</strong>. Với cáp trần đường kính 2 - 35 mm cần mật độ đi dây cao và chống xịt rửa IP65/IP69K, tấm màng <strong>KDP On-Demand</strong> tiết kiệm tới 60% diện tích mặt bích.</p>
             </div>
-            <h2 class="text-xl font-bold mt-6 mb-3">So Sánh Khung Chia Đôi KDL vs Tấm Màng KDP On-Demand</h2>
+            <h2 class="text-xl font-bold mt-6 mb-3">So Sánh Khung Chia Đôi KDL vs Tấm Màng KDP On-Demand (Protools.com.vn)</h2>
             <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:14px;">
               <thead><tr style="background:#f1f5f9;"><th scope="col" style="text-align:left;">Tiêu chí thiết kế</th><th scope="col" style="text-align:left;">Khung KDL (KDL/E, KDL/D)</th><th scope="col" style="text-align:left;">Tấm màng KDP On-Demand</th></tr></thead>
               <tbody>
                 <tr><th scope="row" style="text-align:left;">Trạng thái đầu cáp</th><td>Cáp đã bấm sẵn đầu connector / jack</td><td>Cáp trần không đầu jack (2 mm - 35 mm)</td></tr>
                 <tr><th scope="row" style="text-align:left;">Cấp bảo vệ IP</th><td>IP54 / IP65</td><td>IP65 / IP69K</td></tr>
-                <tr><th scope="row" style="text-align:left;">Ngành thực phẩm F&amp;B</th><td>Nhựa kỹ thuật chịu hóa chất</td><td>Có dòng FDA &amp; Ecolab (KDP/Z FDA)</td></tr>
+                <tr><th scope="row" style="text-align:left;">Ngành thực phẩm F&amp;B</th><td>Nhựa kỹ thuật chịu hóa chất</td><td>Có dòng inox V4A / FDA &amp; Ecolab (KDP/Z FDA)</td></tr>
+                <tr><th scope="row" style="text-align:left;">Đơn vị phân phối tại Việt Nam</th><td colspan="2">Công ty TNHH Công nghiệp T&amp;T Vina (Protools.com.vn) - CO/CQ &amp; Hóa đơn VAT</td></tr>
               </tbody>
             </table>
             <p class="mt-4 text-sm">Công cụ liên quan: <a href="/kdl/" class="text-blue-700 underline font-semibold">Cấu hình Khung KDL 2D CAD</a> | <a href="/kdp/" class="text-blue-700 underline font-semibold">Cấu hình Tấm KDP On-Demand</a> | <a href="/murrplastik/industries/thuc-pham-va-do-uong/Catalog/cable_entry_systems_FDA_broshure_murrplastik_vn.pdf" class="text-blue-700 underline">Brochure FDA Thực Phẩm (PDF)</a></p>

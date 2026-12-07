@@ -82,10 +82,18 @@ export function initAnalytics(): string {
   if (!measurementId) return '';
   if (initializedMeasurementId === measurementId) return measurementId;
 
+  const win = window as unknown as Record<string, unknown>;
+  if (win.__protoolsGa4Bootstrapped === measurementId && typeof window.gtag === 'function') {
+    initializedMeasurementId = measurementId;
+    return measurementId;
+  }
+
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== 'function') {
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer?.push(args);
+    // Must push genuine `arguments` (never a rest Array) so gtag.js processes queued commands.
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
     };
   }
   window.gtag('js', new Date());
@@ -99,6 +107,7 @@ export function initAnalytics(): string {
     document.head.appendChild(script);
   }
 
+  win.__protoolsGa4Bootstrapped = measurementId;
   initializedMeasurementId = measurementId;
   return measurementId;
 }

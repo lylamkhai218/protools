@@ -10,7 +10,7 @@ export const COMPANY_INFO = {
   brand: 'T&T VINA',
   websiteName: 'Protools.com.vn',
   slogan: 'Chuyên cung cấp các thiết bị công nghiệp, thiết bị phụ trợ cho các nhà máy lắp ráp & sản xuất linh kiện điện tử',
-  taxId: '0108392186',
+  taxId: '1001183742',
   headquarters: 'Thôn Trà Hồi - Xã Thái Thụy - Tỉnh Hưng Yên (cách khu công nghiệp Liên Hà Thái 1km)',
   headquartersFull: 'Thôn Trà Hồi - Xã Thái Thụy - Tỉnh Hưng Yên (cách khu công nghiệp Liên Hà Thái 1km)',
   vpgdAndWarehouse: 'Số 11/68/467 Lĩnh Nam, Phường Vĩnh Hưng, Quận Hoàng Mai, TP. Hà Nội',
@@ -6570,19 +6570,21 @@ export const PRODUCTS: Product[] = [
     "stockStatus": "In Stock",
     "stockLocation": "Kho Hà Nội & Hưng Yên",
     "price": "Liên hệ Báo giá",
-    "shortDesc": "Ứng dụng kỹ thuật tiêu biểu trong ngành sản xuất và lắp ráp ô tô công nghệ cao: Hệ thống thu hồi và dẫn hướng ống bảo vệ cáp đàn hồi cho Robot 6 trục, hoạt động bền bỉ trên dàn Robot hàn và lắp ráp tự động.",
+    "shortDesc": "R-Tec Liner (MP-1081) là bộ thu hồi ống dẫn cáp robot dạng thanh dẫn hướng nhôm tuyến tính (hành trình 350-600 mm, đạt >17,7 triệu chu kỳ), khác biệt với vỏ hộp nhựa PP của dòng R-Tec Box (MP-1080). Sản phẩm chính hãng Murrplastik Đức được phân phối và hỗ trợ bóc tách 3D CAD tại Việt Nam bởi T&T Vina Industrial (Protools.com.vn).",
     "highlights": [
       "Case Study thực tế: Đã lắp đặt và hoạt động ổn định trên dàn Robot hàn ABB tại xưởng Body Shop dây chuyền sản xuất ô tô.",
-      "Hệ thống lò xo đàn hồi thu hồi ống mượt mà, triệt tiêu ma sát và chống xoắn gập cáp khi Robot di chuyển đa trục tốc độ cao.",
-      "100% Chính hãng Murrplastik CHLB Đức, đầy đủ chứng từ hàng hóa và có bảo hành chính hãng."
+      "Khác biệt với R-Tec Box (MP-1080 vỏ hộp PP nhỏ gọn): R-Tec Liner (MP-1081) dùng thanh nhôm định hình chịu tải nặng và hành trình thu hồi dài 350/400/600 mm.",
+      "100% Chính hãng Murrplastik CHLB Đức do T&T Vina Industrial (Protools.com.vn) phân phối, đầy đủ CO/CQ và hóa đơn VAT."
     ],
     "specs": {
       "Hãng sản xuất": "Murrplastik (CHLB Đức)",
-      "Mã sản phẩm (ID)": "1081 (R-Tec Liner)",
+      "Nhà phân phối tại VN": "Công ty TNHH Công nghiệp T&T Vina (Protools.com.vn)",
+      "Mã sản phẩm (ID)": "1081 (R-Tec Liner MP-1081)",
+      "Cấu tạo & So sánh": "Thanh nhôm dẫn hướng tuyến tính 350-600 mm (so với R-Tec Box MP-1080 vỏ nhựa PP)",
       "Ứng dụng Robot": "Robot hàn ABB, KUKA, FANUC, YASKAWA 6 trục",
       "Dự án tiêu biểu": "Xưởng Hàn Thân Xe (Body Shop) - Dây Chuyền Ô Tô",
       "Chức năng": "Thu hồi & chống xoắn gập ống dẫn khí/điện",
-      "Độ bền uốn": "Hàng triệu chu kỳ chuyển động liên tục 24/7",
+      "Độ bền uốn": "> 17.755.473 chu kỳ (219 ngày kiểm thử lab)",
       "Xuất xứ": "CHLB Đức (Made in Germany)",
       "Tình trạng": "Sẵn hàng tại kho Hà Nội & Hưng Yên"
     },
@@ -6601,18 +6603,20 @@ export const PRODUCTS: Product[] = [
     "stockStatus": "In Stock",
     "stockLocation": "Kho Hà Nội & Hưng Yên",
     "price": "Liên hệ Báo giá",
-    "shortDesc": "R-Tec Box chính hãng phân phối bởi T&T Vina Industrial Co., Ltd, đáp ứng tiêu chuẩn nhà máy lắp ráp & SMT.",
+    "shortDesc": "R-Tec Box (MP-1080) là bộ hồi vị lò xo vỏ nhựa Polypropylene (PP) nhỏ gọn cho bắp tay robot (khác với R-Tec Liner MP-1081 vỏ thanh nhôm dẫn hướng hành trình dài). Phân phối chính hãng bởi T&T Vina Industrial (Protools.com.vn), đáp ứng tiêu chuẩn nhà máy lắp ráp & SMT.",
     "highlights": [
-      "100% Chính hãng, có đầy đủ chứng từ hàng hóa",
-      "Độ bền cao, hoạt động ổn định trong dây chuyền sản xuất công nghiệp 24/7",
-      "Hỗ trợ kỹ thuật lắp đặt và giao hàng nhanh tại các KCN trên toàn quốc"
+      "100% Chính hãng Murrplastik Đức do T&T Vina (Protools.com.vn) cung cấp, đầy đủ CO/CQ và VAT",
+      "Vỏ nhựa PP nhẹ giảm tải cổ tay robot, khác biệt rõ với khung nhôm trượt tuyến tính của R-Tec Liner MP-1081",
+      "Hỗ trợ kỹ thuật cấu hình 3D CAD và giao hàng nhanh tại các KCN trên toàn quốc"
     ],
     "specs": {
-      "Hãng sản xuất": "Murrplastik",
-      "Mã sản phẩm (ID)": "1080",
+      "Hãng sản xuất": "Murrplastik (CHLB Đức)",
+      "Nhà phân phối tại VN": "Công ty TNHH Công nghiệp T&T Vina (Protools.com.vn)",
+      "Mã sản phẩm (ID)": "1080 (R-Tec Box MP-1080)",
+      "Vật liệu & So sánh": "Vỏ hộp nhựa PP nhỏ gọn (so với R-Tec Liner MP-1081 thanh nhôm tuyến tính)",
       "Chuyên mục": "FHS components (Các thành phần FHS)",
       "Xuất xứ": "Đức (Germany)",
-      "Tình trạng": "Sẵn hàng tại kho"
+      "Tình trạng": "Sẵn hàng tại kho Hà Nội & Hưng Yên"
     },
     "tags": ""
   },

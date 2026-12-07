@@ -13,7 +13,7 @@ import {
 const company: RfqExportCompany = {
   name: 'T&T "Vina"',
   fullNameEn: 'T&T VINA INDUSTRIAL CO., LTD',
-  taxId: '0108392186',
+  taxId: '1001183742',
   address: 'Trà Hồi, Hưng Yên',
   hotline: '0915.168.824',
   email: 'info@t2tvina.com',
@@ -71,7 +71,7 @@ assert.equal(createDraftRfqReference(new Date(2026, 10, 27), 'abc123'), 'RFQ-DRA
 const csv = createRfqCsv(company, document);
 assert.ok(csv.startsWith('\uFEFF'), 'CSV includes UTF-8 BOM for Excel compatibility');
 assert.ok(csv.includes('RFQ-20261127-A1B2C3'), 'CSV includes the RFQ reference');
-assert.ok(csv.includes('0108392186') && csv.includes('0915.168.824'), 'CSV includes official T&T Vina tax and hotline details');
+assert.ok(csv.includes('1001183742') && csv.includes('0915.168.824'), 'CSV includes official T&T Vina tax and hotline details');
 assert.ok(csv.includes('"T&T ""Vina"""'), 'CSV doubles embedded quotes');
 assert.ok(csv.includes("'=HYPERLINK("), 'CSV neutralizes formula-leading SKU values');
 assert.ok(csv.includes('Mũi vít ""T5""') && csv.includes(',"3","Chiếc"'), 'CSV includes SKU line data, quantity, and unit');

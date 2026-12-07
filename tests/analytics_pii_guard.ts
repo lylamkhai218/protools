@@ -1,8 +1,32 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { getConfiguredGa4Id, sanitizeAnalyticsParams, trackGenerateLead } from '../src/utils/analytics';
+import { getConfiguredGa4Id, initAnalytics, sanitizeAnalyticsParams, trackGenerateLead } from '../src/utils/analytics';
 
 assert.equal(getConfiguredGa4Id(), 'G-8WD0RV4Y1S', 'default unified GA4 Measurement ID must be G-8WD0RV4Y1S');
+
+// 0. Verify initAnalytics pushes genuine `Arguments` (not plain Array) so gtag.js processes SPA hits
+const mockDataLayer: unknown[] = [];
+const mockHeadAppended: Array<{ id?: string; src?: string; async?: boolean }> = [];
+(globalThis as unknown as Record<string, unknown>).window = {
+  location: { hostname: 'protools.com.vn' },
+  dataLayer: mockDataLayer,
+};
+(globalThis as unknown as Record<string, unknown>).document = {
+  getElementById: () => null,
+  createElement: () => ({}),
+  head: { appendChild: (el: { id?: string; src?: string; async?: boolean }) => mockHeadAppended.push(el) },
+};
+assert.equal(initAnalytics(), 'G-8WD0RV4Y1S', 'initAnalytics must initialize on non-localhost domain');
+assert.ok(mockDataLayer.length >= 2, 'initAnalytics must enqueue js and config commands');
+assert.equal(
+  Object.prototype.toString.call(mockDataLayer[0]),
+  '[object Arguments]',
+  'gtag must push Arguments object rather than plain Array so gtag.js executes SPA hits'
+);
+assert.equal(Array.isArray(mockDataLayer[0]), false, 'dataLayer entry must not be a plain Array');
+assert.equal(mockHeadAppended[0]?.id, 'protools-ga4-script');
+delete (globalThis as unknown as Record<string, unknown>).window;
+delete (globalThis as unknown as Record<string, unknown>).document;
 
 // 1. PII keys and values must be stripped cleanly
 const sanitized = sanitizeAnalyticsParams({

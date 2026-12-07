@@ -249,7 +249,7 @@ export default function SEOHead({
             'image': `${BASE_URL}/logos/TTV_LOGO_Color_Master.png`,
             'telephone': '+84-915-168-824',
             'email': 'info@t2tvina.com',
-            'taxID': '0108392186',
+            'taxID': '1001183742',
             'priceRange': '$$',
             'address': {
               '@type': 'PostalAddress',

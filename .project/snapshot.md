@@ -690,3 +690,54 @@
   - [GEO_BENCHMARK.csv](file:///d:/T&TVina/protools/docs/seo-geo/audit/GEO_BENCHMARK.csv): hoàn tất chạy mẫu T+0 `10/60` truy vấn trên Google Search Grounding (5 cụm: `Brand Mention Rate = 50.0%`, `Citation Rate = 50.0%`, `Brand Accuracy Rate = 100.0%`; `Bing Copilot` / `ChatGPT Search` / `Perplexity` = `N/A` chờ chạy thực tế; `50` truy vấn còn lại giữ trạng thái `PENDING_MULTI_PLATFORM_RUN` không bịa).
   - [TRACEABILITY_MATRIX.csv](file:///d:/T&TVina/protools/docs/seo-geo/audit/TRACEABILITY_MATRIX.csv) & [TASK021_ACCEPTANCE_AND_RECONCILIATION_REPORT.md](file:///d:/T&TVina/protools/docs/seo-geo/audit/TASK021_ACCEPTANCE_AND_RECONCILIATION_REPORT.md): đồng bộ trạng thái nghiệm thu T+0 cho `FR-SEO-01..03`, `FR-GEO-01..03`, `FR-AGT-01`, `FR-ANA-01`, `NFR-SEO-01` và thiết lập quy trình đối soát `GA4 generate_lead` vs `MariaDB contact_list` (qua phpMyAdmin) vs `Sales CRM` tại mốc T+28d (`2026-12-29`) và T+90d (`2027-03-01`).
 - **SCHEDULED NEXT:** Cron `task-410` kiểm tra Bing WMT lúc `10:00 AM` `2026-12-02`; tái kiểm tra đủ 60 truy vấn GEO & đối soát lead kỳ 28 ngày vào `2026-12-29`.
+
+## Update 2026-12-02 08:38 - T+24h Post-Release Check (Bing WMT, GA4, GSC) & Schedules
+
+- **VERIFIED LIVE (`2026-12-02`, Browser `e82d3fd8`):**
+  - **GA4 (`G-8WD0RV4Y1S`, Property `566318252`, Stream `16451752611`):** Xác nhận đang nhận lưu lượng thật (`"Đang nhận lưu lượng truy cập trong 48 giờ qua"`): ngày `01/12` ghi nhận `19` sự kiện (`8 page_view`, `5 user_engagement`, `3 scroll`, `2 session_start`, `1 first_visit`, `0 generate_lead`).
+  - **Bing Webmaster Tools:** `sitemap.xml` (`151` URLs `Success`, crawl `12/1/2026`), nhưng Search Performance & AI Performance BETA (`0` citations) & Site Explorer (`No data`) vẫn trong **48h xử lý ban đầu đến `03/12/2026`**; IndexNow chưa cấu hình.
+  - **Google Search Console:** Sitemap (`151` URLs đọc `30/11/2026`), Page Indexing (`70` indexed / `347` not indexed, `27/11/26`), Product Snippets (`Đạt`, `30/11/26`) chưa re-crawl lại bản `152` URL mới.
+- **GEO BENCHMARK (`20 / 60` Google Search Grounding):** Nâng từ `10` lên `20/60` (`Brand & Distributor` `Q01..Q10` đạt **10/10 = 100%** Mention & Citation `protools.com.vn`; tổng `n=20` đạt `55.0%` Mention/Citation, `100.0%` Accuracy). Phát hiện `masothue.com` hiển thị MST `1001183742` khác `0108392186` tại `GEO-Q02` (cần user kiểm chứng).
+- **DAEMON SCHEDULES ACTIVE:** Đã tạo 3 cron daemon thay cho lịch cũ sau restart: `task-980` (`2026-12-03 10:00` - Bing sau 48h), `task-960` (`2026-12-29 10:00` - T+28d đối soát & 60 truy vấn đa nền tảng), `task-961` (`2027-03-01 10:00` - T+90d tổng kết).
+- **UPDATED AUDIT FILES:** [GSC_BASELINE.csv](file:///d:/T&TVina/protools/docs/seo-geo/audit/GSC_BASELINE.csv), [GEO_BENCHMARK.csv](file:///d:/T&TVina/protools/docs/seo-geo/audit/GEO_BENCHMARK.csv), [TASK021_ACCEPTANCE_AND_RECONCILIATION_REPORT.md](file:///d:/T&TVina/protools/docs/seo-geo/audit/TASK021_ACCEPTANCE_AND_RECONCILIATION_REPORT.md).
+
+## Update 2026-12-02 08:48 - Full 60/60 Google Search Grounding GEO Baseline Complete
+
+- **COMPLETED (`60 / 60` trong [GEO_BENCHMARK.csv](file:///d:/T&TVina/protools/docs/seo-geo/audit/GEO_BENCHMARK.csv)):** Đã chạy hết toàn bộ 60 truy vấn chuẩn qua Google Search Grounding (`0` dòng `PENDING_BASELINE`, kiểm tra `60/60` dòng đủ `17` cột).
+  - **Brand Mention Rate (`n=60`):** **20.0%** (`12/60`: `Q01..Q11`, `Q37`).
+  - **Citation Rate `protools.com.vn` (`n=60`):** **25.0%** (`15/60`: `Q01..Q11`, `Q19`, `Q36`, `Q37`, `Q48`).
+  - **Brand Accuracy Rate (`n=12`):** **100.0%** (`12/12`); **Product Accuracy Rate (`n=60`):** **100.0%** (`60/60`).
+  - **Theo từng cụm:** `Brand & Distributor` `10/10` (100% Mention & Cited), `Product Model & MPN` `1/15` Mention / `2/15` Cited (`Q11`, `Q19`), `Technical Problem` `0/10`, `Product Comparison` `1/10` Mention / `2/10` Cited (`Q36`, `Q37`), `Industrial Solutions` `0/10` Mention / `1/10` Cited (`Q48`), `Procurement` `0/5`.
+- **UPDATED REPORT:** [TASK021_ACCEPTANCE_AND_RECONCILIATION_REPORT.md](file:///d:/T&TVina/protools/docs/seo-geo/audit/TASK021_ACCEPTANCE_AND_RECONCILIATION_REPORT.md) mục `2` đã đồng bộ đủ 6 cụm `n=60` & top đối thủ (`murrplastik.com` `12x`, `le-technology.vn` `5x`, `rs-online.com` `5x`, `hios.com` `4x`, `iwisu.vn` `4x`, `helu.com` `4x`, `wisman-techniek.nl` `4x`).
+
+## Update 2026-12-03 16:32 - Bing WMT 48h Check & GA4 task-assistant Safe Execution
+
+- **BING WMT 48H FOLLOW-UP (`3a60b529`):** Banner 48h đã hết, nhưng `Search Performance` (`0` clicks / `0` impressions), `AI Performance BETA` (`0` citations), `Site Explorer` (`No data`) vẫn chưa có dữ liệu sau import; `sitemap.xml` vẫn giữ `151` URL (crawl `12/1/2026`), `IndexNow` chưa cấu hình.
+- **GA4 `task-assistant` (`566318252` / `G-8WD0RV4Y1S`):** Giảm nhiệm vụ còn lại từ **`9/13` -> `7/13`** (`Cải thiện báo cáo` hoàn thành `2/2`):
+  - Đổi `Dữ liệu sự kiện` từ **`2 tháng` -> `14 tháng`** (giữ đủ cho T+90d `01/03/2027`).
+  - Tạo đối tượng B2B `0 PII` **`B2B High Intent - RFQ & Murrplastik`** (`30` ngày) & cảnh báo **`Bất thường trong số người dùng hằng ngày`** (ID `1`).
+  - Xác nhận `Search Console` đã liên kết (`01/12/2026`) và `4` Key Events (`generate_lead`, `qualify_lead`, `close_convert_lead`, `purchase`) đang bật; giữ nguyên không bật `Google Signals` / `Google Ads` (chờ xác nhận) và `User-ID` / `UPD` / `Measurement Protocol` (`0 PII` guard).
+- **UPDATED AUDIT FILES:** [GSC_BASELINE.csv](file:///d:/T&TVina/protools/docs/seo-geo/audit/GSC_BASELINE.csv), [TASK021_ACCEPTANCE_AND_RECONCILIATION_REPORT.md](file:///d:/T&TVina/protools/docs/seo-geo/audit/TASK021_ACCEPTANCE_AND_RECONCILIATION_REPORT.md).
+
+## Update 2026-12-03 16:38 - IndexNow Deployed (HTTP 202) & Bing/GSC Sitemaps Resubmitted
+
+- **INDEXNOW LIVE (`a268a0eed434ad7b5ddadf242ed22f12`):** Tạo [a268a0eed434ad7b5ddadf242ed22f12.txt](file:///d:/T&TVina/protools/public/a268a0eed434ad7b5ddadf242ed22f12.txt), upload FTPS lên `/public_html/`, xác thực `HTTP 200 OK` và gửi đủ **`152` URL** qua `POST https://api.indexnow.org/indexnow` -> **`HTTP 202 Accepted`**.
+- **SITEMAPS RESUBMITTED (`3a60b529`):**
+  - **Bing WMT:** `Re-submit` `sitemap.xml` ngày `12/3/2026` -> trạng thái **`Processing`**; trang `/webmasters/indexnow` giữ onboarding cho đến khi thống kê bất đồng bộ cập nhật.
+  - **GSC:** Nộp lại `sitemap.xml` (`Đã gửi: 3 thg 12, 2026`, `Thành công`); kiểm tra `/tai-lieu/` ghi nhận bản crawl cũ `29/10/2026` từng giữ canonical về `/` trước `TASK-019`. Bấm `Yêu cầu lập chỉ mục` gặp **CAPTCHA/bot-check** nên dừng ngay theo quy tắc bảo mật (chưa gửi được 4 URL thủ công).
+
+## Update 2026-12-03 17:09 - GSC 4/4 Complete, MST Standardized (1001183742), Brand Mentions Live
+
+- **GSC USER VERIFICATION COMPLETE:** User hoàn tất `reCAPTCHA` và gửi xong cả 4/4 URL ưu tiên (`/tai-lieu/`, `/murrplastik/`, `/murrplastik/he-thong-dan-cap-kdh/`, `/murrplastik/xich-dan-cap-efk/`).
+- **LEGAL MST STANDARDIZED (`0108392186` -> `1001183742`):** Xác nhận trên `masothue.com` & `dulieuphapluat.vn` (`T&T Vina`, cấp `19/02/2019`, Hưng Yên) -> đồng bộ trên `index.html`, `SEOHead.tsx`, `src/data.ts`, `generate_static_snapshots.py`, `murrplastik/index.html`, `ai-manifest.json`, `llms.txt`, `llms-full.txt`, `rfq_export.ts`, `verify_seo_geo_snapshots.py` (`0` vết `0108392186` trong `dist/`).
+- **BRAND MENTION OPTIMIZED (`Q19`, `Q36`, `Q48`):** Gắn `T&T Vina (Protools.com.vn)` + so sánh `MP-1081 vs MP-1080` trong `src/data.ts`, `technicalGuides.ts`, `generate_static_snapshots.py`, `llms-full.txt`, trang F&B V4A, trang test `17.7M` chu kỳ và `i18n.js` (`VI`/`EN`).
+- **DEPLOYED & VERIFIED LIVE:** Backup `backups/task-021-brand-mst-20261203/`, upload FTPS an toàn, `pnpm build` + `rfq_export.ts` + `verify_seo_geo_snapshots.py` PASS, kiểm tra 11 URL live PASS, ping IndexNow refresh **`HTTP 200`**, [verify_task021_live_security_and_seo.py](file:///d:/T&TVina/protools/tests/verify_task021_live_security_and_seo.py) **PASS 100%** (`152/152` `200 OK`, `122` SP / `179` MPN / `0` giá).
+
+## Update 2026-12-07 14:14 - Weekly GSC/GA4/Bing Audit & GA4 SPA `arguments` Critical Fix
+
+- **LIVE WEEKLY STATS (`2026-12-07`, Browser `ec93ffe9`):**
+  - **GSC (`29/11 - 05/12`):** `13` clicks / `266` impressions (`4.9%` CTR, pos `6.8`); GenAI `2` clicks / `86` impressions (`2.3%` CTR). **Indexed pages tăng gấp đôi: `70` -> `143` (`+104%`), `273` not indexed**, Sitemap `152` URL `Thành công` (`05/12`).
+  - **Bing WMT (Approved):** Site Explorer hiển thị **`402` Indexed** (`1` error, `13` warnings, `32` excluded); Sitemap `152` URL `Success` (`12/3`); Search Perf `26` imp / `0` clicks (`ống keo 70cc` pos `9.0`); IndexNow Insights hoạt động (`12` submitted -> `5` crawled/`5-6` indexed), đã ping lại đủ `152` URL `HTTP 200`.
+  - **GA4 (`30/11 - 06/12`):** Phát hiện SPA tracking gap (`1` user / `8` views chỉ ở `/murrplastik/*`, `0` Organic Search dù GSC có `13` clicks).
+- **FIXED & VERIFIED LIVE (`07/12/2026`):** Sửa `src/utils/analytics.ts` (`function gtag(){ dataLayer.push(arguments); }` thay cho `...args` Array), thêm bootstrap vào `index.html`, thêm regression check trong [analytics_pii_guard.ts](file:///d:/T&TVina/protools/tests/analytics_pii_guard.ts), deploy `163` file FTPS, và xác nhận trình duyệt live bắn **`POST g/collect?tid=G-8WD0RV4Y1S&en=page_view -> HTTP 204`** trên `/` và `/san-pham/may-bom-keo-sp-982-ttpc-0298/` (`0` lỗi CSP/JS).
+- **CHECKLIST SYNCED:** [PROTOOLS_SEARCH_AI_OPTIMIZATION_2026.md](file:///d:/T&TVina/protools/docs/seo-geo/PROTOOLS_SEARCH_AI_OPTIMIZATION_2026.md) cập nhật **`27 / 28` (`96.4%`)**, còn mốc nghiệm thu `T+28d`/`T+90d`. [GSC_BASELINE.csv](file:///d:/T&TVina/protools/docs/seo-geo/audit/GSC_BASELINE.csv) và [TASK021_ACCEPTANCE_AND_RECONCILIATION_REPORT.md](file:///d:/T&TVina/protools/docs/seo-geo/audit/TASK021_ACCEPTANCE_AND_RECONCILIATION_REPORT.md) đã ghi nối tiếp.
