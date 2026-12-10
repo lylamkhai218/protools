@@ -141,7 +141,9 @@ export default function TechnicalGuide({ slug, onNavigate, onSelectProduct }: Te
         {relatedProducts.length > 0 && (
           <section className="space-y-4">
             <h2 className="font-display text-lg font-bold text-slate-900 uppercase">
-              Dòng Sản Phẩm Murrplastik Liên Quan
+              {guide.groupCode === 'SMT' || guide.groupCode === 'QC'
+                ? 'Thiết Bị Công Nghiệp Liên Quan'
+                : 'Dòng Sản Phẩm Murrplastik Liên Quan'}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {relatedProducts.map(prod => (

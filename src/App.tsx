@@ -93,6 +93,8 @@ function resolveTabFromPath(pathname: string): string {
   if (cleanPath === '/tai-lieu/huong-dan-chon-khung-tam-luon-cap-kdl-kdp') return 'guide-kdl-kdp';
   if (cleanPath === '/tai-lieu/huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt') return 'guide-smt-mro';
   if (cleanPath === '/tai-lieu/tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw') return 'guide-pa12-kdt';
+  if (cleanPath === '/tai-lieu/huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc') return 'guide-qc-hios-zcut';
+  if (cleanPath === '/tai-lieu/giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur') return 'guide-robotics-cnc';
   if (cleanPath.startsWith('/san-pham/')) return 'product-detail';
   return 'home';
 }
@@ -137,6 +139,16 @@ const STATIC_ROUTE_SEO: Record<string, { title: string; description: string; can
     title: 'Tiêu Chuẩn Ống Luồn Cáp PA12 / Inox V4A, Khớp Nối KFW/D, Kẹp UHE & Grommet KDT | Protools',
     description: 'So sánh ống Polyamide PA12 không Halogen vs inox V4A (1.4404) FDA/EHEDG, khớp nối KFW/D xoay 360, kẹp 1 mảnh UHE P09-P48, giá đỡ FHS-UHE và grommet tách đôi KDT/ZE+ 3-31 mm.',
     canonicalUrl: 'https://protools.com.vn/tai-lieu/tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw/'
+  },
+  'guide-qc-hios-zcut': {
+    title: 'Hướng Dẫn Chọn Máy Đo Lực Siết HIOS HP-10, Cắt Băng Dính Zcut-9/RT-3700 & Bộ Kiểm Tra QC | Protools',
+    description: 'Quy trình kiểm tra lực siết tô vít HIOS CL-3000/CL-4000 với HP-10, chọn máy cắt băng dính tự động Zcut-9, RT-3700, M1000S, nhiệt kế Hakko FG101 / Quick 191AD và kính hiển vi SM-3TPZ-144-HD2.',
+    canonicalUrl: 'https://protools.com.vn/tai-lieu/huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc/'
+  },
+  'guide-robotics-cnc': {
+    title: 'Giải Pháp Dresspack Robot Hàn ABB IRB 6700/7600, Fanuc R-2000iC, KUKA, Cobot UR & CNC | Protools',
+    description: 'Bảo vệ bó cáp 6 trục ABB, Fanuc, KUKA, Yaskawa, Cobot Universal Robots (UR5e, UR10e, UR20) và máy CNC bằng R-Tec Liner PA12, FHS-UHE kèm cấu hình 2D/3D CAD & hóa đơn VAT.',
+    canonicalUrl: 'https://protools.com.vn/tai-lieu/giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur/'
   },
   'cart': {
     title: 'Giỏ Báo Giá B2B Hỏa Tốc | T&T VINA Industrial',
@@ -287,6 +299,10 @@ export default function App() {
         targetPath = '/tai-lieu/huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt/';
       } else if (tab === 'guide-pa12-kdt') {
         targetPath = '/tai-lieu/tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw/';
+      } else if (tab === 'guide-qc-hios-zcut') {
+        targetPath = '/tai-lieu/huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc/';
+      } else if (tab === 'guide-robotics-cnc') {
+        targetPath = '/tai-lieu/giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur/';
       } else if (tab === 'cart') {
         targetPath = '/gio-bao-gia/';
       } else if (tab === 'robot-dresspack') {
@@ -566,7 +582,7 @@ export default function App() {
               />
             )}
 
-            {(currentTab === 'guide-robot-dresspack' || currentTab === 'guide-kdl-kdp' || currentTab === 'guide-smt-mro' || currentTab === 'guide-pa12-kdt') && (
+            {(currentTab === 'guide-robot-dresspack' || currentTab === 'guide-kdl-kdp' || currentTab === 'guide-smt-mro' || currentTab === 'guide-pa12-kdt' || currentTab === 'guide-qc-hios-zcut' || currentTab === 'guide-robotics-cnc') && (
               <TechnicalGuide
                 slug={
                   currentTab === 'guide-robot-dresspack'
@@ -575,7 +591,11 @@ export default function App() {
                       ? 'huong-dan-chon-khung-tam-luon-cap-kdl-kdp'
                       : currentTab === 'guide-smt-mro'
                         ? 'huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt'
-                        : 'tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw'
+                        : currentTab === 'guide-pa12-kdt'
+                          ? 'tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw'
+                          : currentTab === 'guide-qc-hios-zcut'
+                            ? 'huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc'
+                            : 'giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur'
                 }
                 onNavigate={handleNavigate}
                 onSelectProduct={handleSelectProduct}

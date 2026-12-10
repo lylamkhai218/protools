@@ -747,7 +747,7 @@ def generate_snapshots():
             "content": """
             <!-- DIRECT ANSWER BLOCK (40-60 WORDS FOR AI CITATION) -->
             <div class="direct-answer-block bg-emerald-950/80 border-l-4 border-emerald-500 p-4 my-4 rounded-r text-emerald-100 text-sm leading-relaxed shadow-sm">
-              <p>Trung tâm tài liệu Protools cung cấp tài liệu kỹ thuật chính thống từ Murrplastik Systemtechnik GmbH (Đức): 7 bộ bản vẽ 2D/3D CAD robot (ABB, Fanuc, Yaskawa, UR), báo cáo thử nghiệm R-Tec Liner (&gt;17.7 triệu chu kỳ), chứng nhận ISO 9001:2015, brochure chuẩn FDA và 4 hướng dẫn chọn mã thiết bị công nghiệp.</p>
+              <p>Trung tâm tài liệu Protools cung cấp tài liệu kỹ thuật chính thống từ Murrplastik Systemtechnik GmbH (Đức): 7 bộ bản vẽ 2D/3D CAD robot (ABB, Fanuc, Yaskawa, UR), báo cáo thử nghiệm R-Tec Liner (&gt;17.7 triệu chu kỳ), chứng nhận ISO 9001:2015, brochure chuẩn FDA và 6 hướng dẫn chọn mã thiết bị công nghiệp.</p>
             </div>
             <h2 class="text-xl font-bold mt-6 mb-3">Hướng Dẫn Kỹ Thuật Chọn Cấu Hình (Engineering Guides)</h2>
             <ul class="list-disc pl-5 space-y-2 text-sm">
@@ -755,6 +755,8 @@ def generate_snapshots():
               <li><a href="/tai-lieu/huong-dan-chon-khung-tam-luon-cap-kdl-kdp/" class="text-blue-700 underline font-semibold">TC-02: Hướng Dẫn Chọn Khung KDL &amp; Tấm Màng Luồn Cáp KDP Tủ Điện (Murrplastik KDH)</a></li>
               <li><a href="/tai-lieu/huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt/" class="text-blue-700 underline font-semibold">TC-03: Hướng Dẫn Chọn Trạm Hàn ESD, Bơm Keo, Tô Vít Lực &amp; Vật Tư MRO SMT (T&amp;T Vina)</a></li>
               <li><a href="/tai-lieu/tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw/" class="text-blue-700 underline font-semibold">TC-04: Tiêu Chuẩn Ống Luồn Cáp PA12 / Inox V4A, Khớp Nối KFW/D, Kẹp UHE &amp; Grommet KDT</a></li>
+              <li><a href="/tai-lieu/huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc/" class="text-blue-700 underline font-semibold">TC-05: Hướng Dẫn Chọn Máy Đo Lực Siết HIOS HP-10, Cắt Băng Dính Zcut-9/RT-3700 &amp; Bộ Kiểm Tra QC</a></li>
+              <li><a href="/tai-lieu/giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur/" class="text-blue-700 underline font-semibold">TC-06: Giải Pháp Dresspack Robot Hàn ABB IRB 6700/7600, Fanuc R-2000iC, KUKA, Cobot UR &amp; CNC</a></li>
             </ul>
             <h2 class="text-xl font-bold mt-6 mb-3">Tài Liệu CAD PDF &amp; Chứng Nhận Xác Thực (Murrplastik Systemtechnik GmbH)</h2>
             <ul class="list-disc pl-5 space-y-2 text-sm">
@@ -968,6 +970,52 @@ def generate_snapshots():
               </tbody>
             </table>
             <p class="mt-4 text-sm">Công cụ liên quan: <a href="/kdl/" class="text-blue-700 underline font-semibold">Cấu hình Khung KDL 2D CAD</a> | <a href="/murrplastik/industries/thuc-pham-va-do-uong/" class="text-blue-700 underline">Giải pháp F&amp;B Inox V4A</a> | <a href="/danh-muc/murrplastik/" class="text-blue-700 underline">Danh mục Murrplastik</a></p>
+            """
+        },
+        {
+            "path": "tai-lieu/huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc",
+            "schema_type": "TechArticle",
+            "title": "Hướng Dẫn Chọn Máy Đo Lực Siết HIOS HP-10, Cắt Băng Dính Zcut-9/RT-3700 & Bộ Kiểm Tra QC | Protools",
+            "desc": "Quy trình kiểm tra lực siết tô vít HIOS CL-3000/CL-4000 với HP-10, chọn máy cắt băng dính tự động Zcut-9, RT-3700, M1000S, nhiệt kế Hakko FG101 / Quick 191AD và kính hiển vi SM-3TPZ-144-HD2.",
+            "h1": "Hướng Dẫn Chọn Máy Đo Lực Siết HIOS HP-10, Cắt Băng Dính Zcut-9/RT-3700 & Bộ Kiểm Tra QC Điện Tử",
+            "content": """
+            <div class="direct-answer-block bg-emerald-950/80 border-l-4 border-emerald-500 p-4 my-4 rounded-r text-emerald-100 text-sm leading-relaxed shadow-sm">
+              <p>Để kiểm soát lực siết tô vít điện HIOS CL-3000 / CL-4000 hằng ngày trên dây chuyền lắp ráp điện tử, kỹ sư QC chọn <strong>máy đo lực kỹ thuật số HIOS HP-10 (TTPC-0314)</strong> kết hợp bộ nguồn <strong>CLT-50 (TTPC-0422)</strong>; kết hợp nhiệt kế đầu mũi hàn <strong>Hakko FG101 / Quick 191AD</strong>, kính hiển vi <strong>SM-3TPZ-144-HD2</strong>, kính lúp <strong>PEAK 10X/15X No.1982</strong> và máy cắt băng dính tự động <strong>Zcut-9 / RT-3700 / M1000S</strong> từ kho T&amp;T Vina (Protools.com.vn, MST 1001183742).</p>
+            </div>
+            <h2 class="text-xl font-bold mt-6 mb-3">Danh Mục Thiết Bị QC, Đo Lực Siết &amp; Cắt Băng Dính (Protools.com.vn)</h2>
+            <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:14px;">
+              <thead><tr style="background:#f1f5f9;"><th scope="col" style="text-align:left;">Dòng thiết bị &amp; SKU</th><th scope="col" style="text-align:left;">Thông số / Xuất xứ</th><th scope="col" style="text-align:left;">Ứng dụng &amp; Cung ứng T&amp;T Vina</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" style="text-align:left;">HIOS HP-10 (TTPC-0314) &amp; HIOS CL-3000/4000</th><td>Chính hãng HIOS Nhật Bản | Bộ nguồn CLT-50</td><td>Kiểm tra &amp; hiệu chuẩn lực siết đầu ca cho dây chuyền điện tử QC (tư vấn HP-100 theo yêu cầu)</td></tr>
+                <tr><th scope="row" style="text-align:left;">Zcut 9 (PVN1956), RT-3700 (PVN5066) &amp; M1000S</th><td>Hãng Zcut Automation + tách tem AL-505LR/FTR-118C</td><td>Cắt băng dính &amp; tách tem nhãn tự động cho KCN Hà Nội, Bắc Ninh, Hưng Yên, Hải Phòng</td></tr>
+                <tr><th scope="row" style="text-align:left;">Hakko FG101 (TTPC-0308), Quick 191AD &amp; Hakko 498</th><td>Hakko / Quick chính hãng</td><td>Đo kiểm nhiệt đầu mũi hàn &amp; kiểm tra chống tĩnh điện ESD hằng ngày</td></tr>
+                <tr><th scope="row" style="text-align:left;">SM-3TPZ-144-HD2 &amp; PEAK Lupe 10X/15X No.1982</th><td>Thấu kính Achromatic | Trường nhìn Φ20 mm / Φ32 mm</td><td>Soi kiểm tra mối hàn PCB, vi mạch SMT &amp; bề mặt linh kiện chính xác</td></tr>
+              </tbody>
+            </table>
+            <p class="mt-4 text-sm">Công cụ liên quan: <a href="/danh-muc/thiet-bi-kiem-tra/" class="text-blue-700 underline font-semibold">Danh mục Thiết bị kiểm tra QC</a> | <a href="/danh-muc/may-cat-bang-dinh-tu-dong/" class="text-blue-700 underline">Máy cắt băng dính Zcut</a> | <a href="/gio-bao-gia/" class="text-blue-700 underline">Giỏ Báo Giá B2B</a></p>
+            """
+        },
+        {
+            "path": "tai-lieu/giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur",
+            "schema_type": "TechArticle",
+            "title": "Giải Pháp Dresspack Robot Hàn ABB IRB 6700/7600, Fanuc R-2000iC, KUKA, Cobot UR & CNC | Protools",
+            "desc": "Bảo vệ bó cáp 6 trục ABB, Fanuc, KUKA, Yaskawa, Cobot Universal Robots (UR5e, UR10e, UR20) và máy CNC bằng R-Tec Liner PA12, FHS-UHE kèm cấu hình 2D/3D CAD & hóa đơn VAT.",
+            "h1": "Giải Pháp Dresspack Robot Hàn ABB IRB 6700/7600, Fanuc R-2000iC, KUKA KR QUANTEC, Cobot UR & CNC",
+            "content": """
+            <div class="direct-answer-block bg-emerald-950/80 border-l-4 border-emerald-500 p-4 my-4 rounded-r text-emerald-100 text-sm leading-relaxed shadow-sm">
+              <p>Tại <strong>T&amp;T Vina Industrial (Protools.com.vn, MST 1001183742)</strong>, kỹ sư bảo vệ cáp robot hàn <strong>ABB IRB 6700/7600</strong>, <strong>Fanuc R-2000iC/M-710iC</strong>, <strong>KUKA KR QUANTEC</strong>, <strong>Yaskawa GP50</strong>, <strong>Cobot Universal Robots (UR5e/UR10e/UR20)</strong> và máy gia công <strong>CNC</strong> bằng bộ hồi vị <strong>R-Tec Liner (MP-1081, &gt;17,75 triệu chu kỳ)</strong>, ống <strong>PA 12 không Halogen UL 94 V2</strong> và giá đỡ <strong>FHS-UHE / FHS-C / kẹp SHS</strong>, cấu hình trực tiếp qua 3D CAD &amp; xuất VAT đầy đủ.</p>
+            </div>
+            <h2 class="text-xl font-bold mt-6 mb-3">Giải Pháp Robot 6 Trục, Cobot UR, CNC &amp; Công Cụ CAD (Protools.com.vn)</h2>
+            <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:14px;">
+              <thead><tr style="background:#f1f5f9;"><th scope="col" style="text-align:left;">Nền tảng Robot / Máy</th><th scope="col" style="text-align:left;">Cấu hình Murrplastik Đức</th><th scope="col" style="text-align:left;">Tài liệu CAD &amp; Chứng từ</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" style="text-align:left;">ABB IRB 6700 / IRB 7600</th><td>R-Tec Liner (MP-1081) + Ống EWX-PAE (PA 12) + Đế FHS-C</td><td>Sẵn CAD PDF abb_irb6700_cad.pdf; chịu tia lửa hàn &amp; &gt;17,7M chu kỳ</td></tr>
+                <tr><th scope="row" style="text-align:left;">Fanuc R-2000iC / M-710iC &amp; KUKA KR QUANTEC</th><td>R-Tec Liner 350/400/600 mm hoặc R-Tec Box (MP-1080)</td><td>Sẵn CAD fanuc_m710ic_cad.pdf &amp; yaskawa_gp50_*; chống xoắn trục 3-6</td></tr>
+                <tr><th scope="row" style="text-align:left;">Cobot Universal Robots UR3e..UR20</th><td>Robotics kit UR (MP-1077) + Giá đỡ FHS-UHE (MP-1076)</td><td>Sẵn CAD ur_ur20_cad.pdf; lắp gọn nhẹ cho cánh tay cobot</td></tr>
+                <tr><th scope="row" style="text-align:left;">Máy gia công CNC &amp; Cấu hình 2D/3D</th><td>Xích EFK (Evochain) + Kẹp SHS (MP-1079) + Khung KDL (/kdl/)</td><td>Cấu hình 3D Dresspack (/robot-dresspack/) &amp; xuất CO/CQ + VAT từ T&amp;T Vina</td></tr>
+              </tbody>
+            </table>
+            <p class="mt-4 text-sm">Công cụ liên quan: <a href="/robot-dresspack/" class="text-blue-700 underline font-semibold">Cấu hình Robot Dresspack 3D CAD</a> | <a href="/kdl/" class="text-blue-700 underline">Cấu hình Khung KDL 2D CAD</a> | <a href="/murrplastik/industries/san-xuat-o-to/" class="text-blue-700 underline">Ứng dụng Robot Ô Tô Body Shop</a></p>
             """
         }
     ]

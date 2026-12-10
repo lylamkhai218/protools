@@ -47,9 +47,9 @@ for (const doc of TECHNICAL_DOCUMENTS) {
   assert.ok(fs.existsSync(diskPath), `Verified PDF file does not exist on disk: ${diskPath}`);
 }
 
-// 3. Verify Technical Guides TC-01 & TC-02 references
+// 3. Verify Technical Guides TC-01..TC-06 references
 const skuSet = new Set(PRODUCTS.map(p => p.sku));
-assert.equal(TECHNICAL_GUIDES.length, 2, 'Expected 2 priority technical guides (TC-01, TC-02)');
+assert.equal(TECHNICAL_GUIDES.length, 6, 'Expected 6 priority technical guides (TC-01..TC-06)');
 for (const guide of TECHNICAL_GUIDES) {
   assert.ok(guide.relatedSkus.length >= 2, `Guide ${guide.code} must link >= 2 related SKUs`);
   for (const sku of guide.relatedSkus) {
@@ -62,5 +62,5 @@ for (const guide of TECHNICAL_GUIDES) {
 }
 
 console.log(
-  `task019_taxonomy_links_guard PASS: 44/44 Murrplastik normalized across 5 groups (${JSON.stringify(groupCounts)}), 12/12 real PDFs verified on disk, 2/2 Tech Guides verified.`
+  `task019_taxonomy_links_guard PASS: 44/44 Murrplastik normalized across 5 groups (${JSON.stringify(groupCounts)}), 12/12 real PDFs verified on disk, ${TECHNICAL_GUIDES.length}/${TECHNICAL_GUIDES.length} Tech Guides verified.`
 );

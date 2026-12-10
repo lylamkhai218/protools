@@ -146,6 +146,8 @@ export default function DocumentCenter({ onNavigate }: DocumentCenterProps) {
                       'huong-dan-chon-khung-tam-luon-cap-kdl-kdp': 'guide-kdl-kdp',
                       'huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt': 'guide-smt-mro',
                       'tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw': 'guide-pa12-kdt',
+                      'huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc': 'guide-qc-hios-zcut',
+                      'giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur': 'guide-robotics-cnc',
                     };
                     onNavigate(tabBySlug[guide.slug] || 'guide-robot-dresspack');
                   }}
