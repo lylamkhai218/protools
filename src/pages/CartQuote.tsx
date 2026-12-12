@@ -23,7 +23,8 @@ import { getSafeBrand, cleanProductName } from '../utils/brandNormalizer';
 import { createDraftRfqReference, createRfqCsv, createRfqPrintableHtml, createRfqXlsx, formatRfqVariantSpecifications, RfqExportDocument } from '../utils/rfqExport';
 import { openRfqPrintDocument, triggerRfqDownload } from '../utils/rfqBrowserActions';
 import { parseSuccessfulRfqSubmission } from '../utils/rfqSubmissionResponse';
-import { trackBeginRfq, trackGenerateLead } from '../utils/analytics';
+import { isValidVietnamPhone, normalizeVietnamPhone } from '../utils/phoneValidation';
+import { trackBeginRfq, trackContactClick, trackGenerateLead } from '../utils/analytics';
 
 interface CartQuoteProps {
   cartItems: CartItem[];
@@ -195,7 +196,7 @@ export default function CartQuote({
 
     const cleanCompany = companyName.trim();
     const cleanContact = contactName.trim();
-    const cleanPhone = phone.replace(/\s+/g, '');
+    const cleanPhone = normalizeVietnamPhone(phone);
     const cleanEmail = email.trim();
 
     if (!cleanCompany || !cleanPhone || !cleanContact) {
@@ -203,9 +204,8 @@ export default function CartQuote({
       return;
     }
 
-    const phoneRegex = /^(0|84)(3|5|7|8|9)([0-9]{8})$/;
-    if (!phoneRegex.test(cleanPhone)) {
-      setErrorMessage('Số điện thoại không hợp lệ. Vui lòng nhập số di động 10 chữ số (VD: 0982xxxxxx).');
+    if (!isValidVietnamPhone(cleanPhone)) {
+      setErrorMessage('Số điện thoại không hợp lệ. Vui lòng nhập số di động 10 số (VD: 0915.168.824) hoặc số máy bàn doanh nghiệp 11 số (VD: 024.xxxx.xxxx).');
       return;
     }
 
@@ -271,7 +271,8 @@ export default function CartQuote({
 
     try {
       if (!res.ok) {
-        throw new Error(`Máy chủ phản hồi mã lỗi: ${res.status}`);
+        const errPayload = await res.json().catch(() => null) as { message?: string } | null;
+        throw new Error(errPayload?.message || `Máy chủ phản hồi mã lỗi: ${res.status}`);
       }
 
       let responseBody: unknown;
@@ -534,7 +535,7 @@ export default function CartQuote({
               <span className="text-[10px] uppercase font-bold text-slate-400">Nạp mẫu nhanh:</span>
               <button
                 type="button"
-                onClick={() => handleProcessBOM("HK-936, 5\nHIOS-1002, 3\nCM-1003, 1")}
+                onClick={() => handleProcessBOM("TTPC-0320, 5\nPVN5224, 3\nTTPC-0299, 1")}
                 className="px-2.5 py-1 rounded-xs bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-medium border border-slate-200 transition-colors cursor-pointer"
               >
                 + Dây Chuyền Hàn &amp; Bắt Vít
@@ -548,10 +549,10 @@ export default function CartQuote({
               </button>
               <button
                 type="button"
-                onClick={() => handleProcessBOM("ESD-1065, 4\nHP-1037, 2\nMIC-1045, 2")}
+                onClick={() => handleProcessBOM("PVN1561, 4\nTTPC-0314, 2\nPVN1956, 2")}
                 className="px-2.5 py-1 rounded-xs bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-medium border border-slate-200 transition-colors cursor-pointer"
               >
-                + Phòng Sạch &amp; Đo Lường ESD
+                + Phòng Sạch ESD &amp; Kiểm Tra QC
               </button>
             </div>
 
@@ -560,7 +561,7 @@ export default function CartQuote({
                 rows={4}
                 value={bomInput}
                 onChange={(e) => setBomInput(e.target.value)}
-                placeholder={"Ví dụ:\nHK-936, 5\nHIOS-1002, 3\nMP-1076, 10\nZCUT-1033, 1"}
+                placeholder={"Ví dụ:\nTTPC-0320, 5\nPVN5224, 3\nMP-1076, 10\nPVN1956, 1"}
                 className="w-full p-3 rounded-xs border border-slate-300 font-mono text-xs text-slate-900 focus:outline-none focus:border-[#00478D] bg-slate-50/50"
               />
 
@@ -593,22 +594,53 @@ export default function CartQuote({
           </div>
         )}
         {cartItems.length === 0 ? (
-          <div className="bg-white rounded-sm border border-slate-200 p-16 text-center space-y-4 max-w-lg mx-auto shadow-2xs">
+          <div className="bg-white rounded-sm border border-slate-200 p-8 sm:p-14 text-center space-y-5 max-w-2xl mx-auto shadow-2xs">
             <div className="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
               <ShoppingCart className="w-8 h-8" />
             </div>
             <h3 className="font-display text-xl font-bold text-slate-900 uppercase">
               {t('cart_rfq.empty')}
             </h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Quý khách vui lòng chọn các thiết bị công nghiệp từ danh mục để tạo danh sách yêu cầu báo giá dự án nhanh.
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-lg mx-auto">
+              Quý khách có thể dán trực tiếp danh sách mã vật tư / Part Number (Murrplastik, Hakko, Quick, Hios...) bằng Công Cụ Nhập BOM hoặc gửi yêu cầu qua Zalo / Hotline để nhận báo giá B2B trong 15-30 phút.
             </p>
-            <button
-              onClick={() => onNavigate('home')}
-              className="px-6 py-2.5 rounded-xs bg-[#00478D] text-white text-xs font-bold uppercase tracking-wider font-display hover:bg-[#003B75] transition-colors"
-            >
-              Khám Phá Danh Mục Thiết Bị
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => setShowBomDrawer(true)}
+                className="min-h-11 px-6 py-2.5 rounded-xs bg-[#00478D] hover:bg-[#003B75] text-white text-xs font-bold uppercase tracking-wider font-display transition-colors flex items-center gap-2 cursor-pointer shadow-sm"
+              >
+                <ListPlus className="w-4 h-4 text-amber-300" />
+                <span>Mở Công Cụ Nhập Nhanh BOM (Excel)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('home')}
+                className="min-h-11 px-6 py-2.5 rounded-xs bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold uppercase tracking-wider font-display border border-slate-300 transition-colors cursor-pointer"
+              >
+                Khám Phá Danh Mục Thiết Bị
+              </button>
+            </div>
+            <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-center gap-3 text-xs">
+              <a
+                href={`https://zalo.me/${COMPANY_INFO.hotlineRaw}`}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackContactClick('zalo', 'cart_empty_zalo')}
+                className="min-h-11 px-4 py-2 rounded-xs bg-[#0068FF] hover:bg-[#0055D4] text-white font-bold flex items-center gap-2 transition-colors"
+              >
+                <span className="w-4 h-4 rounded-full bg-white text-[#0068FF] font-black text-[10px] flex items-center justify-center">Z</span>
+                <span>Gửi BOM Qua Zalo ({COMPANY_INFO.hotline})</span>
+              </a>
+              <a
+                href={`tel:${COMPANY_INFO.hotlineRaw}`}
+                onClick={() => trackContactClick('phone', 'cart_empty_hotline')}
+                className="min-h-11 px-4 py-2 rounded-xs bg-slate-900 hover:bg-slate-800 text-white font-bold flex items-center gap-2 transition-colors"
+              >
+                <PhoneCall className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Gọi Báo Giá: {COMPANY_INFO.hotline}</span>
+              </a>
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">

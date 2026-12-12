@@ -714,6 +714,7 @@ export default function ProductDetail({
                         <div className="flex items-center gap-1">
                           <a
                             href={`tel:${assignedRep.rawPhone}`}
+                            onClick={() => trackContactClick('phone', 'product_detail_call')}
                             className="flex-1 h-10 px-3 rounded-xs bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-[11px] uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer truncate"
                           >
                             <PhoneCall className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -721,7 +722,10 @@ export default function ProductDetail({
                           </a>
                           <button
                             type="button"
-                            onClick={(e) => handleCopy(assignedRep.rawPhone, 'pd_rep_phone', e)}
+                            onClick={(e) => {
+                              trackContactClick('phone', 'product_detail_copy_phone');
+                              handleCopy(assignedRep.rawPhone, 'pd_rep_phone', e);
+                            }}
                             title={`Sao chép số ${assignedRep.name}`}
                             className="h-10 px-2.5 rounded-xs bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors flex items-center justify-center cursor-pointer shrink-0"
                           >
@@ -735,6 +739,7 @@ export default function ProductDetail({
                             href={assignedRep.zaloUrl}
                             target="_blank"
                             rel="noreferrer"
+                            onClick={() => trackContactClick('zalo', 'product_detail_zalo_rep')}
                             className="flex-1 h-10 px-3 rounded-xs bg-[#0068FF] hover:bg-[#0055D4] text-white font-display font-bold text-[11px] uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer truncate shadow-2xs"
                           >
                             <span className="w-4 h-4 rounded-full bg-white text-[#0068FF] font-black text-[9px] flex items-center justify-center shrink-0">Z</span>
@@ -742,7 +747,10 @@ export default function ProductDetail({
                           </a>
                           <button
                             type="button"
-                            onClick={(e) => handleCopy(assignedRep.rawPhone, 'pd_rep_zalo', e)}
+                            onClick={(e) => {
+                              trackContactClick('zalo', 'product_detail_copy_zalo');
+                              handleCopy(assignedRep.rawPhone, 'pd_rep_zalo', e);
+                            }}
                             title={`Sao chép số Zalo ${assignedRep.name}`}
                             className="h-10 px-2.5 rounded-xs bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors flex items-center justify-center cursor-pointer shrink-0"
                           >

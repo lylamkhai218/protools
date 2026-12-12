@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data';
 import { useTranslation } from '../i18n/LanguageContext';
+import { trackContactClick } from '../utils/analytics';
 
 interface FooterProps {
   onNavigate: (tab: string, filter?: string) => void;
@@ -220,12 +221,19 @@ export default function Footer({ onNavigate }: FooterProps) {
                   {/* Hotline */}
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="font-semibold text-slate-200">{t('footer.hotline_label')}</span>
-                    <a href={`tel:${COMPANY_INFO.hotlineRaw}`} className="text-emerald-300 font-bold hover:underline font-mono">
+                    <a
+                      href={`tel:${COMPANY_INFO.hotlineRaw}`}
+                      onClick={() => trackContactClick('phone', 'footer_hotline')}
+                      className="text-emerald-300 font-bold hover:underline font-mono"
+                    >
                       {COMPANY_INFO.hotline}
                     </a>
                     <button
                       type="button"
-                      onClick={(e) => handleCopy(COMPANY_INFO.hotlineRaw, 'foot_hotline', e)}
+                      onClick={(e) => {
+                        trackContactClick('phone', 'footer_copy_hotline');
+                        handleCopy(COMPANY_INFO.hotlineRaw, 'foot_hotline', e);
+                      }}
                       title="Sao chép Hotline"
                       className="p-1 rounded-xs hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
                     >
@@ -239,12 +247,21 @@ export default function Footer({ onNavigate }: FooterProps) {
                     {COMPANY_INFO.salesTeam.map((rep, idx) => (
                       <React.Fragment key={rep.rawPhone}>
                         {idx > 0 && <span className="text-slate-500">•</span>}
-                        <a href={rep.zaloUrl} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
+                        <a
+                          href={rep.zaloUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={() => trackContactClick('zalo', 'footer_sales_zalo')}
+                          className="text-sky-300 hover:underline"
+                        >
                           {rep.name} ({rep.phone})
                         </a>
                         <button
                           type="button"
-                          onClick={(e) => handleCopy(rep.rawPhone, `foot_${rep.rawPhone}`, e)}
+                          onClick={(e) => {
+                            trackContactClick('zalo', 'footer_copy_sales');
+                            handleCopy(rep.rawPhone, `foot_${rep.rawPhone}`, e);
+                          }}
                           title={`Sao chép số ${rep.name}`}
                           className="p-1 rounded-xs hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
                         >
@@ -260,12 +277,19 @@ export default function Footer({ onNavigate }: FooterProps) {
                     {COMPANY_INFO.techTeam.map((tech, idx) => (
                       <React.Fragment key={tech.rawPhone}>
                         {idx > 0 && <span className="text-slate-500">•</span>}
-                        <a href={`tel:${tech.rawPhone}`} className="text-sky-300 hover:underline">
+                        <a
+                          href={`tel:${tech.rawPhone}`}
+                          onClick={() => trackContactClick('phone', 'footer_tech_call')}
+                          className="text-sky-300 hover:underline"
+                        >
                           {tech.name} ({tech.phone})
                         </a>
                         <button
                           type="button"
-                          onClick={(e) => handleCopy(tech.rawPhone, `foot_${tech.rawPhone}`, e)}
+                          onClick={(e) => {
+                            trackContactClick('phone', 'footer_copy_tech');
+                            handleCopy(tech.rawPhone, `foot_${tech.rawPhone}`, e);
+                          }}
                           title={`Sao chép số ${tech.name}`}
                           className="p-1 rounded-xs hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
                         >
@@ -278,24 +302,42 @@ export default function Footer({ onNavigate }: FooterProps) {
                   {/* Kinh Doanh Murrplastik */}
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="font-semibold text-slate-200">{t('footer.murr_sales_label')}</span>
-                    <a href={COMPANY_INFO.murrSalesTeam[0].zaloUrl} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
+                    <a
+                      href={COMPANY_INFO.murrSalesTeam[0].zaloUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => trackContactClick('zalo', 'footer_murr_zalo')}
+                      className="text-sky-300 hover:underline"
+                    >
                       {COMPANY_INFO.murrSalesTeam[0].name} ({COMPANY_INFO.murrSalesTeam[0].phone})
                     </a>
                     <button
                       type="button"
-                      onClick={(e) => handleCopy(COMPANY_INFO.murrSalesTeam[0].rawPhone, 'foot_binh', e)}
+                      onClick={(e) => {
+                        trackContactClick('zalo', 'footer_copy_murr');
+                        handleCopy(COMPANY_INFO.murrSalesTeam[0].rawPhone, 'foot_binh', e);
+                      }}
                       title="Sao chép số Mr. Bình"
                       className="p-1 rounded-xs hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
                     >
                       {copiedKey === 'foot_binh' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                     </button>
                     <span className="text-slate-500">•</span>
-                    <a href={COMPANY_INFO.murrSalesTeam[1].zaloUrl} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">
+                    <a
+                      href={COMPANY_INFO.murrSalesTeam[1].zaloUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => trackContactClick('zalo', 'footer_murr_zalo')}
+                      className="text-sky-300 hover:underline"
+                    >
                       {COMPANY_INFO.murrSalesTeam[1].name} ({COMPANY_INFO.murrSalesTeam[1].phone})
                     </a>
                     <button
                       type="button"
-                      onClick={(e) => handleCopy(COMPANY_INFO.murrSalesTeam[1].rawPhone, 'foot_khai', e)}
+                      onClick={(e) => {
+                        trackContactClick('zalo', 'footer_copy_murr');
+                        handleCopy(COMPANY_INFO.murrSalesTeam[1].rawPhone, 'foot_khai', e);
+                      }}
                       title="Sao chép số Mr. Khải"
                       className="p-1 rounded-xs hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
                     >
@@ -306,12 +348,19 @@ export default function Footer({ onNavigate }: FooterProps) {
                   {/* Phòng Dự Án */}
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="font-semibold text-amber-300">{t('footer.project_dept_label')}</span>
-                    <a href={`tel:${COMPANY_INFO.projectDept.rawPhone}`} className="text-amber-200 hover:underline font-mono font-bold">
+                    <a
+                      href={`tel:${COMPANY_INFO.projectDept.rawPhone}`}
+                      onClick={() => trackContactClick('phone', 'footer_project_call')}
+                      className="text-amber-200 hover:underline font-mono font-bold"
+                    >
                       {COMPANY_INFO.projectDept.phone} ({COMPANY_INFO.projectDept.name})
                     </a>
                     <button
                       type="button"
-                      onClick={(e) => handleCopy(COMPANY_INFO.projectDept.rawPhone, 'foot_project_thanh', e)}
+                      onClick={(e) => {
+                        trackContactClick('phone', 'footer_copy_project');
+                        handleCopy(COMPANY_INFO.projectDept.rawPhone, 'foot_project_thanh', e);
+                      }}
                       title="Sao chép số Phòng Dự Án"
                       className="p-1 rounded-xs hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
                     >
@@ -322,12 +371,19 @@ export default function Footer({ onNavigate }: FooterProps) {
                   {/* Email */}
                   <div className="flex items-center gap-1.5 pt-0.5">
                     <span className="font-semibold text-slate-200">{t('footer.email_label')}</span>
-                    <a href={`mailto:${COMPANY_INFO.email}`} className="text-sky-300 hover:underline font-mono">
+                    <a
+                      href={`mailto:${COMPANY_INFO.email}`}
+                      onClick={() => trackContactClick('email', 'footer_email')}
+                      className="text-sky-300 hover:underline font-mono"
+                    >
                       {COMPANY_INFO.email}
                     </a>
                     <button
                       type="button"
-                      onClick={(e) => handleCopy(COMPANY_INFO.email, 'foot_email', e)}
+                      onClick={(e) => {
+                        trackContactClick('email', 'footer_copy_email');
+                        handleCopy(COMPANY_INFO.email, 'foot_email', e);
+                      }}
                       title="Sao chép Email"
                       className="p-1 rounded-xs hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
                     >

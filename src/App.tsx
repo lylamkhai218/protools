@@ -161,8 +161,8 @@ const STATIC_ROUTE_SEO: Record<string, { title: string; description: string; can
     canonicalUrl: 'https://protools.com.vn/san-pham/'
   },
   'path:/lien-he': {
-    title: 'Liên Hệ Protools (T&T Vina) | Hotline 0915.168.824 - Báo Giá B2B 15 Phút',
-    description: 'Liên hệ báo giá B2B trong 15 phút: Hotline 0915.168.824, Email info@t2tvina.com. Kho sẵn hàng tại Hà Nội (467 Lĩnh Nam) và Hưng Yên (KCN Liên Hà Thái).',
+    title: 'Liên Hệ T&T Vina (Protools) | Báo Giá B2B 15P • MST 1001183742',
+    description: 'Liên hệ báo giá B2B 15 phút: Hotline/Zalo 0915.168.824, Email info@t2tvina.com. Đầy đủ VAT & chứng từ, kho sẵn hàng Hà Nội (467 Lĩnh Nam) & Hưng Yên (KCN Liên Hà Thái).',
     canonicalUrl: 'https://protools.com.vn/lien-he/'
   }
 };
@@ -215,7 +215,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    trackPageView(currentPath || '/');
+    const normalizedPath = currentPath === '/' ? '/' : (currentPath.endsWith('/') ? currentPath : `${currentPath}/`);
+    trackPageView(normalizedPath);
   }, [currentPath]);
 
   useEffect(() => {

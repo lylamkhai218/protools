@@ -833,8 +833,8 @@ def generate_snapshots():
         },
         {
             "path": "lien-he",
-            "title": "Liên Hệ Protools (T&T Vina) | Hotline 0915.168.824 - Báo Giá B2B 15 Phút",
-            "desc": "Liên hệ báo giá B2B trong 15 phút: Hotline 0915.168.824, Email info@t2tvina.com. Kho sẵn hàng tại Hà Nội (467 Lĩnh Nam) và Hưng Yên (KCN Liên Hà Thái).",
+            "title": "Liên Hệ T&T Vina (Protools) | Báo Giá B2B 15P • MST 1001183742",
+            "desc": "Liên hệ báo giá B2B 15 phút: Hotline/Zalo 0915.168.824, Email info@t2tvina.com. Đầy đủ VAT & chứng từ, kho sẵn hàng Hà Nội (467 Lĩnh Nam) & Hưng Yên (KCN Liên Hà Thái).",
             "h1": "Liên Hệ CÔNG TY TNHH CÔNG NGHIỆP T&T VINA",
             "content": """
             <!-- DIRECT ANSWER BLOCK (40-60 WORDS FOR AI CITATION) -->

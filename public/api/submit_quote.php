@@ -126,10 +126,27 @@ if (!empty($data['hp_fax'])) {
     exit;
 }
 
+function normalize_vn_phone($raw) {
+    $stripped = preg_replace('/[\s().-]+/', '', trim((string)$raw));
+    if ($stripped === '') {
+        return '';
+    }
+    if (strpos($stripped, '+84') === 0) {
+        return '0' . substr($stripped, 3);
+    }
+    if (strpos($stripped, '0084') === 0) {
+        return '0' . substr($stripped, 4);
+    }
+    if (strpos($stripped, '84') === 0 && preg_match('/^(?:2\d{9}|[35789]\d{8})$/', substr($stripped, 2))) {
+        return '0' . substr($stripped, 2);
+    }
+    return $stripped;
+}
+
 // 6. Sanitize & Validate Form Data
 $company_name = htmlspecialchars(strip_tags(trim((string)(get_field($data, 'companyName') ?: get_field($data, 'company_name')))), ENT_QUOTES, 'UTF-8');
 $contact_name = htmlspecialchars(strip_tags(trim((string)(get_field($data, 'contactName') ?: (get_field($data, 'contact_name') ?: (get_field($data, 'fullname') ?: get_field($data, 'company_name')))))), ENT_QUOTES, 'UTF-8');
-$phone        = preg_replace('/[^0-9+]/', '', trim((string)get_field($data, 'phone')));
+$phone        = normalize_vn_phone(get_field($data, 'phone'));
 $raw_email    = trim((string)get_field($data, 'email'));
 // PHP 8.2+ clean regex and RFC validation email sanitization
 $clean_email  = preg_replace('/[^\w.@+-]/', '', $raw_email);
@@ -150,9 +167,9 @@ if (empty($company_name) || empty($contact_name) || empty($phone)) {
     exit;
 }
 
-if (!preg_match('/^(0|84)(3|5|7|8|9)[0-9]{8}$/', $phone)) {
+if (!preg_match('/^(?:0(?:3|5|7|8|9)[0-9]{8}|02[0-9]{9})$/', $phone)) {
     http_response_code(422);
-    echo json_encode(array('success' => false, 'message' => 'Số điện thoại không hợp lệ (cần 10 chữ số di động).'));
+    echo json_encode(array('success' => false, 'message' => 'Số điện thoại không hợp lệ (cần 10 số di động hoặc 11 số máy bàn 02x).'));
     exit;
 }
 
