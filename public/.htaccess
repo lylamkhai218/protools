@@ -60,6 +60,10 @@ Options -Indexes
     Header set Cache-Control "max-age=7200, public, must-revalidate"
   </FilesMatch>
 
+  <FilesMatch "^(ard|ai-manifest)\.json$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+
   # HTML Files - Revalidate with server (enables bfcache by omitting no-store)
   <FilesMatch "\.(html|htm)$">
     Header set Cache-Control "no-cache, must-revalidate"

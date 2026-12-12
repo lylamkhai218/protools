@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agenticresourcediscovery.org/schema/v1/ard.json",
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Protools (T&T Vina Industrial) - B2B Industrial & Automation Distributor",
+    "identifier": "protools.com.vn"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:protools.com.vn:agent-skills:llms-summary",
+      "displayName": "Protools T&T Vina LLM Summary",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://protools.com.vn/llms.txt",
+      "description": "Tổng quan danh mục thiết bị công nghiệp B2B của T&T Vina Industrial (MST 1001183742): đại lý ủy quyền Murrplastik Systemtechnik GmbH (Đức), thiết bị SMT/ESD Hakko, Quick, Hios, Zcut, cấu hình 2D/3D CAD và báo giá 15-30 phút.",
+      "representativeQueries": [
+        "T&T Vina Protools authorized Murrplastik distributor Vietnam",
+        "Mua thiết bị hàn Quick Hakko, máy bắt vít Hios, xích dẫn cáp Murrplastik Đức có VAT"
+      ]
+    },
+    {
+      "identifier": "urn:air:protools.com.vn:agent-skills:llms-full",
+      "displayName": "Protools T&T Vina Full Technical Knowledge Base",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://protools.com.vn/llms-full.txt",
+      "description": "Cơ sở tri thức kỹ thuật đầy đủ gồm 122 dòng sản phẩm, 179 mã MPN Murrplastik xác thực, 6 tài liệu hướng dẫn kỹ thuật (Robot Dresspack R-Tec Liner, KDL/KDP, PA12/V4A, SMT/ESD, QC HIOS/Zcut) và đầu mối báo giá kho Hà Nội & Hưng Yên.",
+      "representativeQueries": [
+        "Murrplastik R-Tec Liner PA12 KDL KDP MPN specifications Vietnam",
+        "Thông số kỹ thuật máy bơm keo 983A, SP-982, tô vít HIOS CL-4000, quạt ion SL-001 Protools"
+      ]
+    }
+  ]
+}

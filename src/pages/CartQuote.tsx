@@ -519,9 +519,9 @@ export default function CartQuote({
             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <div className="flex items-center gap-2">
                 <ListPlus className="w-5 h-5 text-[#00478D]" />
-                <h3 className="font-display font-bold text-sm uppercase text-slate-900">
+                <h2 className="font-display font-bold text-sm uppercase text-slate-900">
                   Công Cụ Nhập Nhanh Mã Linh Kiện Hàng Loạt (BOM Quick Quote)
-                </h3>
+                </h2>
               </div>
               <span className="text-[11px] font-mono text-slate-500">Chuẩn mua hàng nhà máy B2B</span>
             </div>
@@ -532,7 +532,7 @@ export default function CartQuote({
 
             {/* Pre-filled BOM Sample Presets */}
             <div className="flex flex-wrap items-center gap-2 pt-3">
-              <span className="text-[10px] uppercase font-bold text-slate-400">Nạp mẫu nhanh:</span>
+              <span className="text-[10px] uppercase font-bold text-slate-600">Nạp mẫu nhanh:</span>
               <button
                 type="button"
                 onClick={() => handleProcessBOM("TTPC-0320, 5\nPVN5224, 3\nTTPC-0299, 1")}
@@ -598,9 +598,9 @@ export default function CartQuote({
             <div className="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
               <ShoppingCart className="w-8 h-8" />
             </div>
-            <h3 className="font-display text-xl font-bold text-slate-900 uppercase">
+            <h2 className="font-display text-xl font-bold text-slate-900 uppercase">
               {t('cart_rfq.empty')}
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-lg mx-auto">
               Quý khách có thể dán trực tiếp danh sách mã vật tư / Part Number (Murrplastik, Hakko, Quick, Hios...) bằng Công Cụ Nhập BOM hoặc gửi yêu cầu qua Zalo / Hotline để nhận báo giá B2B trong 15-30 phút.
             </p>
@@ -679,14 +679,14 @@ export default function CartQuote({
                             <span className="px-1.5 py-0.5 rounded-xs bg-[#00478D] text-white text-[9px] font-bold font-display uppercase">
                               {getSafeBrand(item.product.brand, locProd.name)}
                             </span>
-                            <span className="text-[10px] font-mono text-slate-400">
+                            <span className="text-[10px] font-mono text-slate-600">
                               SKU: {item.product.sku}
                             </span>
                           </div>
 
-                          <h4 className="font-display text-sm font-bold text-slate-900 line-clamp-1">
+                          <h3 className="font-display text-sm font-bold text-slate-900 line-clamp-1">
                             {cleanProductName(locProd.name)}
-                          </h4>
+                          </h3>
 
                           <div className="text-xs font-semibold text-[#00478D]">
                             {item.product.price || 'Giá thỏa thuận theo số lượng'}
@@ -752,9 +752,9 @@ export default function CartQuote({
               <div className="bg-white rounded-sm border border-slate-200 shadow-sm p-6 sm:p-7 space-y-5">
                 
                 <div className="border-b border-slate-100 pb-3">
-                  <h3 className="font-display text-lg font-bold text-[#0F172A] uppercase">
+                  <h2 className="font-display text-lg font-bold text-[#0F172A] uppercase">
                     Thông Tin Doanh Nghiệp Nhận Báo Giá
-                  </h3>
+                  </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
                     Chúng tôi sẽ lập bảng dự toán chi tiết và gửi lại cho quý công ty.
                   </p>
@@ -897,7 +897,7 @@ export default function CartQuote({
                     )}
                   </button>
 
-                  <div className="text-[10px] text-center text-slate-400 pt-1">
+                  <div className="text-[10px] text-center text-slate-600 pt-1">
                     Bảo mật tuyệt đối thông tin doanh nghiệp theo tiêu chuẩn B2B.
                   </div>
 

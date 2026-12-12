@@ -508,7 +508,7 @@ export default function Home({
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">{t('logistics.sla_order_label')}</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-600 block">{t('logistics.sla_order_label')}</span>
                     <span className="text-xs font-bold text-slate-900 font-display">{t('logistics.sla_order_val')}</span>
                   </div>
                 </div>
@@ -518,7 +518,7 @@ export default function Home({
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">{t('logistics.b2b_docs_label')}</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-600 block">{t('logistics.b2b_docs_label')}</span>
                     <span className="text-xs font-bold text-slate-900 font-display">{t('logistics.b2b_docs_val')}</span>
                   </div>
                 </div>

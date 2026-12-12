@@ -413,17 +413,17 @@ export default function ProductDetail({
                 <div className="p-2.5 rounded-xs bg-slate-50 border border-slate-100">
                   <ShieldCheck className="w-4 h-4 text-[#00478D] mx-auto mb-1" />
                   <span className="font-bold text-slate-800 block text-[11px]">{t('product_detail.co_cq_title')}</span>
-                  <span className="text-slate-400 text-[10px]">{t('product_detail.co_cq_sub')}</span>
+                  <span className="text-slate-600 text-[10px]">{t('product_detail.co_cq_sub')}</span>
                 </div>
                 <div className="p-2.5 rounded-xs bg-slate-50 border border-slate-100">
                   <Building2 className="w-4 h-4 text-[#D97706] mx-auto mb-1" />
                   <span className="font-bold text-slate-800 block text-[11px]">{t('product_detail.warranty_title')}</span>
-                  <span className="text-slate-400 text-[10px]">{t('product_detail.warranty_sub')}</span>
+                  <span className="text-slate-600 text-[10px]">{t('product_detail.warranty_sub')}</span>
                 </div>
                 <div className="p-2.5 rounded-xs bg-slate-50 border border-slate-100">
                   <Package className="w-4 h-4 text-emerald-600 mx-auto mb-1" />
                   <span className="font-bold text-slate-800 block text-[11px]">{t('product_detail.nationwide_title')}</span>
-                  <span className="text-slate-400 text-[10px]">{t('product_detail.nationwide_sub')}</span>
+                  <span className="text-slate-600 text-[10px]">{t('product_detail.nationwide_sub')}</span>
                 </div>
               </div>
 
@@ -633,20 +633,26 @@ export default function ProductDetail({
                 <div className="flex items-center gap-3">
                   <div className="flex items-center border border-slate-300 rounded-xs bg-white h-12">
                     <button
+                      type="button"
+                      aria-label={locale === 'vi' ? 'Giảm số lượng' : 'Decrease quantity'}
                       onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="w-10 h-full text-slate-600 hover:bg-slate-100 font-bold text-base transition-colors cursor-pointer"
+                      className="w-10 h-full text-slate-700 hover:bg-slate-100 font-bold text-base transition-colors cursor-pointer"
                     >
                       -
                     </button>
                     <input
                       type="number"
+                      min={1}
+                      aria-label={locale === 'vi' ? 'Số lượng sản phẩm' : 'Product quantity'}
                       value={quantity}
                       onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
                       className="w-14 h-full text-center text-sm font-mono font-bold text-slate-900 focus:outline-none border-x border-slate-200"
                     />
                     <button
+                      type="button"
+                      aria-label={locale === 'vi' ? 'Tăng số lượng' : 'Increase quantity'}
                       onClick={() => setQuantity(quantity + 1)}
-                      className="w-10 h-full text-slate-600 hover:bg-slate-100 font-bold text-base transition-colors cursor-pointer"
+                      className="w-10 h-full text-slate-700 hover:bg-slate-100 font-bold text-base transition-colors cursor-pointer"
                     >
                       +
                     </button>
@@ -826,10 +832,10 @@ export default function ProductDetail({
             {activeTab === 'specs' && (
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display text-lg font-bold uppercase text-[#0F172A]">
+                  <h2 className="font-display text-lg font-bold uppercase text-[#0F172A]">
                     {t('product_detail.spec_heading')} ({effectiveName})
-                  </h3>
-                  <span className="text-xs text-slate-400 font-mono">{t('product_detail.unit_standard')}</span>
+                  </h2>
+                  <span className="text-xs text-slate-600 font-mono">{t('product_detail.unit_standard')}</span>
                 </div>
 
                 <div className="border border-slate-200 rounded-xs overflow-x-auto">
@@ -886,9 +892,9 @@ export default function ProductDetail({
             {activeTab === 'features' && (
               <div className="space-y-8">
                 <div className="space-y-3">
-                  <h3 className="font-display text-lg font-bold uppercase text-[#0F172A]">
+                  <h2 className="font-display text-lg font-bold uppercase text-[#0F172A]">
                     {t('product_detail.features_heading')}
-                  </h3>
+                  </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {((p.features && p.features.length > 0) 
                       ? p.features 
@@ -928,10 +934,10 @@ export default function ProductDetail({
 
                 {p.includedAccessories && p.includedAccessories.length > 0 && (
                   <div className="space-y-3 pt-6 border-t border-slate-200">
-                    <h4 className="font-display text-base font-bold uppercase text-[#0F172A] flex items-center gap-2">
+                    <h3 className="font-display text-base font-bold uppercase text-[#0F172A] flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#00478D]"></span>
                       <span>{t('product_detail.accessories_heading')}</span>
-                    </h4>
+                    </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                       {p.includedAccessories.map((acc, i) => (
                         <div key={i} className="p-3.5 rounded-xs bg-slate-50 border border-slate-200 flex items-center gap-2.5 hover:border-slate-300 transition-colors">
@@ -948,9 +954,9 @@ export default function ProductDetail({
             {/* Tab 3: Chứng Từ Hàng Hóa & Factory Technical Support */}
             {activeTab === 'docs' && (
               <div className="space-y-6">
-                <h3 className="font-display text-lg font-bold uppercase text-[#0F172A]">
+                <h2 className="font-display text-lg font-bold uppercase text-[#0F172A]">
                   {t('product_detail.docs_heading')}
-                </h3>
+                </h2>
 
                 <div className="p-5 rounded-xs bg-blue-50/60 border border-blue-200 space-y-3 text-xs">
                   <div className="flex items-center gap-2 text-[#00478D] font-bold">
