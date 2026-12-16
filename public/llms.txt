@@ -46,6 +46,7 @@
 - [Linh Kiện & Phụ Kiện Thiết Bị Công Nghiệp](https://protools.com.vn/danh-muc/linh-kien-thiet-bi/): Replacement tooling, consumables, factory spare parts.
 
 ## Specialized Technical Portals & Field Applications
+- [Công Cụ Cấu Hình Xích Nhựa Dẫn Cáp 2D CAD & OrderKey (41 Dòng Murrplastik)](https://protools.com.vn/xich-nhua/): Configure plastic energy chains across 41 Murrplastik series (21,704 OrderKeys), 2D cavity layout, kinematics & BOM with Hanoi stock integration.
 - [Công Cụ Cấu Hình Robot Dresspack Murrplastik (3D CAD)](https://protools.com.vn/robot-dresspack/): Configure dresspack systems for ABB, KUKA, Fanuc, Yaskawa, Universal Robots.
 - [Công Cụ Cấu Hình Khung Luồn Cáp Có Đầu Cắm KDL (2D CAD)](https://protools.com.vn/kdl/): Select split frames KDL/E, KDL/E+, KDL/C-D-H, KDL/D-mono IP65.
 - [Công Cụ Cấu Hình Tấm Màng Luồn Cáp KDP On-Demand](https://protools.com.vn/kdp/): Optimize hole matrices for non-terminated cables IP65/IP69K.

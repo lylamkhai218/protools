@@ -525,6 +525,30 @@ export default function Header({ currentTab, cartCount, onNavigate, onSelectProd
                           {t('nav.toolbox_kdp_desc', 'Tấm màng cao su KDP On-Demand, tính ma trận lỗ & bản vẽ cơ khí')}
                         </p>
                       </button>
+
+                      {/* Tool 4: MP Chain Configurator (/xich-nhua/) */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onNavigate('mp-chain-configurator');
+                          setIsToolboxOpen(false);
+                        }}
+                        className={`w-full p-2.5 rounded-xs text-left transition-all group cursor-pointer border ${
+                          currentTab === 'mp-chain-configurator'
+                            ? 'bg-red-50/80 border-red-200'
+                            : 'hover:bg-red-50/50 border-transparent hover:border-red-200/70'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-slate-900 group-hover:text-[#C8102E]">
+                            {t('nav.toolbox_chain_title', 'Cấu hình Xích Nhựa Dẫn Cáp (MP Chain)')}
+                          </span>
+                          <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
+                        </div>
+                        <p className="text-xs text-slate-500 mt-1 line-clamp-1">
+                          {t('nav.toolbox_chain_desc', '41 dòng xích nhựa Murrplastik, mặt cắt 2D CAD, OrderKey & BOM')}
+                        </p>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -1051,6 +1075,17 @@ export default function Header({ currentTab, cartCount, onNavigate, onSelectProd
                 }`}
               >
                 <span>{t('nav.toolbox_kdp_title', 'Cấu hình Tấm Luồn Cáp Không Đầu Jack (KDP)')}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { onNavigate('mp-chain-configurator'); setIsMobileMenuOpen(false); }}
+                className={`w-full text-left px-3 py-2.5 rounded-sm text-xs font-bold tracking-wide uppercase transition-colors flex items-center justify-between ${
+                  currentTab === 'mp-chain-configurator' ? 'bg-red-50 text-[#C8102E]' : 'text-slate-800 hover:bg-slate-50'
+                }`}
+              >
+                <span>{t('nav.toolbox_chain_title', 'Cấu hình Xích Nhựa Dẫn Cáp (MP Chain)')}</span>
                 <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
               </button>
             </div>

@@ -10,6 +10,7 @@ const TechnicalGuide = React.lazy(() => import('./pages/TechnicalGuide'));
 const CartQuote = React.lazy(() => import('./pages/CartQuote'));
 const KdlConfigurator = React.lazy(() => import('./pages/KdlConfigurator'));
 const KdpConfigurator = React.lazy(() => import('./pages/KdpConfigurator'));
+const MpChainConfigurator = React.lazy(() => import('./pages/MpChainConfigurator'));
 import { PRODUCTS } from './data';
 import { Product, CartItem } from './types';
 import { CheckCircle2, X, AlertTriangle, RefreshCw } from 'lucide-react';
@@ -87,6 +88,7 @@ function resolveTabFromPath(pathname: string): string {
   if (cleanPath === '/robot-dresspack' || cleanPath === '/cau-hinh-dresspack') return 'robot-dresspack';
   if (cleanPath === '/kdl' || cleanPath === '/kdl-configurator' || cleanPath === '/cau-hinh-kdl') return 'kdl-configurator';
   if (cleanPath === '/kdp' || cleanPath === '/kdp-configurator' || cleanPath === '/cau-hinh-kdp') return 'kdp-configurator';
+  if (cleanPath === '/xich-nhua' || cleanPath === '/xich-dan-cap' || cleanPath === '/mp-chain' || cleanPath === '/cau-hinh-xich-nhua') return 'mp-chain-configurator';
   if (cleanPath === '/gio-bao-gia' || cleanPath === '/cart') return 'cart';
   if (cleanPath === '/tai-lieu') return 'document-center';
   if (cleanPath === '/tai-lieu/huong-dan-chon-robot-dresspack') return 'guide-robot-dresspack';
@@ -114,6 +116,11 @@ const STATIC_ROUTE_SEO: Record<string, { title: string; description: string; can
     title: 'Cấu Hình Tấm Màng Luồn Cáp Không Đầu Cắm KDP On-Demand | Murrplastik Đức',
     description: 'Công cụ cấu hình tấm màng luồn cáp KDP On-Demand không đầu jack. Tự động tính toán ma trận lỗ và mật độ điền đầy IP65/IP69K.',
     canonicalUrl: 'https://protools.com.vn/kdp/'
+  },
+  'mp-chain-configurator': {
+    title: 'Cấu Hình Xích Nhựa Dẫn Cáp 2D CAD & OrderKey 41 Dòng Murrplastik | Protools',
+    description: 'Công cụ tính chọn và cấu hình xích nhựa luồn dây điện, xích nhựa dẫn cáp Murrplastik Đức (41 dòng MP 10 - EVOCHAIN MAX MP 420/560/800). Vẽ mặt cắt 2D CAD kéo-thả cáp, tính chiều dài hành trình, bán kính uốn, xuất BOM & báo giá kho Hà Nội.',
+    canonicalUrl: 'https://protools.com.vn/xich-nhua/'
   },
   'document-center': {
     title: 'Trung Tâm Tài Liệu Kỹ Thuật & Catalog | T&T VINA Industrial',
@@ -312,6 +319,8 @@ export default function App() {
         targetPath = '/kdl/';
       } else if (tab === 'kdp-configurator') {
         targetPath = '/kdp/';
+      } else if (tab === 'mp-chain-configurator') {
+        targetPath = '/xich-nhua/';
       }
 
       setCurrentPath(targetPath.replace(/\/+$/, '') || '/');
@@ -551,7 +560,7 @@ export default function App() {
         {/* 3. MAIN PAGE ROUTING */}
         <main className="flex-1 flex flex-col">
           <React.Suspense fallback={
-            <div className="min-h-[50vh] flex items-center justify-center">
+            <div className="min-h-[100dvh] bg-[#F8FAFC] flex items-center justify-center">
               <div className="w-8 h-8 border-3 border-[#00478D] border-t-transparent rounded-full animate-spin"></div>
             </div>
           }>
@@ -631,6 +640,13 @@ export default function App() {
 
             {currentTab === 'kdp-configurator' && (
               <KdpConfigurator
+                onNavigate={handleNavigate}
+                onAddToCart={handleAddToCart}
+              />
+            )}
+
+            {currentTab === 'mp-chain-configurator' && (
+              <MpChainConfigurator
                 onNavigate={handleNavigate}
                 onAddToCart={handleAddToCart}
               />

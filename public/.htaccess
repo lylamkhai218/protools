@@ -106,7 +106,7 @@ Options -Indexes
   RewriteRule \.(sql|log|db|sqlite|ini|env|bak|bak_.*|old|orig|swp|sh|py|md)$ - [F,L,NC]
 
   # Block direct execution of scripts in static and legacy asset/module directories
-  RewriteRule ^(ckeditor|class|images|uploads|gallery|assets|logos|data|documents|template|style|font|js|player|calendar|ajax|function|global|lib|modules|bomvietnam\.com|htmlstyle|old|preview|robot-dresspack|danh-muc|gio-bao-gia|lien-he|san-pham|tai-lieu|kdl|kdp)/.*\.(php|phtml|phar|php[0-9]|pht|cgi|pl|sh|py)$ - [F,L,NC]
+  RewriteRule ^(ckeditor|class|images|uploads|gallery|assets|logos|data|documents|template|style|font|js|player|calendar|ajax|function|global|lib|modules|bomvietnam\.com|htmlstyle|old|preview|robot-dresspack|xich-nhua|danh-muc|gio-bao-gia|lien-he|san-pham|tai-lieu|kdl|kdp)/.*\.(php|phtml|phar|php[0-9]|pht|cgi|pl|sh|py)$ - [F,L,NC]
 
   # --------------------------------------------------------------------
   # GLOBAL EXPLOIT PAYLOAD & STREAM WRAPPER INTERCEPTION

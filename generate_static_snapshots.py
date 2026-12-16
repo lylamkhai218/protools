@@ -197,6 +197,7 @@ def generate_snapshots():
           <ul style="font-size: 14px; padding-left: 20px;">
             <li><a href="/san-pham/">Toàn Bộ Danh Mục Sản Phẩm (122+ Thiết Bị)</a></li>
             <li><a href="/robot-dresspack/">Cấu Hình Robot Dresspack 3D CAD Murrplastik</a></li>
+            <li><a href="/xich-nhua/">Cấu Hình Xích Nhựa Dẫn Cáp 2D CAD &amp; OrderKey (41 Dòng Murrplastik)</a></li>
             <li><a href="/kdl/">Cấu Hình Khung Luồn Cáp Có Đầu Cắm KDL 2D CAD</a></li>
             <li><a href="/kdp/">Cấu Hình Tấm Màng Luồn Cáp KDP On-Demand</a></li>
             <li><a href="/murrplastik/">Đại Lý Ủy Quyền Murrplastik Đức Tại Việt Nam</a></li>
@@ -241,7 +242,7 @@ def generate_snapshots():
                 "name": "Protools hỗ trợ cấu hình CAD 2D/3D cho phụ kiện Murrplastik như thế nào?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Kỹ sư có thể sử dụng trực tiếp 3 công cụ cấu hình trực tuyến trên Protools.com.vn: Robot Dresspack 3D CAD (/robot-dresspack/), Khung luồn cáp có đầu cắm KDL 2D CAD (/kdl/), và Tấm màng luồn cáp KDP On-Demand (/kdp/) để bóc tách mã vật tư và tải bản vẽ kỹ thuật."
+                    "text": "Kỹ sư có thể sử dụng trực tiếp 4 công cụ cấu hình trực tuyến trên Protools.com.vn: Cấu hình Xích nhựa dẫn cáp 2D CAD & OrderKey 41 dòng (/xich-nhua/), Robot Dresspack 3D CAD (/robot-dresspack/), Khung luồn cáp có đầu cắm KDL 2D CAD (/kdl/), và Tấm màng luồn cáp KDP On-Demand (/kdp/) để bóc tách mã vật tư và tải bản vẽ kỹ thuật."
                 }
             }
         ]
@@ -291,6 +292,7 @@ def generate_snapshots():
           <h2 class="text-xl font-bold text-slate-900 mb-4">Công Cụ Cấu Hình CAD & Cổng Kỹ Thuật</h2>
           <ul class="flex flex-wrap gap-4 text-sm text-blue-700 underline">
             <li><a href="/robot-dresspack/">Cấu hình Robot Dresspack 3D CAD</a></li>
+            <li><a href="/xich-nhua/">Cấu hình Xích Nhựa Dẫn Cáp 2D CAD &amp; OrderKey</a></li>
             <li><a href="/kdl/">Cấu hình Khung Luồn Cáp KDL 2D CAD</a></li>
             <li><a href="/kdp/">Cấu hình Tấm Màng KDP On-Demand</a></li>
             <li><a href="/murrplastik/">Đại Lý Ủy Quyền Murrplastik Đức</a></li>
@@ -342,7 +344,7 @@ def generate_snapshots():
             mp_groups = [
                 ("KDH", "KDH - Cable Entry Systems (Khung & Tấm luồn cáp KDL/KDP)", "/kdl/", "/kdp/"),
                 ("SUV", "SUV - Conduits & Fittings (Ống luồn bảo vệ & Đầu nối MSV/KSV)", "/kdp/", "/tai-lieu/huong-dan-chon-khung-tam-luon-cap-kdl-kdp/"),
-                ("EFK", "EFK - Energy Chains (Xích dẫn cáp công nghiệp)", "/robot-dresspack/", "/tai-lieu/huong-dan-chon-robot-dresspack/"),
+                ("EFK", "EFK - Energy Chains (Xích dẫn cáp công nghiệp)", "/xich-nhua/", "/tai-lieu/huong-dan-chon-robot-dresspack/"),
                 ("AUR", "AUR - Automation & Robotics (Dresspack Robot R-Tec Liner & FHS)", "/robot-dresspack/", "/tai-lieu/huong-dan-chon-robot-dresspack/"),
                 ("ACS", "ACS - Labelling Systems (Hệ thống tem nhãn đánh dấu cáp)", "/tai-lieu/", "/san-pham/"),
             ]
@@ -874,6 +876,25 @@ def generate_snapshots():
               <p>Công cụ cấu hình KDP On-Demand Murrplastik Đức cho phép kỹ sư thiết kế tùy biến tấm màng luồn cáp không đầu jack với mật độ đi dây cao, đạt chuẩn chống bụi nước IP65/IP69K. Tự động tối ưu ma trận lỗ đường kính cáp 2 mm - 35 mm, tiết kiệm 60% diện tích mặt bích tủ điện.</p>
             </div>
             <p>Cung cấp đầy đủ chứng từ CO/CQ, chứng nhận UL94 V0, Ecolab phòng sạch thực phẩm và tùy biến khoan lỗ theo yêu cầu tại Protools.com.vn.</p>
+            """
+        },
+        {
+            "path": "xich-nhua",
+            "title": "Cấu Hình Xích Nhựa Dẫn Cáp 2D CAD & OrderKey 41 Dòng Murrplastik | Protools",
+            "desc": "Công cụ tính chọn và cấu hình xích nhựa luồn dây điện, xích nhựa dẫn cáp Murrplastik Đức (41 dòng MP 10 - EVOCHAIN MAX MP 420/560/800). Vẽ mặt cắt 2D CAD kéo-thả cáp, tính chiều dài hành trình, bán kính uốn, xuất BOM & báo giá kho Hà Nội.",
+            "h1": "Cấu Hình Xích Nhựa Dẫn Cáp 2D CAD & Tra Cứu OrderKey (41 Dòng Murrplastik Đức)",
+            "content": """
+            <div class="direct-answer-block bg-emerald-950/80 border-l-4 border-emerald-500 p-4 my-4 rounded-r text-emerald-100 text-sm leading-relaxed shadow-sm">
+              <p>Công cụ cấu hình Xích Nhựa Dẫn Cáp Protools (/xich-nhua/) hỗ trợ kỹ sư tự động tính chọn trong 41 dòng xích nhựa luồn dây điện Murrplastik Đức (21.704 tổ hợp OrderKey từ MP 10.1 đến EVOCHAIN MAX MP 420 / MP 560 / MP 800 / MP 102.2). Tính chính xác chiều dài xích LK, chiều cao lắp đặt HSV, vẽ mặt cắt 2D CAD kéo-thả cáp &amp; vách ngăn TR/RTT, xuất bản vẽ SVG/PNG/PDF và đẩy trực tiếp BOM vào Giỏ Báo Giá B2B sẵn kho Hà Nội.</p>
+            </div>
+            <h2 class="text-xl font-bold mt-6 mb-3">Các Dòng Xích Nhựa Luồn Dây Điện Murrplastik Phổ Biến &amp; Sẵn Kho Hà Nội</h2>
+            <ul>
+              <li><strong>EVOCHAIN MAX MP 420 (HI 42 mm)</strong>: Sẵn kho Hà Nội đầy đủ má xích SG 420 (R100-R175), thanh ngang RS-40, vách ngăn TR 420, tầng RTT 420 và đầu nối KA 420.</li>
+              <li><strong>EVOCHAIN MAX MP 560 (HI 56 mm)</strong>: Sẵn kho Hà Nội má xích SG 560 (R150-R250), thanh ngang RS-50, vách ngăn TR 560, đầu nối KA 560 và guốc trượt GS 560.</li>
+              <li><strong>EVOCHAIN MAX MP 800 (HI 80 mm)</strong>: Dòng tải nặng cho máy CNC hạng nặng, cáp thủy lực và hành trình dài.</li>
+              <li><strong>Đầy đủ 41 dòng MultiLine / EasyLine / TubeLine (MP 10.1 - MP 102.2)</strong>: Tra cứu OrderKey 6 tầng liên hoàn, xuất CSV/XLS/JSON và link 3D CADENAS.</li>
+            </ul>
+            <p class="mt-4 text-sm">Công cụ liên quan: <a href="/robot-dresspack/" class="text-blue-700 underline">Robot Dresspack 3D CAD</a> | <a href="/kdl/" class="text-blue-700 underline">Khung KDL 2D CAD</a> | <a href="/kdp/" class="text-blue-700 underline">Tấm màng KDP</a> | <a href="/danh-muc/murrplastik/" class="text-blue-700 underline">Kho Murrplastik chính hãng</a></p>
             """
         },
         {

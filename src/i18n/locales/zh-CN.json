@@ -28,7 +28,9 @@
     "toolbox_kdl_title": "预制插头电缆穿隔系统配置器 (KDL)",
     "toolbox_kdl_desc": "KDL/E、KDL/D分体式框架、KDT密封塞与2D CAD交互式装配",
     "toolbox_kdp_title": "无插头电缆穿隔板配置器 (KDP)",
-    "toolbox_kdp_desc": "KDP On-Demand定制膜片穿隔板、孔位矩阵与机械工程图"
+    "toolbox_kdp_desc": "KDP On-Demand定制膜片穿隔板、孔位矩阵与机械工程图",
+    "toolbox_chain_title": "塑料拖链配置器 (MP Chain)",
+    "toolbox_chain_desc": "41个Murrplastik拖链系列、2D CAD截面布局、订货号与BOM清单"
   },
   "hero": {
     "badge": "越南B2B工业自动化设备总仓",
@@ -142,7 +144,8 @@
     "tax_code_label": "税号：",
     "map_linhnam_title": "实时导航地图 (河内市岭南)",
     "map_interactive_sub": "点击下方按钮载入交互式地图",
-    "load_interactive_map": "加载交互式地图"
+    "load_interactive_map": "加载交互式地图",
+    "btn_docs": "技术文档与使用指南"
   },
   "header": {
     "hq_label": "总仓基地",
@@ -571,5 +574,10 @@
   "company": {
     "address_hq": "兴安省太瑞社茶洄村（距连河太工业区 1 公里）",
     "address_wh": "河内市黄梅郡永兴坊岭南路 11/68/467 号"
+  },
+  "mpChain": {
+    "breadcrumb": "塑料拖链配置器 (MP Chain)",
+    "hero_title": "2D CAD 塑料拖链配置器与订货号查询",
+    "hero_subtitle": "计算行程与弯曲半径，自动匹配41个Murrplastik德国拖链系列（21,704种订货号组合），可视化2D腔体排线并导出BOM报价清单。"
   }
 }

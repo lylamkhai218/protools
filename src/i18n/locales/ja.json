@@ -28,7 +28,9 @@
     "toolbox_kdl_title": "コネクタ付きケーブルエントリー構成 (KDL)",
     "toolbox_kdl_desc": "分割式フレームKDL/E、KDL/D、KDTグロメット＆2D CAD図面",
     "toolbox_kdp_title": "コネクタなしケーブルエントリープレート (KDP)",
-    "toolbox_kdp_desc": "KDP On-Demandカスタムメンブレンプレート、穴マトリクス計算"
+    "toolbox_kdp_desc": "KDP On-Demandカスタムメンブレンプレート、穴マトリクス計算",
+    "toolbox_chain_title": "ケーブルキャリア構成ツール (MP Chain)",
+    "toolbox_chain_desc": "Murrplastik全41シリーズ、2D CAD断面配置、OrderKey & BOM出力"
   },
   "hero": {
     "badge": "ベトナムB2B産業機器ディストリビューター",
@@ -142,7 +144,8 @@
     "tax_code_label": "納税者番号：",
     "map_linhnam_title": "アクセスマップ (ハノイ市リンナム)",
     "map_interactive_sub": "下のボタンをクリックして地図を読み込む",
-    "load_interactive_map": "インタラクティブマップを読み込む"
+    "load_interactive_map": "インタラクティブマップを読み込む",
+    "btn_docs": "技術資料・ガイド"
   },
   "header": {
     "hq_label": "本社物流センター",
@@ -571,5 +574,10 @@
   "company": {
     "address_hq": "フンイエン省タイトゥイ社チャホイ村（リエンハタイ工業団地から1km）",
     "address_wh": "ハノイ市ホアンマイ区ビンフン坊リンナム通り 11/68/467番地"
+  },
+  "mpChain": {
+    "breadcrumb": "ケーブルキャリア構成ツール (MP Chain)",
+    "hero_title": "2D CAD ケーブルキャリア構成 & OrderKey 検索",
+    "hero_subtitle": "ストローク・曲げ半径を計算し、Murrplastik全41シリーズ（21,704 OrderKey）から最適選定。2D断面レイアウトとBOM見積出力に対応。"
   }
 }

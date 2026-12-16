@@ -1,0 +1,5350 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-16T03:15:33.386501+00:00",
+  "source": "Murrplastik MP ChainBuilder / OrderKeys Public Catalog",
+  "totalSeries": 41,
+  "totalOrderKeyCombinations": 21704,
+  "series": [
+    {
+      "code": "0025",
+      "name": "MP 25",
+      "orderKeyComboCount": 936,
+      "pitchMm": 45.0,
+      "hiMm": 25.0,
+      "hgMm": 37.0,
+      "installHeightMinMm": 155.0,
+      "installHeightMaxMm": 655.0,
+      "minBiMm": 40.0,
+      "maxBiMm": 200.0,
+      "minBaMm": 56.0,
+      "maxBaMm": 216.0,
+      "baOffsetMm": 16.0,
+      "minRadiusMm": 50.0,
+      "maxRadiusMm": 300.0,
+      "maxLoadKgM": 4.0,
+      "maxSelfSupportingM": 3.5,
+      "maxGlidingM": 35.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0025 – MP 25",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.49,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 99,
+      "hasOpenStay": true,
+      "hasClosedLid": true,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        40,
+        50,
+        60,
+        75,
+        85,
+        100,
+        125,
+        150,
+        200
+      ],
+      "radii": [
+        50,
+        75,
+        100,
+        125,
+        150,
+        200,
+        250,
+        300
+      ],
+      "variants": [
+        {
+          "code": "01",
+          "label": "01 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on outside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            50,
+            75,
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "02",
+          "label": "02 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            50,
+            75,
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "03",
+          "label": "03 – Cover on outside of radius,Cover on inside of radius,Opens on outside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "04",
+          "label": "04 – Cover on outside of radius, Cover on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "05",
+          "label": "05 – Cover on outside of radius, Frame bridge on inside of radius, Opens on outside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "06",
+          "label": "06 – Cover on outside of radius, Frame bridge on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "07",
+          "label": "07 – Frame bridge on outside of radius, Cover on inside of radius, Opens on outside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "08",
+          "label": "08 – Frame bridge on outside of radius, Cover on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "25"
+    },
+    {
+      "code": "0030",
+      "name": "MP 30",
+      "orderKeyComboCount": 954,
+      "pitchMm": 50.0,
+      "hiMm": 30.0,
+      "hgMm": 42.0,
+      "installHeightMinMm": 180.0,
+      "installHeightMaxMm": 660.0,
+      "minBiMm": 40.0,
+      "maxBiMm": 200.0,
+      "minBaMm": 56.0,
+      "maxBaMm": 216.0,
+      "baOffsetMm": 16.0,
+      "minRadiusMm": 60.0,
+      "maxRadiusMm": 300.0,
+      "maxLoadKgM": 5.0,
+      "maxSelfSupportingM": 4.0,
+      "maxGlidingM": 40.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0030 – MP 30",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.55,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 110,
+      "hasOpenStay": true,
+      "hasClosedLid": true,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        40,
+        50,
+        60,
+        75,
+        85,
+        100,
+        125,
+        150,
+        200
+      ],
+      "radii": [
+        60,
+        75,
+        100,
+        125,
+        150,
+        200,
+        250,
+        300
+      ],
+      "variants": [
+        {
+          "code": "01",
+          "label": "01 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on outside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            60,
+            75,
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "02",
+          "label": "02 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            60,
+            75,
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "03",
+          "label": "03 – Cover on outside of radius,Cover on inside of radius,Opens on outside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "04",
+          "label": "04 – Cover on outside of radius, Cover on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "05",
+          "label": "05 – Cover on outside of radius, Frame bridge on inside of radius, Opens on outside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "06",
+          "label": "06 – Cover on outside of radius, Frame bridge on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            75,
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "07",
+          "label": "07 – Frame bridge on outside of radius, Cover on inside of radius, Opens on outside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        },
+        {
+          "code": "08",
+          "label": "08 – Frame bridge on outside of radius, Cover on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            40,
+            50,
+            60,
+            75,
+            85,
+            100,
+            125,
+            150,
+            200
+          ],
+          "radii": [
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "30"
+    },
+    {
+      "code": "0101",
+      "name": "MP 10.1",
+      "orderKeyComboCount": 30,
+      "pitchMm": 15.0,
+      "hiMm": 10.0,
+      "hgMm": 14.0,
+      "installHeightMinMm": 50.0,
+      "installHeightMaxMm": 130.0,
+      "minBiMm": 6.0,
+      "maxBiMm": 41.0,
+      "minBaMm": 13.0,
+      "maxBaMm": 48.0,
+      "baOffsetMm": 7.0,
+      "minRadiusMm": 18.0,
+      "maxRadiusMm": 58.0,
+      "maxLoadKgM": 0.45,
+      "maxSelfSupportingM": 1.0,
+      "maxGlidingM": 10.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0101 – MP 10.1",
+      "family": "EasyLine / Mini",
+      "selfWeightKgM": 0.18,
+      "safetyMarginSvMm": 20,
+      "bracketLengthKaMm": 33,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": false,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        6,
+        9,
+        15,
+        21,
+        31,
+        41
+      ],
+      "radii": [
+        18,
+        28,
+        38,
+        48,
+        58
+      ],
+      "variants": [
+        {
+          "code": "22",
+          "label": "22 – Frame bridge on outside of radius, Frame bridge on inside of radius, Slotted on outside of radius",
+          "innerWidths": [
+            6,
+            9,
+            15,
+            21,
+            31,
+            41
+          ],
+          "radii": [
+            18,
+            28,
+            38,
+            48,
+            58
+          ],
+          "stayVariants": [
+            "0"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD"
+      ],
+      "cadenasTyp": "10.1"
+    },
+    {
+      "code": "0140",
+      "name": "MP 14",
+      "orderKeyComboCount": 16,
+      "pitchMm": 26.0,
+      "hiMm": 14.0,
+      "hgMm": 19.0,
+      "installHeightMinMm": 69.0,
+      "installHeightMaxMm": 169.0,
+      "minBiMm": 16.0,
+      "maxBiMm": 40.0,
+      "minBaMm": 24.0,
+      "maxBaMm": 48.0,
+      "baOffsetMm": 8.0,
+      "minRadiusMm": 25.0,
+      "maxRadiusMm": 75.0,
+      "maxLoadKgM": 0.7,
+      "maxSelfSupportingM": 1.5,
+      "maxGlidingM": 12.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0140 – MP 14",
+      "family": "EasyLine / Mini",
+      "selfWeightKgM": 0.22,
+      "safetyMarginSvMm": 20,
+      "bracketLengthKaMm": 57,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": false,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        16,
+        20,
+        30,
+        40
+      ],
+      "radii": [
+        25,
+        38,
+        48,
+        75
+      ],
+      "variants": [
+        {
+          "code": "01",
+          "label": "01 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on outside of radius",
+          "innerWidths": [
+            16,
+            20,
+            30,
+            40
+          ],
+          "radii": [
+            25,
+            38,
+            48,
+            75
+          ],
+          "stayVariants": [
+            "0"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD"
+      ],
+      "cadenasTyp": "14"
+    },
+    {
+      "code": "0150",
+      "name": "MP 15",
+      "orderKeyComboCount": 16,
+      "pitchMm": 26.0,
+      "hiMm": 14.0,
+      "hgMm": 19.0,
+      "installHeightMinMm": 69.0,
+      "installHeightMaxMm": 169.0,
+      "minBiMm": 16.0,
+      "maxBiMm": 40.0,
+      "minBaMm": 24.0,
+      "maxBaMm": 48.0,
+      "baOffsetMm": 8.0,
+      "minRadiusMm": 25.0,
+      "maxRadiusMm": 75.0,
+      "maxLoadKgM": 0.7,
+      "maxSelfSupportingM": 1.5,
+      "maxGlidingM": 12.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0150 – MP 15",
+      "family": "EasyLine / Mini",
+      "selfWeightKgM": 0.22,
+      "safetyMarginSvMm": 20,
+      "bracketLengthKaMm": 57,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": false,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        16,
+        20,
+        30,
+        40
+      ],
+      "radii": [
+        25,
+        38,
+        48,
+        75
+      ],
+      "variants": [
+        {
+          "code": "34",
+          "label": "34 – Frame bridge on outside of radius, Frame bridge on inside of radius, Non-opening",
+          "innerWidths": [
+            16,
+            20,
+            30,
+            40
+          ],
+          "radii": [
+            25,
+            38,
+            48,
+            75
+          ],
+          "stayVariants": [
+            "0"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD"
+      ],
+      "cadenasTyp": "15"
+    },
+    {
+      "code": "0181",
+      "name": "MP 18.1",
+      "orderKeyComboCount": 24,
+      "pitchMm": 33.0,
+      "hiMm": 18.0,
+      "hgMm": 23.0,
+      "installHeightMinMm": 79.0,
+      "installHeightMaxMm": 179.0,
+      "minBiMm": 15.0,
+      "maxBiMm": 70.0,
+      "minBaMm": 28.0,
+      "maxBaMm": 83.0,
+      "baOffsetMm": 13.0,
+      "minRadiusMm": 28.0,
+      "maxRadiusMm": 78.0,
+      "maxLoadKgM": 2.0,
+      "maxSelfSupportingM": 2.7,
+      "maxGlidingM": 20.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0181 – MP 18.1",
+      "family": "EasyLine / Mini",
+      "selfWeightKgM": 0.26,
+      "safetyMarginSvMm": 20,
+      "bracketLengthKaMm": 73,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": false,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        15,
+        18,
+        25,
+        37,
+        50,
+        70
+      ],
+      "radii": [
+        28,
+        38,
+        48,
+        78
+      ],
+      "variants": [
+        {
+          "code": "01",
+          "label": "01 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on outside of radius",
+          "innerWidths": [
+            15,
+            18,
+            25,
+            37,
+            50,
+            70
+          ],
+          "radii": [
+            28,
+            38,
+            48,
+            78
+          ],
+          "stayVariants": [
+            "0"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD"
+      ],
+      "cadenasTyp": "18.1"
+    },
+    {
+      "code": "0182",
+      "name": "MP 18.2",
+      "orderKeyComboCount": 24,
+      "pitchMm": 33.0,
+      "hiMm": 18.0,
+      "hgMm": 23.0,
+      "installHeightMinMm": 79.0,
+      "installHeightMaxMm": 179.0,
+      "minBiMm": 15.0,
+      "maxBiMm": 70.0,
+      "minBaMm": 28.0,
+      "maxBaMm": 83.0,
+      "baOffsetMm": 13.0,
+      "minRadiusMm": 28.0,
+      "maxRadiusMm": 78.0,
+      "maxLoadKgM": 2.0,
+      "maxSelfSupportingM": 2.7,
+      "maxGlidingM": 0.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0182 – MP 18.2",
+      "family": "EasyLine / Mini",
+      "selfWeightKgM": 0.26,
+      "safetyMarginSvMm": 20,
+      "bracketLengthKaMm": 73,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": false,
+      "supportsGuideChannel": false,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 0.0,
+      "maxAccelGlideMps2": 0.0,
+      "innerWidths": [
+        15,
+        18,
+        25,
+        37,
+        50,
+        70
+      ],
+      "radii": [
+        28,
+        38,
+        48,
+        78
+      ],
+      "variants": [
+        {
+          "code": "02",
+          "label": "02 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            15,
+            18,
+            25,
+            37,
+            50,
+            70
+          ],
+          "radii": [
+            28,
+            38,
+            48,
+            78
+          ],
+          "stayVariants": [
+            "0"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD"
+      ],
+      "cadenasTyp": "18.2"
+    },
+    {
+      "code": "0202",
+      "name": "MP 20",
+      "orderKeyComboCount": 20,
+      "pitchMm": 35.0,
+      "hiMm": 20.0,
+      "hgMm": 25.0,
+      "installHeightMinMm": 101.0,
+      "installHeightMaxMm": 275.0,
+      "minBiMm": 15.0,
+      "maxBiMm": 50.0,
+      "minBaMm": 26.0,
+      "maxBaMm": 61.0,
+      "baOffsetMm": 11.0,
+      "minRadiusMm": 38.0,
+      "maxRadiusMm": 125.0,
+      "maxLoadKgM": 2.0,
+      "maxSelfSupportingM": 2.5,
+      "maxGlidingM": 0.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0202 – MP 20",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.26,
+      "safetyMarginSvMm": 20,
+      "bracketLengthKaMm": 84,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": false,
+      "supportsGuideChannel": false,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 0.0,
+      "maxAccelGlideMps2": 0.0,
+      "innerWidths": [
+        15,
+        25,
+        38,
+        50
+      ],
+      "radii": [
+        38,
+        48,
+        75,
+        100,
+        125
+      ],
+      "variants": [
+        {
+          "code": "02",
+          "label": "02 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            15,
+            25,
+            38,
+            50
+          ],
+          "radii": [
+            38,
+            48,
+            75,
+            100,
+            125
+          ],
+          "stayVariants": [
+            "0"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "20"
+    },
+    {
+      "code": "0250",
+      "name": "MP 25G",
+      "orderKeyComboCount": 42,
+      "pitchMm": 30.0,
+      "hiMm": 25.0,
+      "hgMm": 37.0,
+      "installHeightMinMm": 157.0,
+      "installHeightMaxMm": 537.0,
+      "minBiMm": 26.0,
+      "maxBiMm": 125.0,
+      "minBaMm": 42.0,
+      "maxBaMm": 141.0,
+      "baOffsetMm": 16.0,
+      "minRadiusMm": 60.0,
+      "maxRadiusMm": 250.0,
+      "maxLoadKgM": 4.0,
+      "maxSelfSupportingM": 3.7,
+      "maxGlidingM": 40.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0250 – MP 25G",
+      "family": "Closed / TubeLine",
+      "selfWeightKgM": 0.45,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 66,
+      "hasOpenStay": false,
+      "hasClosedLid": true,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        26,
+        37,
+        62,
+        87,
+        101,
+        125
+      ],
+      "radii": [
+        60,
+        75,
+        100,
+        125,
+        150,
+        200,
+        250
+      ],
+      "variants": [
+        {
+          "code": "03",
+          "label": "03 – Cover on outside of radius,Cover on inside of radius,Opens on outside of radius",
+          "innerWidths": [
+            26,
+            37,
+            62,
+            87,
+            101,
+            125
+          ],
+          "radii": [
+            60,
+            75,
+            100,
+            125,
+            150,
+            200,
+            250
+          ],
+          "stayVariants": [
+            "0"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "25G"
+    },
+    {
+      "code": "0300",
+      "name": "MP 3000",
+      "orderKeyComboCount": 128,
+      "pitchMm": 45.0,
+      "hiMm": 26.0,
+      "hgMm": 35.0,
+      "installHeightMinMm": 145.0,
+      "installHeightMaxMm": 645.0,
+      "minBiMm": 26.0,
+      "maxBiMm": 125.0,
+      "minBaMm": 44.0,
+      "maxBaMm": 143.0,
+      "baOffsetMm": 18.0,
+      "minRadiusMm": 50.0,
+      "maxRadiusMm": 300.0,
+      "maxLoadKgM": 4.0,
+      "maxSelfSupportingM": 3.7,
+      "maxGlidingM": 0.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0300 – MP 3000",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.43,
+      "safetyMarginSvMm": 20,
+      "bracketLengthKaMm": 99,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": false,
+      "supportsGuideChannel": false,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 0.0,
+      "maxAccelGlideMps2": 0.0,
+      "innerWidths": [
+        26,
+        37,
+        56,
+        62,
+        76,
+        87,
+        101,
+        125
+      ],
+      "radii": [
+        50,
+        70,
+        95,
+        120,
+        150,
+        200,
+        250,
+        300
+      ],
+      "variants": [
+        {
+          "code": "02",
+          "label": "02 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            26,
+            37,
+            56,
+            62,
+            76,
+            87,
+            101,
+            125
+          ],
+          "radii": [
+            50,
+            70,
+            95,
+            120,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "3000"
+    },
+    {
+      "code": "0320",
+      "name": "MP 32",
+      "orderKeyComboCount": 372,
+      "pitchMm": 64.5,
+      "hiMm": 32.0,
+      "hgMm": 53.0,
+      "installHeightMinMm": 213.0,
+      "installHeightMaxMm": 553.0,
+      "minBiMm": 45.0,
+      "maxBiMm": 496.0,
+      "minBaMm": 71.0,
+      "maxBaMm": 522.0,
+      "baOffsetMm": 26.0,
+      "minRadiusMm": 80.0,
+      "maxRadiusMm": 250.0,
+      "maxLoadKgM": 10.0,
+      "maxSelfSupportingM": 4.2,
+      "maxGlidingM": 100.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0320 – MP 32",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.72,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 142,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        45,
+        57,
+        62,
+        71,
+        84,
+        93,
+        96,
+        104,
+        107,
+        121,
+        133,
+        144,
+        146,
+        158,
+        164,
+        171,
+        182,
+        196,
+        208,
+        220,
+        233,
+        246,
+        252,
+        296,
+        346,
+        350,
+        358,
+        396,
+        421,
+        446,
+        496
+      ],
+      "radii": [
+        80,
+        100,
+        120,
+        150,
+        200,
+        250
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            45,
+            57,
+            62,
+            71,
+            84,
+            93,
+            96,
+            104,
+            107,
+            121,
+            133,
+            144,
+            146,
+            158,
+            164,
+            171,
+            182,
+            196,
+            208,
+            220,
+            233,
+            246,
+            252,
+            296,
+            346,
+            350,
+            358,
+            396,
+            421,
+            446,
+            496
+          ],
+          "radii": [
+            80,
+            100,
+            120,
+            150,
+            200,
+            250
+          ],
+          "stayVariants": [
+            "0",
+            "2"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "2": "2 – Plastic, half-ridged, with bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "32"
+    },
+    {
+      "code": "0322",
+      "name": "MP 32.2",
+      "orderKeyComboCount": 396,
+      "pitchMm": 64.5,
+      "hiMm": 32.0,
+      "hgMm": 53.0,
+      "installHeightMinMm": 213.0,
+      "installHeightMaxMm": 553.0,
+      "minBiMm": 45.0,
+      "maxBiMm": 496.0,
+      "minBaMm": 71.0,
+      "maxBaMm": 522.0,
+      "baOffsetMm": 26.0,
+      "minRadiusMm": 80.0,
+      "maxRadiusMm": 250.0,
+      "maxLoadKgM": 10.0,
+      "maxSelfSupportingM": 4.2,
+      "maxGlidingM": 100.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0322 – MP 32.2",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.72,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 142,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        45,
+        57,
+        62,
+        71,
+        84,
+        93,
+        96,
+        104,
+        107,
+        121,
+        133,
+        144,
+        146,
+        158,
+        164,
+        171,
+        182,
+        196,
+        208,
+        220,
+        233,
+        246,
+        252,
+        258,
+        296,
+        346,
+        350,
+        358,
+        371,
+        396,
+        421,
+        446,
+        496
+      ],
+      "radii": [
+        80,
+        100,
+        120,
+        150,
+        200,
+        250
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            45,
+            57,
+            62,
+            71,
+            84,
+            93,
+            96,
+            104,
+            107,
+            121,
+            133,
+            144,
+            146,
+            158,
+            164,
+            171,
+            182,
+            196,
+            208,
+            220,
+            233,
+            246,
+            252,
+            258,
+            296,
+            346,
+            350,
+            358,
+            371,
+            396,
+            421,
+            446,
+            496
+          ],
+          "radii": [
+            80,
+            100,
+            120,
+            150,
+            200,
+            250
+          ],
+          "stayVariants": [
+            "0",
+            "2"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "2": "2 – Plastic, half-ridged, with bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "32.2"
+    },
+    {
+      "code": "0350",
+      "name": "MP 35",
+      "orderKeyComboCount": 50,
+      "pitchMm": 58.0,
+      "hiMm": 34.0,
+      "hgMm": 48.0,
+      "installHeightMinMm": 203.0,
+      "installHeightMaxMm": 663.0,
+      "minBiMm": 62.0,
+      "maxBiMm": 150.0,
+      "minBaMm": 82.0,
+      "maxBaMm": 170.0,
+      "baOffsetMm": 20.0,
+      "minRadiusMm": 70.0,
+      "maxRadiusMm": 300.0,
+      "maxLoadKgM": 8.0,
+      "maxSelfSupportingM": 4.0,
+      "maxGlidingM": 80.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0350 – MP 35",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.71,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 128,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        62,
+        86,
+        102,
+        125,
+        150
+      ],
+      "radii": [
+        70,
+        100,
+        150,
+        200,
+        300
+      ],
+      "variants": [
+        {
+          "code": "02",
+          "label": "02 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            62,
+            86,
+            102,
+            125,
+            150
+          ],
+          "radii": [
+            70,
+            100,
+            150,
+            200,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "35"
+    },
+    {
+      "code": "0351",
+      "name": "MP 35.1",
+      "orderKeyComboCount": 256,
+      "pitchMm": 56.0,
+      "hiMm": 35.0,
+      "hgMm": 49.0,
+      "installHeightMinMm": 195.0,
+      "installHeightMaxMm": 569.0,
+      "minBiMm": 50.0,
+      "maxBiMm": 175.0,
+      "minBaMm": 68.0,
+      "maxBaMm": 193.0,
+      "baOffsetMm": 18.0,
+      "minRadiusMm": 63.0,
+      "maxRadiusMm": 250.0,
+      "maxLoadKgM": 8.0,
+      "maxSelfSupportingM": 5.2,
+      "maxGlidingM": 80.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0351 – MP 35.1",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.68,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 123,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        50,
+        65,
+        75,
+        90,
+        100,
+        125,
+        150,
+        175
+      ],
+      "radii": [
+        63,
+        75,
+        100,
+        125,
+        150,
+        175,
+        200,
+        250
+      ],
+      "variants": [
+        {
+          "code": "01",
+          "label": "01 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on outside of radius",
+          "innerWidths": [
+            50,
+            65,
+            75,
+            90,
+            100,
+            125,
+            150,
+            175
+          ],
+          "radii": [
+            63,
+            75,
+            100,
+            125,
+            150,
+            175,
+            200,
+            250
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "2": "2 – Polyamide (without damper)",
+        "3": "3 – Polyamide (with damper)"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "35.1"
+    },
+    {
+      "code": "0352",
+      "name": "MP 35.2",
+      "orderKeyComboCount": 256,
+      "pitchMm": 56.0,
+      "hiMm": 35.0,
+      "hgMm": 49.0,
+      "installHeightMinMm": 195.0,
+      "installHeightMaxMm": 569.0,
+      "minBiMm": 50.0,
+      "maxBiMm": 175.0,
+      "minBaMm": 68.0,
+      "maxBaMm": 193.0,
+      "baOffsetMm": 18.0,
+      "minRadiusMm": 63.0,
+      "maxRadiusMm": 250.0,
+      "maxLoadKgM": 8.0,
+      "maxSelfSupportingM": 5.2,
+      "maxGlidingM": 0.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0352 – MP 35.2",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.68,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 123,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": false,
+      "supportsGuideChannel": false,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 0.0,
+      "maxAccelGlideMps2": 0.0,
+      "innerWidths": [
+        50,
+        65,
+        75,
+        90,
+        100,
+        125,
+        150,
+        175
+      ],
+      "radii": [
+        63,
+        75,
+        100,
+        125,
+        150,
+        175,
+        200,
+        250
+      ],
+      "variants": [
+        {
+          "code": "02",
+          "label": "02 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            50,
+            65,
+            75,
+            90,
+            100,
+            125,
+            150,
+            175
+          ],
+          "radii": [
+            63,
+            75,
+            100,
+            125,
+            150,
+            175,
+            200,
+            250
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "2": "2 – Polyamide (without damper)",
+        "3": "3 – Polyamide (with damper)"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "35.2"
+    },
+    {
+      "code": "0360",
+      "name": "MP 36G",
+      "orderKeyComboCount": 20,
+      "pitchMm": 40.0,
+      "hiMm": 36.0,
+      "hgMm": 48.0,
+      "installHeightMinMm": 208.0,
+      "installHeightMaxMm": 448.0,
+      "minBiMm": 62.0,
+      "maxBiMm": 125.0,
+      "minBaMm": 78.0,
+      "maxBaMm": 141.0,
+      "baOffsetMm": 16.0,
+      "minRadiusMm": 80.0,
+      "maxRadiusMm": 200.0,
+      "maxLoadKgM": 8.0,
+      "maxSelfSupportingM": 4.0,
+      "maxGlidingM": 60.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0360 – MP 36G",
+      "family": "Closed / TubeLine",
+      "selfWeightKgM": 0.71,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 88,
+      "hasOpenStay": false,
+      "hasClosedLid": true,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        62,
+        86,
+        102,
+        125
+      ],
+      "radii": [
+        80,
+        100,
+        125,
+        150,
+        200
+      ],
+      "variants": [
+        {
+          "code": "04",
+          "label": "04 – Cover on outside of radius, Cover on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            62,
+            86,
+            102,
+            125
+          ],
+          "radii": [
+            80,
+            100,
+            125,
+            150,
+            200
+          ],
+          "stayVariants": [
+            "0"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "36G"
+    },
+    {
+      "code": "0410",
+      "name": "MP 41",
+      "orderKeyComboCount": 924,
+      "pitchMm": 77.0,
+      "hiMm": 42.0,
+      "hgMm": 62.0,
+      "installHeightMinMm": 212.0,
+      "installHeightMaxMm": 662.0,
+      "minBiMm": 45.0,
+      "maxBiMm": 496.0,
+      "minBaMm": 77.0,
+      "maxBaMm": 528.0,
+      "baOffsetMm": 32.0,
+      "minRadiusMm": 75.0,
+      "maxRadiusMm": 300.0,
+      "maxLoadKgM": 30.0,
+      "maxSelfSupportingM": 6.0,
+      "maxGlidingM": 120.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0410 – MP 41",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.84,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 169,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        45,
+        57,
+        62,
+        71,
+        84,
+        93,
+        96,
+        104,
+        107,
+        121,
+        133,
+        144,
+        146,
+        158,
+        164,
+        171,
+        182,
+        196,
+        208,
+        220,
+        233,
+        246,
+        252,
+        258,
+        296,
+        346,
+        350,
+        358,
+        371,
+        396,
+        421,
+        446,
+        496
+      ],
+      "radii": [
+        75,
+        90,
+        120,
+        150,
+        200,
+        250,
+        300
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            45,
+            57,
+            62,
+            71,
+            84,
+            93,
+            96,
+            104,
+            107,
+            121,
+            133,
+            144,
+            146,
+            158,
+            164,
+            171,
+            182,
+            196,
+            208,
+            220,
+            233,
+            246,
+            252,
+            258,
+            296,
+            346,
+            350,
+            358,
+            371,
+            396,
+            421,
+            446,
+            496
+          ],
+          "radii": [
+            75,
+            90,
+            120,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "41"
+    },
+    {
+      "code": "0412",
+      "name": "MP 41.2",
+      "orderKeyComboCount": 1188,
+      "pitchMm": 77.0,
+      "hiMm": 42.0,
+      "hgMm": 62.0,
+      "installHeightMinMm": 227.0,
+      "installHeightMaxMm": 777.0,
+      "minBiMm": 45.0,
+      "maxBiMm": 496.0,
+      "minBaMm": 77.0,
+      "maxBaMm": 528.0,
+      "baOffsetMm": 32.0,
+      "minRadiusMm": 75.0,
+      "maxRadiusMm": 350.0,
+      "maxLoadKgM": 30.0,
+      "maxSelfSupportingM": 6.0,
+      "maxGlidingM": 120.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0412 – MP 41.2",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.84,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 169,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        45,
+        57,
+        62,
+        71,
+        84,
+        93,
+        96,
+        104,
+        107,
+        121,
+        133,
+        144,
+        146,
+        158,
+        164,
+        171,
+        182,
+        196,
+        208,
+        220,
+        233,
+        246,
+        252,
+        258,
+        296,
+        346,
+        350,
+        358,
+        371,
+        396,
+        421,
+        446,
+        496
+      ],
+      "radii": [
+        75,
+        90,
+        120,
+        150,
+        175,
+        200,
+        250,
+        300,
+        350
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            45,
+            57,
+            62,
+            71,
+            84,
+            93,
+            96,
+            104,
+            107,
+            121,
+            133,
+            144,
+            146,
+            158,
+            164,
+            171,
+            182,
+            196,
+            208,
+            220,
+            233,
+            246,
+            252,
+            258,
+            296,
+            346,
+            350,
+            358,
+            371,
+            396,
+            421,
+            446,
+            496
+          ],
+          "radii": [
+            75,
+            90,
+            120,
+            150,
+            175,
+            200,
+            250,
+            300,
+            350
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "41.2"
+    },
+    {
+      "code": "0413",
+      "name": "MP 41.3",
+      "orderKeyComboCount": 108,
+      "pitchMm": 77.0,
+      "hiMm": 38.0,
+      "hgMm": 62.0,
+      "installHeightMinMm": 377.0,
+      "installHeightMaxMm": 777.0,
+      "minBiMm": 84.0,
+      "maxBiMm": 296.0,
+      "minBaMm": 116.0,
+      "maxBaMm": 328.0,
+      "baOffsetMm": 32.0,
+      "minRadiusMm": 150.0,
+      "maxRadiusMm": 350.0,
+      "maxLoadKgM": 30.0,
+      "maxSelfSupportingM": 6.0,
+      "maxGlidingM": 120.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0413 – MP 41.3",
+      "family": "Closed / TubeLine",
+      "selfWeightKgM": 1.01,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 169,
+      "hasOpenStay": false,
+      "hasClosedLid": true,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        84,
+        96,
+        121,
+        146,
+        171,
+        182,
+        196,
+        246,
+        296
+      ],
+      "radii": [
+        150,
+        175,
+        200,
+        250,
+        300,
+        350
+      ],
+      "variants": [
+        {
+          "code": "44",
+          "label": "44 – Cover on outside of radius, Cover on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            84,
+            96,
+            121,
+            146,
+            171,
+            182,
+            196,
+            246,
+            296
+          ],
+          "radii": [
+            150,
+            175,
+            200,
+            250,
+            300,
+            350
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "41.3"
+    },
+    {
+      "code": "0420",
+      "name": "MP 420",
+      "orderKeyComboCount": 2816,
+      "pitchMm": 67.0,
+      "hiMm": 42.0,
+      "hgMm": 65.0,
+      "installHeightMinMm": 231.0,
+      "installHeightMaxMm": 781.0,
+      "minBiMm": 50.0,
+      "maxBiMm": 400.0,
+      "minBaMm": 78.0,
+      "maxBaMm": 428.0,
+      "baOffsetMm": 28.0,
+      "minRadiusMm": 75.0,
+      "maxRadiusMm": 350.0,
+      "maxLoadKgM": 50.0,
+      "maxSelfSupportingM": 8.0,
+      "maxGlidingM": 250.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0420 – MP 420",
+      "family": "EVOCHAIN MAX",
+      "selfWeightKgM": 0.9,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 147,
+      "hasOpenStay": true,
+      "hasClosedLid": true,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        50,
+        68,
+        75,
+        87,
+        97,
+        100,
+        108,
+        112,
+        125,
+        137,
+        150,
+        162,
+        168,
+        175,
+        187,
+        200,
+        212,
+        225,
+        237,
+        250,
+        262,
+        275,
+        287,
+        300,
+        312,
+        325,
+        337,
+        350,
+        362,
+        375,
+        387,
+        400
+      ],
+      "radii": [
+        75,
+        100,
+        115,
+        125,
+        150,
+        160,
+        175,
+        200,
+        250,
+        300,
+        350
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            50,
+            68,
+            75,
+            87,
+            97,
+            100,
+            108,
+            112,
+            125,
+            137,
+            150,
+            162,
+            168,
+            175,
+            187,
+            200,
+            212,
+            225,
+            237,
+            250,
+            262,
+            275,
+            287,
+            300,
+            312,
+            325,
+            337,
+            350,
+            362,
+            375,
+            387,
+            400
+          ],
+          "radii": [
+            75,
+            100,
+            115,
+            125,
+            150,
+            160,
+            175,
+            200,
+            250,
+            300,
+            350
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "0",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "code": "44",
+          "label": "44 – Cover on outside of radius, Cover on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            75,
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "radii": [
+            125,
+            150,
+            160,
+            175,
+            200,
+            250,
+            300,
+            350
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA",
+        "2": "2 – Polyamide (without damper)",
+        "3": "3 – Polyamide (with damper)"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "420"
+    },
+    {
+      "code": "0430",
+      "name": "MP 43G",
+      "orderKeyComboCount": 60,
+      "pitchMm": 75.5,
+      "hiMm": 38.0,
+      "hgMm": 62.0,
+      "installHeightMinMm": 325.0,
+      "installHeightMaxMm": 875.0,
+      "minBiMm": 62.0,
+      "maxBiMm": 182.0,
+      "minBaMm": 95.0,
+      "maxBaMm": 215.0,
+      "baOffsetMm": 33.0,
+      "minRadiusMm": 125.0,
+      "maxRadiusMm": 400.0,
+      "maxLoadKgM": 10.0,
+      "maxSelfSupportingM": 4.0,
+      "maxGlidingM": 50.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0430 – MP 43G",
+      "family": "Closed / TubeLine",
+      "selfWeightKgM": 0.91,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 166,
+      "hasOpenStay": false,
+      "hasClosedLid": true,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        62,
+        84,
+        105,
+        144,
+        182
+      ],
+      "radii": [
+        125,
+        150,
+        200,
+        250,
+        300,
+        400
+      ],
+      "variants": [
+        {
+          "code": "44",
+          "label": "44 – Cover on outside of radius, Cover on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            62,
+            84,
+            105,
+            144,
+            182
+          ],
+          "radii": [
+            125,
+            150,
+            200,
+            250,
+            300,
+            400
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "43G"
+    },
+    {
+      "code": "0440",
+      "name": "MP 44",
+      "orderKeyComboCount": 168,
+      "pitchMm": 75.5,
+      "hiMm": 40.0,
+      "hgMm": 60.0,
+      "installHeightMinMm": 253.0,
+      "installHeightMaxMm": 873.0,
+      "minBiMm": 45.0,
+      "maxBiMm": 182.0,
+      "minBaMm": 78.0,
+      "maxBaMm": 215.0,
+      "baOffsetMm": 33.0,
+      "minRadiusMm": 90.0,
+      "maxRadiusMm": 400.0,
+      "maxLoadKgM": 10.0,
+      "maxSelfSupportingM": 4.0,
+      "maxGlidingM": 50.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0440 – MP 44",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.81,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 166,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        45,
+        62,
+        84,
+        105,
+        144,
+        182
+      ],
+      "radii": [
+        90,
+        125,
+        150,
+        200,
+        250,
+        300,
+        400
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            45,
+            62,
+            84,
+            105,
+            144,
+            182
+          ],
+          "radii": [
+            90,
+            125,
+            150,
+            200,
+            250,
+            300,
+            400
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "44"
+    },
+    {
+      "code": "0451",
+      "name": "MP 45.1",
+      "orderKeyComboCount": 280,
+      "pitchMm": 67.0,
+      "hiMm": 45.0,
+      "hgMm": 62.0,
+      "installHeightMinMm": 232.0,
+      "installHeightMaxMm": 682.0,
+      "minBiMm": 50.0,
+      "maxBiMm": 250.0,
+      "minBaMm": 70.0,
+      "maxBaMm": 270.0,
+      "baOffsetMm": 20.0,
+      "minRadiusMm": 75.0,
+      "maxRadiusMm": 300.0,
+      "maxLoadKgM": 13.0,
+      "maxSelfSupportingM": 6.4,
+      "maxGlidingM": 80.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0451 – MP 45.1",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.86,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 147,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        50,
+        75,
+        100,
+        115,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250
+      ],
+      "radii": [
+        75,
+        100,
+        125,
+        150,
+        200,
+        250,
+        300
+      ],
+      "variants": [
+        {
+          "code": "01",
+          "label": "01 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on outside of radius",
+          "innerWidths": [
+            50,
+            75,
+            100,
+            115,
+            125,
+            150,
+            175,
+            200,
+            225,
+            250
+          ],
+          "radii": [
+            75,
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "2": "2 – Polyamide (without damper)",
+        "3": "3 – Polyamide (with damper)"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "45.1"
+    },
+    {
+      "code": "0452",
+      "name": "MP 45.2",
+      "orderKeyComboCount": 280,
+      "pitchMm": 67.0,
+      "hiMm": 45.0,
+      "hgMm": 62.0,
+      "installHeightMinMm": 232.0,
+      "installHeightMaxMm": 682.0,
+      "minBiMm": 50.0,
+      "maxBiMm": 250.0,
+      "minBaMm": 70.0,
+      "maxBaMm": 270.0,
+      "baOffsetMm": 20.0,
+      "minRadiusMm": 75.0,
+      "maxRadiusMm": 300.0,
+      "maxLoadKgM": 13.0,
+      "maxSelfSupportingM": 6.4,
+      "maxGlidingM": 0.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0452 – MP 45.2",
+      "family": "MultiLine",
+      "selfWeightKgM": 0.86,
+      "safetyMarginSvMm": 30,
+      "bracketLengthKaMm": 147,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": false,
+      "supportsGuideChannel": false,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 0.0,
+      "maxAccelGlideMps2": 0.0,
+      "innerWidths": [
+        50,
+        75,
+        100,
+        115,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250
+      ],
+      "radii": [
+        75,
+        100,
+        125,
+        150,
+        200,
+        250,
+        300
+      ],
+      "variants": [
+        {
+          "code": "02",
+          "label": "02 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside of radius",
+          "innerWidths": [
+            50,
+            75,
+            100,
+            115,
+            125,
+            150,
+            175,
+            200,
+            225,
+            250
+          ],
+          "radii": [
+            75,
+            100,
+            125,
+            150,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "2": "2 – Polyamide (without damper)",
+        "3": "3 – Polyamide (with damper)"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "45.2"
+    },
+    {
+      "code": "0521",
+      "name": "MP 52.1",
+      "orderKeyComboCount": 792,
+      "pitchMm": 91.0,
+      "hiMm": 52.0,
+      "hgMm": 75.0,
+      "installHeightMinMm": 291.0,
+      "installHeightMaxMm": 791.0,
+      "minBiMm": 45.0,
+      "maxBiMm": 496.0,
+      "minBaMm": 77.0,
+      "maxBaMm": 528.0,
+      "baOffsetMm": 32.0,
+      "minRadiusMm": 100.0,
+      "maxRadiusMm": 350.0,
+      "maxLoadKgM": 50.0,
+      "maxSelfSupportingM": 7.0,
+      "maxGlidingM": 155.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0521 – MP 52.1",
+      "family": "MultiLine",
+      "selfWeightKgM": 1.01,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 200,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        45,
+        57,
+        62,
+        71,
+        84,
+        93,
+        96,
+        104,
+        107,
+        121,
+        133,
+        144,
+        146,
+        158,
+        164,
+        171,
+        182,
+        196,
+        208,
+        220,
+        233,
+        246,
+        252,
+        258,
+        296,
+        346,
+        350,
+        358,
+        371,
+        396,
+        421,
+        446,
+        496
+      ],
+      "radii": [
+        100,
+        150,
+        200,
+        250,
+        300,
+        350
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            45,
+            57,
+            62,
+            71,
+            84,
+            93,
+            96,
+            104,
+            107,
+            121,
+            133,
+            144,
+            146,
+            158,
+            164,
+            171,
+            182,
+            196,
+            208,
+            220,
+            233,
+            246,
+            252,
+            258,
+            296,
+            346,
+            350,
+            358,
+            371,
+            396,
+            421,
+            446,
+            496
+          ],
+          "radii": [
+            100,
+            150,
+            200,
+            250,
+            300,
+            350
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "52.1"
+    },
+    {
+      "code": "0522",
+      "name": "MP 52.2",
+      "orderKeyComboCount": 924,
+      "pitchMm": 91.0,
+      "hiMm": 52.0,
+      "hgMm": 75.0,
+      "installHeightMinMm": 291.0,
+      "installHeightMaxMm": 791.0,
+      "minBiMm": 45.0,
+      "maxBiMm": 496.0,
+      "minBaMm": 77.0,
+      "maxBaMm": 528.0,
+      "baOffsetMm": 32.0,
+      "minRadiusMm": 100.0,
+      "maxRadiusMm": 350.0,
+      "maxLoadKgM": 50.0,
+      "maxSelfSupportingM": 7.0,
+      "maxGlidingM": 155.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0522 – MP 52.2",
+      "family": "MultiLine",
+      "selfWeightKgM": 1.01,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 200,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        45,
+        57,
+        62,
+        71,
+        84,
+        93,
+        96,
+        104,
+        107,
+        121,
+        133,
+        144,
+        146,
+        158,
+        164,
+        171,
+        182,
+        196,
+        208,
+        220,
+        233,
+        246,
+        252,
+        258,
+        296,
+        346,
+        350,
+        358,
+        371,
+        396,
+        421,
+        446,
+        496
+      ],
+      "radii": [
+        100,
+        150,
+        175,
+        200,
+        250,
+        300,
+        350
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            45,
+            57,
+            62,
+            71,
+            84,
+            93,
+            96,
+            104,
+            107,
+            121,
+            133,
+            144,
+            146,
+            158,
+            164,
+            171,
+            182,
+            196,
+            208,
+            220,
+            233,
+            246,
+            252,
+            258,
+            296,
+            346,
+            350,
+            358,
+            371,
+            396,
+            421,
+            446,
+            496
+          ],
+          "radii": [
+            100,
+            150,
+            175,
+            200,
+            250,
+            300,
+            350
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "0",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA",
+        "2": "2 – Polyamide (without damper)",
+        "3": "3 – Polyamide (with damper)"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "52.2"
+    },
+    {
+      "code": "0523",
+      "name": "MP 52.3",
+      "orderKeyComboCount": 120,
+      "pitchMm": 91.0,
+      "hiMm": 48.0,
+      "hgMm": 75.0,
+      "installHeightMinMm": 391.0,
+      "installHeightMaxMm": 791.0,
+      "minBiMm": 62.0,
+      "maxBiMm": 346.0,
+      "minBaMm": 94.0,
+      "maxBaMm": 378.0,
+      "baOffsetMm": 32.0,
+      "minRadiusMm": 150.0,
+      "maxRadiusMm": 350.0,
+      "maxLoadKgM": 50.0,
+      "maxSelfSupportingM": 7.0,
+      "maxGlidingM": 155.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0523 – MP 52.3",
+      "family": "Closed / TubeLine",
+      "selfWeightKgM": 1.1,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 200,
+      "hasOpenStay": false,
+      "hasClosedLid": true,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        62,
+        96,
+        121,
+        146,
+        182,
+        196,
+        220,
+        246,
+        296,
+        346
+      ],
+      "radii": [
+        150,
+        175,
+        200,
+        250,
+        300,
+        350
+      ],
+      "variants": [
+        {
+          "code": "44",
+          "label": "44 – Cover on outside of radius, Cover on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            62,
+            96,
+            121,
+            146,
+            182,
+            196,
+            220,
+            246,
+            296,
+            346
+          ],
+          "radii": [
+            150,
+            175,
+            200,
+            250,
+            300,
+            350
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA",
+        "2": "2 – Polyamide (without damper)",
+        "3": "3 – Polyamide (with damper)"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "52.3"
+    },
+    {
+      "code": "0524",
+      "name": "MP 52.4",
+      "orderKeyComboCount": 2112,
+      "pitchMm": 91.0,
+      "hiMm": 52.0,
+      "hgMm": 75.0,
+      "installHeightMinMm": 295.0,
+      "installHeightMaxMm": 695.0,
+      "minBiMm": 45.0,
+      "maxBiMm": 496.0,
+      "minBaMm": 71.0,
+      "maxBaMm": 522.0,
+      "baOffsetMm": 26.0,
+      "minRadiusMm": 100.0,
+      "maxRadiusMm": 300.0,
+      "maxLoadKgM": 40.0,
+      "maxSelfSupportingM": 6.5,
+      "maxGlidingM": 30.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0524 – MP 52.4",
+      "family": "MultiLine",
+      "selfWeightKgM": 1.01,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 200,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        45,
+        57,
+        62,
+        71,
+        84,
+        93,
+        96,
+        104,
+        107,
+        121,
+        133,
+        144,
+        146,
+        158,
+        164,
+        171,
+        182,
+        196,
+        208,
+        220,
+        233,
+        246,
+        252,
+        258,
+        296,
+        346,
+        350,
+        358,
+        371,
+        396,
+        421,
+        446,
+        496
+      ],
+      "radii": [
+        100,
+        125,
+        135,
+        150,
+        175,
+        200,
+        250,
+        300
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            45,
+            57,
+            62,
+            71,
+            84,
+            93,
+            96,
+            104,
+            107,
+            121,
+            133,
+            144,
+            146,
+            158,
+            164,
+            171,
+            182,
+            196,
+            208,
+            220,
+            233,
+            246,
+            252,
+            258,
+            296,
+            346,
+            350,
+            358,
+            371,
+            396,
+            421,
+            446,
+            496
+          ],
+          "radii": [
+            100,
+            125,
+            135,
+            150,
+            175,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "2": "2 – Polyamide (without damper)",
+        "3": "3 – Polyamide (with damper)"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "52.4"
+    },
+    {
+      "code": "0525",
+      "name": "MP 52.5",
+      "orderKeyComboCount": 220,
+      "pitchMm": 91.0,
+      "hiMm": 48.0,
+      "hgMm": 75.0,
+      "installHeightMinMm": 395.0,
+      "installHeightMaxMm": 695.0,
+      "minBiMm": 62.0,
+      "maxBiMm": 346.0,
+      "minBaMm": 88.0,
+      "maxBaMm": 372.0,
+      "baOffsetMm": 26.0,
+      "minRadiusMm": 150.0,
+      "maxRadiusMm": 300.0,
+      "maxLoadKgM": 40.0,
+      "maxSelfSupportingM": 6.5,
+      "maxGlidingM": 60.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0525 – MP 52.5",
+      "family": "Closed / TubeLine",
+      "selfWeightKgM": 1.1,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 200,
+      "hasOpenStay": false,
+      "hasClosedLid": true,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        62,
+        96,
+        121,
+        146,
+        182,
+        196,
+        220,
+        246,
+        258,
+        296,
+        346
+      ],
+      "radii": [
+        150,
+        175,
+        200,
+        250,
+        300
+      ],
+      "variants": [
+        {
+          "code": "44",
+          "label": "44 – Cover on outside of radius, Cover on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            62,
+            96,
+            121,
+            146,
+            182,
+            196,
+            220,
+            246,
+            258,
+            296,
+            346
+          ],
+          "radii": [
+            150,
+            175,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "2": "2 – Polyamide (without damper)",
+        "3": "3 – Polyamide (with damper)"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "52.5"
+    },
+    {
+      "code": "0560",
+      "name": "MP 560",
+      "orderKeyComboCount": 2728,
+      "pitchMm": 91.0,
+      "hiMm": 56.0,
+      "hgMm": 85.0,
+      "installHeightMinMm": 375.0,
+      "installHeightMaxMm": 1105.0,
+      "minBiMm": 65.0,
+      "maxBiMm": 400.0,
+      "minBaMm": 99.0,
+      "maxBaMm": 434.0,
+      "baOffsetMm": 34.0,
+      "minRadiusMm": 135.0,
+      "maxRadiusMm": 500.0,
+      "maxLoadKgM": 65.0,
+      "maxSelfSupportingM": 8.5,
+      "maxGlidingM": 250.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0560 – MP 560",
+      "family": "EVOCHAIN MAX",
+      "selfWeightKgM": 1.27,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 200,
+      "hasOpenStay": true,
+      "hasClosedLid": true,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 20.0,
+      "maxAccelSelfMps2": 50.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        65,
+        75,
+        87,
+        100,
+        112,
+        125,
+        137,
+        150,
+        162,
+        169,
+        175,
+        182,
+        187,
+        200,
+        207,
+        212,
+        225,
+        237,
+        250,
+        262,
+        275,
+        287,
+        300,
+        312,
+        325,
+        337,
+        350,
+        362,
+        375,
+        387,
+        400
+      ],
+      "radii": [
+        135,
+        150,
+        175,
+        200,
+        240,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            65,
+            75,
+            87,
+            100,
+            112,
+            125,
+            137,
+            150,
+            162,
+            169,
+            175,
+            182,
+            187,
+            200,
+            207,
+            212,
+            225,
+            237,
+            250,
+            262,
+            275,
+            287,
+            300,
+            312,
+            325,
+            337,
+            350,
+            362,
+            375,
+            387,
+            400
+          ],
+          "radii": [
+            135,
+            150,
+            175,
+            200,
+            240,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "0",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "code": "44",
+          "label": "44 – Cover on outside of radius, Cover on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            100,
+            125,
+            150,
+            200,
+            250,
+            275,
+            300
+          ],
+          "radii": [
+            150,
+            175,
+            200,
+            240,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA",
+        "2": "2 – Polyamide (without damper)",
+        "3": "3 – Polyamide (with damper)"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "560"
+    },
+    {
+      "code": "0621",
+      "name": "MP 62.1",
+      "orderKeyComboCount": 528,
+      "pitchMm": 100.0,
+      "hiMm": 62.0,
+      "hgMm": 94.0,
+      "installHeightMinMm": 414.0,
+      "installHeightMaxMm": 1114.0,
+      "minBiMm": 93.0,
+      "maxBiMm": 518.0,
+      "minBaMm": 125.0,
+      "maxBaMm": 550.0,
+      "baOffsetMm": 32.0,
+      "minRadiusMm": 150.0,
+      "maxRadiusMm": 500.0,
+      "maxLoadKgM": 50.0,
+      "maxSelfSupportingM": 8.0,
+      "maxGlidingM": 155.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0621 – MP 62.1",
+      "family": "PowerLine / HeavyDuty",
+      "selfWeightKgM": 1.58,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 220,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 10.0,
+      "maxAccelSelfMps2": 25.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        93,
+        106,
+        118,
+        131,
+        143,
+        156,
+        168,
+        181,
+        193,
+        206,
+        218,
+        231,
+        243,
+        256,
+        268,
+        293,
+        318,
+        343,
+        368,
+        418,
+        468,
+        518
+      ],
+      "radii": [
+        150,
+        200,
+        250,
+        300,
+        400,
+        500
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            93,
+            106,
+            118,
+            131,
+            143,
+            156,
+            168,
+            181,
+            193,
+            206,
+            218,
+            231,
+            243,
+            256,
+            268,
+            293,
+            318,
+            343,
+            368,
+            418,
+            468,
+            518
+          ],
+          "radii": [
+            150,
+            200,
+            250,
+            300,
+            400,
+            500
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "62.1"
+    },
+    {
+      "code": "0622",
+      "name": "MP 62.2",
+      "orderKeyComboCount": 644,
+      "pitchMm": 100.0,
+      "hiMm": 62.0,
+      "hgMm": 94.0,
+      "installHeightMinMm": 414.0,
+      "installHeightMaxMm": 1114.0,
+      "minBiMm": 93.0,
+      "maxBiMm": 518.0,
+      "minBaMm": 125.0,
+      "maxBaMm": 550.0,
+      "baOffsetMm": 32.0,
+      "minRadiusMm": 150.0,
+      "maxRadiusMm": 500.0,
+      "maxLoadKgM": 50.0,
+      "maxSelfSupportingM": 8.0,
+      "maxGlidingM": 155.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0622 – MP 62.2",
+      "family": "PowerLine / HeavyDuty",
+      "selfWeightKgM": 1.58,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 220,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 10.0,
+      "maxAccelSelfMps2": 25.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        93,
+        106,
+        118,
+        131,
+        143,
+        156,
+        168,
+        181,
+        193,
+        206,
+        218,
+        231,
+        243,
+        250,
+        256,
+        268,
+        293,
+        318,
+        343,
+        368,
+        418,
+        468,
+        518
+      ],
+      "radii": [
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        500
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            93,
+            106,
+            118,
+            131,
+            143,
+            156,
+            168,
+            181,
+            193,
+            206,
+            218,
+            231,
+            243,
+            250,
+            256,
+            268,
+            293,
+            318,
+            343,
+            368,
+            418,
+            468,
+            518
+          ],
+          "radii": [
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            500
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "62.2"
+    },
+    {
+      "code": "0623",
+      "name": "MP 62.3",
+      "orderKeyComboCount": 84,
+      "pitchMm": 100.0,
+      "hiMm": 62.0,
+      "hgMm": 94.0,
+      "installHeightMinMm": 514.0,
+      "installHeightMaxMm": 1114.0,
+      "minBiMm": 118.0,
+      "maxBiMm": 418.0,
+      "minBaMm": 150.0,
+      "maxBaMm": 450.0,
+      "baOffsetMm": 32.0,
+      "minRadiusMm": 200.0,
+      "maxRadiusMm": 500.0,
+      "maxLoadKgM": 50.0,
+      "maxSelfSupportingM": 8.0,
+      "maxGlidingM": 155.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0623 – MP 62.3",
+      "family": "Closed / TubeLine",
+      "selfWeightKgM": 1.75,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 220,
+      "hasOpenStay": false,
+      "hasClosedLid": true,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 10.0,
+      "maxAccelSelfMps2": 25.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        118,
+        143,
+        193,
+        243,
+        293,
+        343,
+        418
+      ],
+      "radii": [
+        200,
+        250,
+        300,
+        350,
+        400,
+        500
+      ],
+      "variants": [
+        {
+          "code": "44",
+          "label": "44 – Cover on outside of radius, Cover on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            118,
+            143,
+            193,
+            243,
+            293,
+            343,
+            418
+          ],
+          "radii": [
+            200,
+            250,
+            300,
+            350,
+            400,
+            500
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "62.3"
+    },
+    {
+      "code": "0624",
+      "name": "MP 62.4",
+      "orderKeyComboCount": 1584,
+      "pitchMm": 91.0,
+      "hiMm": 62.0,
+      "hgMm": 84.0,
+      "installHeightMinMm": 374.0,
+      "installHeightMaxMm": 704.0,
+      "minBiMm": 45.0,
+      "maxBiMm": 496.0,
+      "minBaMm": 71.0,
+      "maxBaMm": 522.0,
+      "baOffsetMm": 26.0,
+      "minRadiusMm": 135.0,
+      "maxRadiusMm": 300.0,
+      "maxLoadKgM": 40.0,
+      "maxSelfSupportingM": 6.8,
+      "maxGlidingM": 30.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0624 – MP 62.4",
+      "family": "PowerLine / HeavyDuty",
+      "selfWeightKgM": 1.14,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 200,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 10.0,
+      "maxAccelSelfMps2": 25.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        45,
+        57,
+        62,
+        71,
+        84,
+        93,
+        96,
+        104,
+        107,
+        121,
+        133,
+        144,
+        146,
+        158,
+        164,
+        171,
+        182,
+        196,
+        208,
+        220,
+        233,
+        246,
+        252,
+        258,
+        296,
+        346,
+        350,
+        358,
+        371,
+        396,
+        421,
+        446,
+        496
+      ],
+      "radii": [
+        135,
+        150,
+        175,
+        200,
+        250,
+        300
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            45,
+            57,
+            62,
+            71,
+            84,
+            93,
+            96,
+            104,
+            107,
+            121,
+            133,
+            144,
+            146,
+            158,
+            164,
+            171,
+            182,
+            196,
+            208,
+            220,
+            233,
+            246,
+            252,
+            258,
+            296,
+            346,
+            350,
+            358,
+            371,
+            396,
+            421,
+            446,
+            496
+          ],
+          "radii": [
+            135,
+            150,
+            175,
+            200,
+            250,
+            300
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "2": "2 – Polyamide (without damper)",
+        "3": "3 – Polyamide (with damper)"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "62.4"
+    },
+    {
+      "code": "0650",
+      "name": "MP 65G",
+      "orderKeyComboCount": 30,
+      "pitchMm": 91.5,
+      "hiMm": 60.0,
+      "hgMm": 80.0,
+      "installHeightMinMm": 495.0,
+      "installHeightMaxMm": 895.0,
+      "minBiMm": 84.0,
+      "maxBiMm": 144.0,
+      "minBaMm": 118.0,
+      "maxBaMm": 178.0,
+      "baOffsetMm": 34.0,
+      "minRadiusMm": 200.0,
+      "maxRadiusMm": 400.0,
+      "maxLoadKgM": 50.0,
+      "maxSelfSupportingM": 7.0,
+      "maxGlidingM": 60.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0650 – MP 65G",
+      "family": "Closed / TubeLine",
+      "selfWeightKgM": 1.3,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 201,
+      "hasOpenStay": false,
+      "hasClosedLid": true,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 10.0,
+      "maxAccelSelfMps2": 25.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        84,
+        105,
+        144
+      ],
+      "radii": [
+        200,
+        240,
+        280,
+        350,
+        400
+      ],
+      "variants": [
+        {
+          "code": "44",
+          "label": "44 – Cover on outside of radius, Cover on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            84,
+            105,
+            144
+          ],
+          "radii": [
+            200,
+            240,
+            280,
+            350,
+            400
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "65G"
+    },
+    {
+      "code": "0660",
+      "name": "MP 66",
+      "orderKeyComboCount": 144,
+      "pitchMm": 91.5,
+      "hiMm": 60.0,
+      "hgMm": 80.0,
+      "installHeightMinMm": 395.0,
+      "installHeightMaxMm": 895.0,
+      "minBiMm": 45.0,
+      "maxBiMm": 182.0,
+      "minBaMm": 79.0,
+      "maxBaMm": 216.0,
+      "baOffsetMm": 34.0,
+      "minRadiusMm": 150.0,
+      "maxRadiusMm": 400.0,
+      "maxLoadKgM": 50.0,
+      "maxSelfSupportingM": 7.0,
+      "maxGlidingM": 60.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0660 – MP 66",
+      "family": "MultiLine",
+      "selfWeightKgM": 1.08,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 201,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 10.0,
+      "maxAccelSelfMps2": 25.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        45,
+        62,
+        84,
+        105,
+        144,
+        182
+      ],
+      "radii": [
+        150,
+        200,
+        240,
+        280,
+        350,
+        400
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            45,
+            62,
+            84,
+            105,
+            144,
+            182
+          ],
+          "radii": [
+            150,
+            200,
+            240,
+            280,
+            350,
+            400
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "66"
+    },
+    {
+      "code": "0720",
+      "name": "MP 72",
+      "orderKeyComboCount": 264,
+      "pitchMm": 100.0,
+      "hiMm": 72.0,
+      "hgMm": 102.0,
+      "installHeightMinMm": 402.0,
+      "installHeightMaxMm": 1102.0,
+      "minBiMm": 93.0,
+      "maxBiMm": 518.0,
+      "minBaMm": 125.0,
+      "maxBaMm": 550.0,
+      "baOffsetMm": 32.0,
+      "minRadiusMm": 150.0,
+      "maxRadiusMm": 500.0,
+      "maxLoadKgM": 50.0,
+      "maxSelfSupportingM": 9.0,
+      "maxGlidingM": 155.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0720 – MP 72",
+      "family": "PowerLine / HeavyDuty",
+      "selfWeightKgM": 1.72,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 220,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 10.0,
+      "maxAccelSelfMps2": 25.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        93,
+        106,
+        118,
+        131,
+        143,
+        156,
+        168,
+        181,
+        193,
+        206,
+        218,
+        231,
+        243,
+        256,
+        268,
+        293,
+        318,
+        343,
+        368,
+        418,
+        468,
+        518
+      ],
+      "radii": [
+        150,
+        200,
+        250,
+        300,
+        400,
+        500
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            93,
+            106,
+            118,
+            131,
+            143,
+            156,
+            168,
+            181,
+            193,
+            206,
+            218,
+            231,
+            243,
+            256,
+            268,
+            293,
+            318,
+            343,
+            368,
+            418,
+            468,
+            518
+          ],
+          "radii": [
+            150,
+            200,
+            250,
+            300,
+            400,
+            500
+          ],
+          "stayVariants": [
+            "0",
+            "2"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "2": "2 – Plastic, half-ridged, with bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "72"
+    },
+    {
+      "code": "0800",
+      "name": "MP 800",
+      "orderKeyComboCount": 1240,
+      "pitchMm": 111.0,
+      "hiMm": 80.0,
+      "hgMm": 110.0,
+      "installHeightMinMm": 480.0,
+      "installHeightMaxMm": 830.0,
+      "minBiMm": 65.0,
+      "maxBiMm": 400.0,
+      "minBaMm": 113.0,
+      "maxBaMm": 448.0,
+      "baOffsetMm": 48.0,
+      "minRadiusMm": 175.0,
+      "maxRadiusMm": 350.0,
+      "maxLoadKgM": 85.0,
+      "maxSelfSupportingM": 10.0,
+      "maxGlidingM": 250.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0800 – MP 800",
+      "family": "EVOCHAIN MAX",
+      "selfWeightKgM": 1.64,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 244,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 10.0,
+      "maxAccelSelfMps2": 25.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        65,
+        75,
+        87,
+        100,
+        112,
+        125,
+        137,
+        150,
+        162,
+        169,
+        175,
+        182,
+        187,
+        200,
+        207,
+        212,
+        225,
+        237,
+        250,
+        262,
+        275,
+        287,
+        300,
+        312,
+        325,
+        337,
+        350,
+        362,
+        375,
+        387,
+        400
+      ],
+      "radii": [
+        175,
+        200,
+        250,
+        300,
+        350
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            65,
+            75,
+            87,
+            100,
+            112,
+            125,
+            137,
+            150,
+            162,
+            169,
+            175,
+            182,
+            187,
+            200,
+            207,
+            212,
+            225,
+            237,
+            250,
+            262,
+            275,
+            287,
+            300,
+            312,
+            325,
+            337,
+            350,
+            362,
+            375,
+            387,
+            400
+          ],
+          "radii": [
+            175,
+            200,
+            250,
+            300,
+            350
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "0",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA",
+        "2": "2 – Polyamide (without damper)",
+        "3": "3 – Polyamide (with damper)"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "800"
+    },
+    {
+      "code": "0822",
+      "name": "MP 82.2",
+      "orderKeyComboCount": 736,
+      "pitchMm": 118.0,
+      "hiMm": 82.0,
+      "hgMm": 112.0,
+      "installHeightMinMm": 442.0,
+      "installHeightMaxMm": 1442.0,
+      "minBiMm": 93.0,
+      "maxBiMm": 518.0,
+      "minBaMm": 138.0,
+      "maxBaMm": 563.0,
+      "baOffsetMm": 45.0,
+      "minRadiusMm": 150.0,
+      "maxRadiusMm": 650.0,
+      "maxLoadKgM": 50.0,
+      "maxSelfSupportingM": 9.0,
+      "maxGlidingM": 155.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0822 – MP 82.2",
+      "family": "PowerLine / HeavyDuty",
+      "selfWeightKgM": 1.89,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 260,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 10.0,
+      "maxAccelSelfMps2": 25.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        93,
+        106,
+        118,
+        131,
+        143,
+        156,
+        168,
+        181,
+        193,
+        206,
+        218,
+        231,
+        243,
+        250,
+        256,
+        268,
+        293,
+        318,
+        343,
+        368,
+        418,
+        468,
+        518
+      ],
+      "radii": [
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        500,
+        650
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            93,
+            106,
+            118,
+            131,
+            143,
+            156,
+            168,
+            181,
+            193,
+            206,
+            218,
+            231,
+            243,
+            250,
+            256,
+            268,
+            293,
+            318,
+            343,
+            368,
+            418,
+            468,
+            518
+          ],
+          "radii": [
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            500,
+            650
+          ],
+          "stayVariants": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias",
+        "2": "2 – Plastic, half-ridged, with bias",
+        "3": "3 – Plastic, half-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "82.2"
+    },
+    {
+      "code": "0823",
+      "name": "MP 82.3",
+      "orderKeyComboCount": 14,
+      "pitchMm": 118.0,
+      "hiMm": 74.0,
+      "hgMm": 112.0,
+      "installHeightMinMm": 542.0,
+      "installHeightMaxMm": 1442.0,
+      "minBiMm": 243.0,
+      "maxBiMm": 243.0,
+      "minBaMm": 288.0,
+      "maxBaMm": 288.0,
+      "baOffsetMm": 45.0,
+      "minRadiusMm": 200.0,
+      "maxRadiusMm": 650.0,
+      "maxLoadKgM": 50.0,
+      "maxSelfSupportingM": 9.0,
+      "maxGlidingM": 155.0,
+      "murrplastikUrl": null,
+      "displayLabel": "0823 – MP 82.3",
+      "family": "Closed / TubeLine",
+      "selfWeightKgM": 3.05,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 260,
+      "hasOpenStay": false,
+      "hasClosedLid": true,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 10.0,
+      "maxAccelSelfMps2": 25.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        243
+      ],
+      "radii": [
+        200,
+        250,
+        300,
+        350,
+        400,
+        500,
+        650
+      ],
+      "variants": [
+        {
+          "code": "44",
+          "label": "44 – Cover on outside of radius, Cover on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            243
+          ],
+          "radii": [
+            200,
+            250,
+            300,
+            350,
+            400,
+            500,
+            650
+          ],
+          "stayVariants": [
+            "0",
+            "1"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "1": "1 – Plastic, full-ridged, without bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "82.3"
+    },
+    {
+      "code": "1022",
+      "name": "MP 102.2",
+      "orderKeyComboCount": 176,
+      "pitchMm": 141.0,
+      "hiMm": 104.0,
+      "hgMm": 135.0,
+      "installHeightMinMm": 635.0,
+      "installHeightMaxMm": 1135.0,
+      "minBiMm": 93.0,
+      "maxBiMm": 518.0,
+      "minBaMm": 139.0,
+      "maxBaMm": 564.0,
+      "baOffsetMm": 46.0,
+      "minRadiusMm": 250.0,
+      "maxRadiusMm": 500.0,
+      "maxLoadKgM": 60.0,
+      "maxSelfSupportingM": 9.4,
+      "maxGlidingM": 155.0,
+      "murrplastikUrl": null,
+      "displayLabel": "1022 – MP 102.2",
+      "family": "PowerLine / HeavyDuty",
+      "selfWeightKgM": 2.27,
+      "safetyMarginSvMm": 50,
+      "bracketLengthKaMm": 310,
+      "hasOpenStay": true,
+      "hasClosedLid": false,
+      "hasAluminumStay": false,
+      "supportsGliding": true,
+      "supportsGuideChannel": true,
+      "maxSpeedSelfMps": 10.0,
+      "maxAccelSelfMps2": 25.0,
+      "maxSpeedGlideMps": 6.0,
+      "maxAccelGlideMps2": 25.0,
+      "innerWidths": [
+        93,
+        106,
+        118,
+        131,
+        143,
+        156,
+        168,
+        181,
+        193,
+        206,
+        218,
+        231,
+        243,
+        256,
+        268,
+        293,
+        318,
+        343,
+        368,
+        418,
+        468,
+        518
+      ],
+      "radii": [
+        250,
+        300,
+        400,
+        500
+      ],
+      "variants": [
+        {
+          "code": "30",
+          "label": "30 – Frame bridge on outside of radius, Frame bridge on inside of radius, Opens on inside and outside of radius",
+          "innerWidths": [
+            93,
+            106,
+            118,
+            131,
+            143,
+            156,
+            168,
+            181,
+            193,
+            206,
+            218,
+            231,
+            243,
+            256,
+            268,
+            293,
+            318,
+            343,
+            368,
+            418,
+            468,
+            518
+          ],
+          "radii": [
+            250,
+            300,
+            400,
+            500
+          ],
+          "stayVariants": [
+            "0",
+            "2"
+          ],
+          "materials": [
+            "0"
+          ]
+        }
+      ],
+      "stayVariantLabels": {
+        "0": "0 – Plastic, full-ridged, with bias",
+        "2": "2 – Plastic, half-ridged, with bias"
+      },
+      "materialLabels": {
+        "0": "0 – PA"
+      },
+      "supportedMaterials": [
+        "PA",
+        "ESD",
+        "UL94/V0",
+        "PP"
+      ],
+      "cadenasTyp": "102.2"
+    }
+  ],
+  "cablePresets": [
+    {
+      "id": "mp-85291007",
+      "articleNo": "85291007",
+      "brand": "Murrplastik",
+      "name": "evocable HDplus PVC 131 12x0,25",
+      "type": "electric",
+      "diameterMm": 8.8,
+      "minBendRadiusMm": 59,
+      "weightKgM": 0.058,
+      "copperKgM": 0.03,
+      "color": "#2563EB"
+    },
+    {
+      "id": "mp-85291012",
+      "articleNo": "85291012",
+      "brand": "Murrplastik",
+      "name": "evocable HDplus PUR 4G1,5 Control",
+      "type": "electric",
+      "diameterMm": 7.6,
+      "minBendRadiusMm": 57,
+      "weightKgM": 0.095,
+      "copperKgM": 0.058,
+      "color": "#0284C7"
+    },
+    {
+      "id": "mp-85291024",
+      "articleNo": "85291024",
+      "brand": "Murrplastik",
+      "name": "evocable Servo PUR 4G2,5 + 2x(2x0,75)",
+      "type": "electric",
+      "diameterMm": 14.2,
+      "minBendRadiusMm": 107,
+      "weightKgM": 0.31,
+      "copperKgM": 0.175,
+      "color": "#EA580C"
+    },
+    {
+      "id": "mp-85291035",
+      "articleNo": "85291035",
+      "brand": "Murrplastik",
+      "name": "evocable Servo Power 4G6,0 Shielded",
+      "type": "electric",
+      "diameterMm": 18.5,
+      "minBendRadiusMm": 140,
+      "weightKgM": 0.56,
+      "copperKgM": 0.31,
+      "color": "#DC2626"
+    },
+    {
+      "id": "mp-85291041",
+      "articleNo": "85291041",
+      "brand": "Murrplastik",
+      "name": "evocable PROFINET Cat5e PUR 2x2x0,34",
+      "type": "electric",
+      "diameterMm": 6.5,
+      "minBendRadiusMm": 50,
+      "weightKgM": 0.064,
+      "copperKgM": 0.032,
+      "color": "#16A34A"
+    },
+    {
+      "id": "mp-85291055",
+      "articleNo": "85291055",
+      "brand": "Murrplastik",
+      "name": "evocable Encoder Feedback PUR 4x2x0,25",
+      "type": "electric",
+      "diameterMm": 9.4,
+      "minBendRadiusMm": 75,
+      "weightKgM": 0.125,
+      "copperKgM": 0.068,
+      "color": "#7C3AED"
+    },
+    {
+      "id": "hose-pneu-8",
+      "articleNo": "PN-PU-08",
+      "brand": "Standard",
+      "name": "Ống khí nén PU Ø8x5.5 mm",
+      "type": "pneumatic",
+      "diameterMm": 8.0,
+      "minBendRadiusMm": 45,
+      "weightKgM": 0.042,
+      "copperKgM": 0.0,
+      "color": "#0EA5E9"
+    },
+    {
+      "id": "hose-pneu-12",
+      "articleNo": "PN-PU-12",
+      "brand": "Standard",
+      "name": "Ống khí nén PU Ø12x8 mm",
+      "type": "pneumatic",
+      "diameterMm": 12.0,
+      "minBendRadiusMm": 65,
+      "weightKgM": 0.088,
+      "copperKgM": 0.0,
+      "color": "#06B6D4"
+    },
+    {
+      "id": "hose-hyd-16",
+      "articleNo": "HYD-2SN-16",
+      "brand": "Standard",
+      "name": "Ống thủy lực cao áp Ø16 mm (DN8)",
+      "type": "hydraulic",
+      "diameterMm": 16.0,
+      "minBendRadiusMm": 115,
+      "weightKgM": 0.42,
+      "copperKgM": 0.0,
+      "color": "#475569"
+    },
+    {
+      "id": "hose-cool-20",
+      "articleNo": "COOL-EPDM-20",
+      "brand": "Standard",
+      "name": "Ống dẫn nước làm mát / dầu Ø20 mm",
+      "type": "misc",
+      "diameterMm": 20.0,
+      "minBendRadiusMm": 150,
+      "weightKgM": 0.35,
+      "copperKgM": 0.0,
+      "color": "#0F766E"
+    }
+  ]
+}

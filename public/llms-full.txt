@@ -11,6 +11,7 @@
 - **Tax ID (MST)**: 1001183742 (Registered: 19/02/2019, Hung Yen Tax Department)
 - **Brand / Digital Catalog**: Protools (https://protools.com.vn/)
 - **Specialized Division**: Murrplastik Vietnam (https://protools.com.vn/murrplastik/)
+- **Interactive Energy Chain Configurator (2D CAD & 41 Series OrderKey)**: [Energy Chain Configurator](https://protools.com.vn/xich-nhua/)
 - **Interactive Robot Dresspack Configurator**: [Robot Dresspack Configurator](https://protools.com.vn/robot-dresspack/)
 - **Interactive KDL Cable Entry Configurator (2D CAD)**: [KDL Configurator](https://protools.com.vn/kdl/)
 - **Interactive KDP Membrane Configurator (On-Demand)**: [KDP Configurator](https://protools.com.vn/kdp/)
@@ -75,7 +76,7 @@ T&T Vina operates hubs in Hanoi and Hung Yen, supporting 2-24 hour delivery for 
 - **Application**: Routing pre-terminated industrial cables (with connectors attached) into electrical cabinets and enclosures without cutting connectors.
 - **Protection Class**: Depending on exact frame/grommet configuration (e.g., IP54 / IP65 per EN 60529 - confirm per model datasheet).
 - **Product Pages**: https://protools.com.vn/murrplastik/ | https://protools.com.vn/san-pham/khung-dinh-tuyen-luon-cap-kdl-e-kdl-e-cho-cap-co-san-jack-mp-kdle-series/ | https://protools.com.vn/san-pham/khung-luon-cap-co-san-dau-noi-mat-do-cao-murrplastik-kdl-d-kdl-h-ip65-mp-kdld-series/
-- **Interactive CAD Configurators**: https://protools.com.vn/kdl/ | https://protools.com.vn/kdp/
+- **Interactive CAD Configurators**: https://protools.com.vn/xich-nhua/ | https://protools.com.vn/kdl/ | https://protools.com.vn/kdp/
 
 ### 4.3. Quick 205 ESD High-Frequency Soldering Station (150W) (SKU: TTPC-0289)
 - **Heating Principle**: High-frequency eddy current electromagnetic heating.

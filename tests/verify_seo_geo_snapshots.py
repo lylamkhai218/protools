@@ -132,7 +132,10 @@ def main() -> None:
     sm_root = ET.fromstring(sm_txt)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [el.text.strip() for el in sm_root.findall(".//s:loc", ns)]
-    assert len(locs) == 156, f"Expected 156 URLs in sitemap.xml (150 + 6 guides), got {len(locs)}"
+    assert len(locs) == 157, f"Expected 157 URLs in sitemap.xml (150 + 6 guides + /xich-nhua/), got {len(locs)}"
+    assert "https://protools.com.vn/xich-nhua/" in locs, "Missing /xich-nhua/ configurator URL in sitemap.xml"
+    xich_html = read_text(DIST / "xich-nhua" / "index.html")
+    assert 'rel="canonical" href="https://protools.com.vn/xich-nhua/"' in xich_html, "Missing self-canonical on /xich-nhua/"
     for u in locs:
         assert u.endswith("/"), f"Sitemap URL missing trailing slash: {u}"
         rel = u.replace("https://protools.com.vn", "").strip("/")

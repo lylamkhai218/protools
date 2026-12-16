@@ -49,6 +49,7 @@ import {
   DresspackPartItem 
 } from '../data/dresspackData';
 import ConduitCadCrossSection, { CableItemForCad } from '../components/ConduitCadCrossSection';
+import RelatedConfiguratorsBar from '../components/RelatedConfiguratorsBar';
 import { Product } from '../types';
 import { useTranslation } from '../i18n/LanguageContext';
 
@@ -1280,6 +1281,17 @@ export default function RobotConfigurator({
           </div>
         </div>
       )}
+
+      {/* 3.5 RELATED CONFIGURATORS SUGGESTION BAR */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-6">
+        <div className="bg-white border border-slate-200 rounded-xs p-4">
+          <RelatedConfiguratorsBar
+            current="robot-dresspack"
+            onNavigate={onNavigate}
+            className="border-t-0 pt-0"
+          />
+        </div>
+      </div>
 
       {/* 4. LIGHTBOX MODAL */}
       {lightboxImage && (

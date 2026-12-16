@@ -28,7 +28,9 @@
     "toolbox_kdl_title": "Kabeldurchführung für konfektionierte Kabel (KDL)",
     "toolbox_kdl_desc": "Teilbare KDL/E & KDL/D Leisten, Tüllen KDT & 2D-CAD-Visualisierung",
     "toolbox_kdp_title": "Kabeldurchführungsplatte für nicht konfektionierte Kabel (KDP)",
-    "toolbox_kdp_desc": "Individuelle Membranplatte KDP on Demand, Lochmatrix & CAD-Zeichnung"
+    "toolbox_kdp_desc": "Individuelle Membranplatte KDP on Demand, Lochmatrix & CAD-Zeichnung",
+    "toolbox_chain_title": "Energiekette Konfigurator (MP Chain)",
+    "toolbox_chain_desc": "41 Murrplastik Kettentypen, 2D-CAD Querschnitt, Bestellschlüssel & BOM"
   },
   "hero": {
     "badge": "B2B-INDUSTRIEGROSSHANDEL VIETNAM",
@@ -142,7 +144,8 @@
     "tax_code_label": "Steuernummer:",
     "map_linhnam_title": "Interaktive Anfahrtskarte (Linh Nam, Hanoi)",
     "map_interactive_sub": "Klicken Sie unten, um die interaktive Karte zu laden",
-    "load_interactive_map": "Interaktive Karte laden"
+    "load_interactive_map": "Interaktive Karte laden",
+    "btn_docs": "Technische Dokumente & Leitfäden"
   },
   "header": {
     "hq_label": "Hauptsitz",
@@ -571,5 +574,10 @@
   "company": {
     "address_hq": "Dorf Tra Hoi, Thai Thuy, Hung Yen (1 km vom Industriepark Lien Ha Thai)",
     "address_wh": "Nr. 11/68/467 Linh Nam, Vinh Hung, Bezirk Hoang Mai, Hanoi"
+  },
+  "mpChain": {
+    "breadcrumb": "Energiekette Konfigurator (MP Chain)",
+    "hero_title": "2D-CAD Energiekette Konfigurator & Bestellschlüssel",
+    "hero_subtitle": "Verfahrweg, Biegeradius und 41 Murrplastik Energiekettentypen (21.704 Bestellschlüssel) automatisch auslegen, 2D-Innenaufteilung prüfen und Stückliste exportieren."
   }
 }

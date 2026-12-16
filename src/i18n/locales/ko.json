@@ -28,7 +28,9 @@
     "toolbox_kdl_title": "커넥터 케이블 인입 시스템 구성기 (KDL)",
     "toolbox_kdl_desc": "분리형 프레임 KDL/E, KDL/D, KDT 그로밋 및 2D CAD 도면",
     "toolbox_kdp_title": "비커넥터 케이블 인입 플레이트 구성기 (KDP)",
-    "toolbox_kdp_desc": "KDP On-Demand 맞춤형 멤브레인 플레이트, 홀 매트릭스 자동 계산"
+    "toolbox_kdp_desc": "KDP On-Demand 맞춤형 멤브레인 플레이트, 홀 매트릭스 자동 계산",
+    "toolbox_chain_title": "케이블 체인 구성기 (MP Chain)",
+    "toolbox_chain_desc": "41개 Murrplastik 체인 시리즈, 2D CAD 단면 배치, OrderKey 및 BOM"
   },
   "hero": {
     "badge": "베트남 B2B 산업용 자동화 장비 총판",
@@ -142,7 +144,8 @@
     "tax_code_label": "사업자등록번호:",
     "map_linhnam_title": "찾아오시는 길 지도 (하노이 린남)",
     "map_interactive_sub": "아래 버튼을 눌러 인터랙티브 지도를 불러오세요",
-    "load_interactive_map": "인터랙티브 지도 불러오기"
+    "load_interactive_map": "인터랙티브 지도 불러오기",
+    "btn_docs": "기술 문서 및 가이드"
   },
   "header": {
     "hq_label": "본사 물류기지",
@@ -571,5 +574,10 @@
   "company": {
     "address_hq": "흥옌성 타이투이 사 차호이 마을 (리엔하타이 산업단지에서 1km)",
     "address_wh": "하노이시 황마이구 빈흥동 린남로 11/68/467"
+  },
+  "mpChain": {
+    "breadcrumb": "케이블 체인 구성기 (MP Chain)",
+    "hero_title": "2D CAD 케이블 체인 구성기 & OrderKey 탐색기",
+    "hero_subtitle": "이동 거리와 곡률 반경을 계산하고 41개 Murrplastik 체인 시리즈(21,704 OrderKey)를 자동 추천하며 2D 단면 배치 및 BOM을 생성합니다."
   }
 }

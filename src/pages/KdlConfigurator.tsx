@@ -41,6 +41,7 @@ import {
 } from '../data/kdlData';
 import { Product } from '../types';
 import { useTranslation } from '../i18n/LanguageContext';
+import RelatedConfiguratorsBar from '../components/RelatedConfiguratorsBar';
 
 interface KdlConfiguratorProps {
   onNavigate: (tab: string, filter?: string, search?: string) => void;
@@ -1476,6 +1477,14 @@ export default function KdlConfigurator({ onNavigate, onAddToCart }: KdlConfigur
             </div>
           </div>
         )}
+
+        <div className="mt-6 bg-white border border-slate-200 rounded-xs p-4">
+          <RelatedConfiguratorsBar
+            current="kdl-configurator"
+            onNavigate={onNavigate}
+            className="border-t-0 pt-0"
+          />
+        </div>
       </div>
 
       {/* Toast Notification */}

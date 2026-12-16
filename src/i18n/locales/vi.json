@@ -28,7 +28,9 @@
     "toolbox_kdl_title": "Cấu hình Luồn Cáp Có Đầu Jack (KDL)",
     "toolbox_kdl_desc": "Khung tháo rời KDL/E, KDL/D, đệm luồn KDT & trực quan hóa 2D CAD",
     "toolbox_kdp_title": "Cấu hình Tấm Luồn Cáp Không Đầu Jack (KDP)",
-    "toolbox_kdp_desc": "Tấm màng cao su KDP On-Demand, tính ma trận lỗ & bản vẽ cơ khí"
+    "toolbox_kdp_desc": "Tấm màng cao su KDP On-Demand, tính ma trận lỗ & bản vẽ cơ khí",
+    "toolbox_chain_title": "Cấu hình Xích Nhựa Dẫn Cáp (MP Chain)",
+    "toolbox_chain_desc": "41 dòng xích nhựa Murrplastik, mặt cắt 2D CAD, OrderKey & BOM"
   },
   "hero": {
     "badge": "TỔNG KHO PHÂN PHỐI THIẾT BỊ B2B",
@@ -142,7 +144,8 @@
     "tax_code_label": "Mã số thuế:",
     "map_linhnam_title": "Bản Đồ Chỉ Đường Trực Tiếp (Lĩnh Nam, Hà Nội)",
     "map_interactive_sub": "Bấm nút bên dưới để mở bản đồ tương tác",
-    "load_interactive_map": "Tải Bản Đồ Tương Tác"
+    "load_interactive_map": "Tải Bản Đồ Tương Tác",
+    "btn_docs": "Tài liệu kỹ thuật & Hướng dẫn"
   },
   "header": {
     "hq_label": "Trụ sở",
@@ -571,5 +574,10 @@
   "company": {
     "address_hq": "Thôn Trà Hồi - Xã Thái Thụy - Tỉnh Hưng Yên (cách khu công nghiệp Liên Hà Thái 1km)",
     "address_wh": "Số 11/68/467 Lĩnh Nam, Phường Vĩnh Hưng, Quận Hoàng Mai, TP. Hà Nội"
+  },
+  "mpChain": {
+    "breadcrumb": "Cấu hình Xích Nhựa Dẫn Cáp (MP Chain)",
+    "hero_title": "Cấu Hình Xích Nhựa Dẫn Cáp 2D CAD & OrderKey",
+    "hero_subtitle": "Tính toán hành trình, bán kính uốn, tự động chọn trong 41 dòng xích nhựa luồn dây điện Murrplastik, vẽ mặt cắt 2D kéo-thả cáp/vách ngăn và xuất BOM báo giá kho Hà Nội."
   }
 }

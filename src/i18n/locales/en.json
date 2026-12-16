@@ -28,7 +28,9 @@
     "toolbox_kdl_title": "Cable Entry for Pre-assembled Cables (KDL)",
     "toolbox_kdl_desc": "Splittable frames KDL/E, KDL/D, grommets KDT & interactive 2D CAD",
     "toolbox_kdp_title": "Cable Entry Plate for Cables without Plugs (KDP)",
-    "toolbox_kdp_desc": "Custom membrane plate KDP On-Demand, matrix calculation & drawing"
+    "toolbox_kdp_desc": "Custom membrane plate KDP On-Demand, matrix calculation & drawing",
+    "toolbox_chain_title": "Energy Chain Configurator (MP Chain)",
+    "toolbox_chain_desc": "41 Murrplastik chain series, 2D CAD cross-section, OrderKey & BOM"
   },
   "hero": {
     "badge": "MASTER B2B INDUSTRIAL DISTRIBUTOR",
@@ -142,7 +144,8 @@
     "tax_code_label": "Tax ID:",
     "map_linhnam_title": "Interactive Directions Map (Linh Nam, Hanoi)",
     "map_interactive_sub": "Click below to load the interactive map",
-    "load_interactive_map": "Load Interactive Map"
+    "load_interactive_map": "Load Interactive Map",
+    "btn_docs": "Technical Documents & Guides"
   },
   "header": {
     "hq_label": "Headquarters",
@@ -570,6 +573,11 @@
   },
   "company": {
     "address_hq": "Tra Hoi Village, Thai Thuy, Hung Yen (1km from Lien Ha Thai Industrial Park)",
-    "address_wh": "No. 11/68/467 Linh Nam, Vinh Hung, Hoang Mai District, Hanoi"
+    "address_wh": "No 11, Alley 68, Lane 467, Linh Nam Street, Vinh Hung Ward, Hanoi City, Vietnam"
+  },
+  "mpChain": {
+    "breadcrumb": "Energy Chain Configurator (MP Chain)",
+    "hero_title": "2D CAD Energy Chain Configurator & OrderKey Explorer",
+    "hero_subtitle": "Calculate travel, bend radius, auto-select across 41 Murrplastik cable drag chain series (21,704 OrderKeys), arrange 2D cavity separators & export BOM."
   }
 }
