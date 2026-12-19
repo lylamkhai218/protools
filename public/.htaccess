@@ -1,5 +1,7 @@
 DirectoryIndex index.html index.php
 Options -Indexes
+AddDefaultCharset UTF-8
+AddCharset utf-8 .txt .md .xml .json .csv .svg
 
 # Block direct HTTP access to error logs, SQL dumps, backups, and internal scripts
 <FilesMatch "(^error_log$|\.(sql|log|db|sqlite|ini|env|bak|bak_.*|old|orig|swp|sh|py|md))$">
