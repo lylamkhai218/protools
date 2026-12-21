@@ -125,7 +125,9 @@ def generate_snapshots():
     ])
 
     home_body = f"""
-    <div id="root"></div>
+    <div id="root">
+      <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">T&amp;T Vina Industrial (Protools) - Thiết Bị Công Nghiệp, Robot Dresspack &amp; Tự Động Hóa</h1>
+    </div>
 
     <!-- SEO & AI SEARCH SEMANTIC DOSSIER (Zero Flashing - 100% Crawlable) -->
     <noscript>

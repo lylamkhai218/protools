@@ -21,6 +21,7 @@ def main() -> None:
 
     # 1. Root dist/index.html checks
     home_html = read_text(DIST / "index.html")
+    assert "<h1" in home_html, "dist/index.html missing <h1> tag for Bing/Google crawlers"
     assert 'id="protools-static-base-schema"' in home_html, "dist/index.html missing protools-static-base-schema id"
     assert 'id="protools-static-faq-schema"' in home_html, "dist/index.html missing protools-static-faq-schema"
     assert 'rel="preload"' in home_html and "fonts.googleapis.com" in home_html, "Google Fonts must load non-blockingly"
