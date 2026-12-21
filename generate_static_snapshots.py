@@ -495,42 +495,76 @@ def generate_snapshots():
             pack_suffix = f" {p['packUnit']}" if p.get("packUnit") else ""
             spec_props.append({"@type": "PropertyValue", "name": "MOQ", "value": f"{p['moq']}{pack_suffix}"})
 
-        product_node = {
-            "@type": "Product",
-            "@id": f"{prod_canonical}#product",
-            "name": name,
-            "url": prod_canonical,
-            "sku": sku,
-            "image": [prod_img],
-            "description": prod_desc,
-            "category": p.get("category") or "Thiết bị công nghiệp",
-            "brand": {
-                "@type": "Brand",
-                "name": p.get("brand", "T&T VINA"),
-            },
-        }
-        if p.get("mpn"):
-            product_node["mpn"] = str(p.get("mpn"))
+        brand_name = p.get("brand", "T&T VINA")
         verified_variants = [v for v in (p.get("variants") or []) if v.get("mpn")]
-        if verified_variants:
-            product_node["model"] = [
-                {
-                    "@type": "ProductModel",
-                    "name": f"{name} ({v.get('name', '')})",
-                    "sku": str(v.get("sku") or v.get("id") or ""),
-                    "mpn": str(v["mpn"]),
-                }
-                for v in verified_variants
-            ]
-        if spec_props:
-            product_node["additionalProperty"] = spec_props
-        if "murrplastik" in (p.get("brand") or "").lower():
-            product_node["manufacturer"] = {
+        identifiers = [
+            {"@type": "PropertyValue", "propertyID": "SKU", "name": "SKU", "value": sku},
+        ]
+        if p.get("mpn"):
+            identifiers.append({"@type": "PropertyValue", "propertyID": "MPN", "name": "MPN", "value": str(p["mpn"])})
+        if p.get("hsCode"):
+            identifiers.append({"@type": "PropertyValue", "propertyID": "HSCode", "name": "HS Code", "value": str(p["hsCode"])})
+        if p.get("moq") is not None:
+            pack_suffix = f" {p['packUnit']}" if p.get("packUnit") else ""
+            identifiers.append({"@type": "PropertyValue", "propertyID": "MOQ", "name": "MOQ", "value": f"{p['moq']}{pack_suffix}"})
+        for v in verified_variants[:30]:
+            identifiers.append({
+                "@type": "PropertyValue",
+                "propertyID": "VariantMPN",
+                "name": str(v.get("name") or v.get("sku") or "Variant"),
+                "value": str(v["mpn"]),
+            })
+        for prop in spec_props:
+            prop_name = str(prop.get("name") or "")
+            if prop_name in ("HS Code", "MOQ"):
+                continue
+            identifiers.append({
+                "@type": "PropertyValue",
+                "name": prop_name,
+                "value": str(prop.get("value") or ""),
+            })
+
+        about_entities = [{"@type": "Brand", "name": brand_name}]
+        if "murrplastik" in brand_name.lower():
+            about_entities.append({
                 "@type": "Organization",
                 "name": "Murrplastik Systemtechnik GmbH",
-            }
+            })
 
-        # Schema @graph: BreadcrumbList + Product (RFQ-compliant: no price:0 or fabricated availability)
+        keyword_parts = [sku, brand_name, p.get("category") or "Thiết bị công nghiệp"]
+        if p.get("mpn"):
+            keyword_parts.append(str(p["mpn"]))
+        keyword_parts.extend(str(v["mpn"]) for v in verified_variants[:12])
+        keywords_str = ", ".join(dict.fromkeys(k for k in keyword_parts if k))
+
+        # RFQ-compliant B2B catalog schema: ItemPage + Thing (zero fake price:0, zero GSC Product Snippet errors)
+        item_page_node = {
+            "@type": "ItemPage",
+            "@id": f"{prod_canonical}#webpage",
+            "name": name,
+            "url": prod_canonical,
+            "description": prod_desc,
+            "inLanguage": "vi",
+            "primaryImageOfPage": {
+                "@type": "ImageObject",
+                "url": prod_img,
+            },
+            "isPartOf": {"@id": f"{BASE_URL}/#website"},
+            "publisher": {"@id": f"{BASE_URL}/#organization"},
+            "about": about_entities,
+            "keywords": keywords_str,
+            "mainEntity": {
+                "@type": "Thing",
+                "@id": f"{prod_canonical}#item",
+                "name": name,
+                "url": prod_canonical,
+                "image": [prod_img],
+                "description": prod_desc,
+                "identifier": identifiers,
+            },
+        }
+
+        # Schema @graph: BreadcrumbList + ItemPage (RFQ-compliant: preserves full SKU/MPN/spec identifiers)
         schema = {
             "@context": "https://schema.org",
             "@graph": [
@@ -542,7 +576,7 @@ def generate_snapshots():
                         {"@type": "ListItem", "position": 3, "name": name, "item": prod_canonical},
                     ],
                 },
-                product_node,
+                item_page_node,
             ],
         }
 

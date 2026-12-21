@@ -170,41 +170,79 @@ export default function SEOHead({
           'value': `${product.moq}${product.packUnit ? ` ${product.packUnit}` : ''}`
         });
       }
-      const productNode: Record<string, unknown> = {
-        '@type': 'Product',
-        '@id': `${pageCanonical}#product`,
-        'name': product.name,
-        'url': pageCanonical,
-        'image': [pageImage],
-        'description': pageDesc,
-        'sku': sku,
-        'brand': {
-          '@type': 'Brand',
-          'name': product.brand || 'T&T VINA Industrial'
-        },
-        'category': product.category || 'Thiết bị công nghiệp',
-      };
-      if (product.mpn) {
-        productNode.mpn = product.mpn;
-      }
+      const brandName = product.brand || 'T&T VINA Industrial';
       const verifiedVariants = (product.variants || []).filter(v => Boolean(v.mpn));
-      if (verifiedVariants.length > 0) {
-        productNode.model = verifiedVariants.map(v => ({
-          '@type': 'ProductModel',
-          'name': `${product.name} (${v.name})`,
-          'sku': v.sku || v.id,
-          'mpn': v.mpn
-        }));
+      const identifiers: Array<Record<string, unknown>> = [
+        { '@type': 'PropertyValue', 'propertyID': 'SKU', 'name': 'SKU', 'value': sku }
+      ];
+      if (product.mpn) {
+        identifiers.push({ '@type': 'PropertyValue', 'propertyID': 'MPN', 'name': 'MPN', 'value': product.mpn });
       }
-      if (specProperties.length > 0) {
-        productNode.additionalProperty = specProperties;
+      if (product.hsCode) {
+        identifiers.push({ '@type': 'PropertyValue', 'propertyID': 'HSCode', 'name': 'HS Code', 'value': product.hsCode });
       }
-      if ((product.brand || '').toLowerCase().includes('murrplastik')) {
-        productNode.manufacturer = {
+      if (product.moq !== undefined) {
+        identifiers.push({
+          '@type': 'PropertyValue',
+          'propertyID': 'MOQ',
+          'name': 'MOQ',
+          'value': `${product.moq}${product.packUnit ? ` ${product.packUnit}` : ''}`
+        });
+      }
+      verifiedVariants.slice(0, 30).forEach(v => {
+        identifiers.push({
+          '@type': 'PropertyValue',
+          'propertyID': 'VariantMPN',
+          'name': v.name || v.sku || v.id,
+          'value': v.mpn
+        });
+      });
+      specProperties.forEach(prop => {
+        if (prop.name === 'HS Code' || prop.name === 'MOQ') return;
+        identifiers.push(prop);
+      });
+      const aboutEntities: Array<Record<string, unknown>> = [
+        { '@type': 'Brand', 'name': brandName }
+      ];
+      if (brandName.toLowerCase().includes('murrplastik')) {
+        aboutEntities.push({
           '@type': 'Organization',
           'name': 'Murrplastik Systemtechnik GmbH'
-        };
+        });
       }
+      const keywordParts = Array.from(new Set([
+        sku,
+        brandName,
+        product.category || 'Thiết bị công nghiệp',
+        ...(product.mpn ? [product.mpn] : []),
+        ...verifiedVariants.slice(0, 12).map(v => String(v.mpn))
+      ].filter(Boolean)));
+      // RFQ-compliant B2B catalog schema: ItemPage + Thing (zero fake price:0, zero GSC Product Snippet errors)
+      const itemPageNode: Record<string, unknown> = {
+        '@type': 'ItemPage',
+        '@id': `${pageCanonical}#webpage`,
+        'name': product.name,
+        'url': pageCanonical,
+        'description': pageDesc,
+        'inLanguage': locale === 'vi' ? 'vi' : 'en',
+        'primaryImageOfPage': {
+          '@type': 'ImageObject',
+          'url': pageImage
+        },
+        'isPartOf': { '@id': `${BASE_URL}/#website` },
+        'publisher': { '@id': `${BASE_URL}/#organization` },
+        'about': aboutEntities,
+        'keywords': keywordParts.join(', '),
+        'mainEntity': {
+          '@type': 'Thing',
+          '@id': `${pageCanonical}#item`,
+          'name': product.name,
+          'url': pageCanonical,
+          'image': [pageImage],
+          'description': pageDesc,
+          'identifier': identifiers
+        }
+      };
       const productSchema = {
         '@context': 'https://schema.org/',
         '@graph': [
@@ -231,7 +269,7 @@ export default function SEOHead({
               }
             ]
           },
-          productNode
+          itemPageNode
         ]
       };
       scriptTag.textContent = JSON.stringify(productSchema);
