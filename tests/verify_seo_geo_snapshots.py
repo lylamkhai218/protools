@@ -107,6 +107,8 @@ def main() -> None:
         assert "G-VEEJQJ53DS" not in mp_txt, f"{mp_page} still references legacy GA4 G-VEEJQJ53DS"
         if "assets/3d/vec26-booth" not in mp_page.as_posix():
             assert "G-8WD0RV4Y1S" in mp_txt, f"{mp_page} missing unified GA4 G-8WD0RV4Y1S"
+            tm = re.search(r"<title[^>]*>(.*?)</title>", mp_txt, re.S)
+            assert tm and len(re.sub(r"\s+", " ", tm.group(1)).strip()) <= 68, f"{mp_page} title too long"
     for ard_path in (PUBLIC / "ai-catalog.json", PUBLIC / ".well-known" / "ai-catalog.json"):
         assert ard_path.exists(), f"Missing ARD discovery file {ard_path}"
         ard = json.loads(read_text(ard_path))
@@ -140,8 +142,11 @@ def main() -> None:
     assert "xhtml:link" not in sm_txt and "hreflang" not in sm_txt, "sitemap.xml still contains duplicate hreflang links"
     assert "/gio-bao-gia/" not in sm_txt, "sitemap.xml should not list robots-disallowed /gio-bao-gia/"
     sm_root = ET.fromstring(sm_txt)
-    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "i": "http://www.google.com/schemas/sitemap-image/1.1"}
     locs = [el.text.strip() for el in sm_root.findall(".//s:loc", ns)]
+    img_locs = [el.text.strip() for el in sm_root.findall(".//i:loc", ns)]
+    assert len(img_locs) == 122, f"Expected 122 product <image:loc> tags in sitemap.xml, got {len(img_locs)}"
+    assert all(img.startswith("https://") for img in img_locs), "All sitemap <image:loc> URLs must use HTTPS"
     assert len(locs) == 157, f"Expected 157 URLs in sitemap.xml (150 + 6 guides + /xich-nhua/), got {len(locs)}"
     assert "https://protools.com.vn/xich-nhua/" in locs, "Missing /xich-nhua/ configurator URL in sitemap.xml"
     xich_html = read_text(DIST / "xich-nhua" / "index.html")
