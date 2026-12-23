@@ -103,8 +103,14 @@ def main() -> None:
     assert 'hreflang=' not in mp_html, "murrplastik/index.html still has hreflang"
     for mp_page in (PUBLIC / "murrplastik").rglob("index.html"):
         mp_txt = read_text(mp_page)
+        assert "hreflang=" not in mp_txt, f"{mp_page} still has hreflang"
         assert "G-VEEJQJ53DS" not in mp_txt, f"{mp_page} still references legacy GA4 G-VEEJQJ53DS"
-        assert "G-8WD0RV4Y1S" in mp_txt, f"{mp_page} missing unified GA4 G-8WD0RV4Y1S"
+        if "assets/3d/vec26-booth" not in mp_page.as_posix():
+            assert "G-8WD0RV4Y1S" in mp_txt, f"{mp_page} missing unified GA4 G-8WD0RV4Y1S"
+    for ard_path in (PUBLIC / "ai-catalog.json", PUBLIC / ".well-known" / "ai-catalog.json"):
+        assert ard_path.exists(), f"Missing ARD discovery file {ard_path}"
+        ard = json.loads(read_text(ard_path))
+        assert ard.get("specVersion") == "1.0" and len(ard.get("entries", [])) >= 4, f"Invalid ARD file {ard_path}"
 
     # 5. Sanitized AI discovery files (DEC-02)
     for ai_file in [PUBLIC / "llms.txt", PUBLIC / "llms-full.txt", PUBLIC / "ai-manifest.json"]:

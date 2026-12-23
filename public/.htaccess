@@ -62,7 +62,7 @@ AddCharset utf-8 .txt .md .xml .json .csv .svg
     Header set Cache-Control "max-age=7200, public, must-revalidate"
   </FilesMatch>
 
-  <FilesMatch "^(ard|ai-manifest)\.json$">
+  <FilesMatch "^(ard|ai-manifest|ai-catalog)\.json$">
     Header set Access-Control-Allow-Origin "*"
   </FilesMatch>
 

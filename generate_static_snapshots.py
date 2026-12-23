@@ -936,7 +936,7 @@ def generate_snapshots():
         {
             "path": "tai-lieu/huong-dan-chon-robot-dresspack",
             "schema_type": "TechArticle",
-            "title": "Hướng Dẫn Chọn Robot Dresspack R-Tec Liner (MP-1081) vs R-Tec Box (MP-1080) | Protools.com.vn",
+            "title": "Chọn Robot Dresspack R-Tec Liner vs R-Tec Box | Protools",
             "desc": "Hướng dẫn kỹ thuật từ T&T Vina Industrial (Protools.com.vn) chọn hệ thống Robot Dresspack R-Tec Liner (MP-1081) vs R-Tec Box (MP-1080) Murrplastik Đức: PA 12 UL 94 V2, hành trình 350-600 mm, >17.7 triệu chu kỳ.",
             "h1": "Hướng Dẫn Chọn Robot Dresspack R-Tec Liner (MP-1081) vs R-Tec Box (MP-1080) - T&T Vina (Protools)",
             "content": """
@@ -960,7 +960,7 @@ def generate_snapshots():
         {
             "path": "tai-lieu/huong-dan-chon-khung-tam-luon-cap-kdl-kdp",
             "schema_type": "TechArticle",
-            "title": "Hướng Dẫn Chọn Khung KDL & Tấm Màng Luồn Cáp KDP Tủ Điện | T&T Vina (Protools.com.vn)",
+            "title": "Chọn Khung KDL & Tấm Màng Luồn Cáp KDP Tủ Điện | Protools",
             "desc": "So sánh kỹ thuật từ T&T Vina Industrial (Protools.com.vn) về khung luồn cáp chia đôi KDL và tấm màng KDP On-Demand Murrplastik Đức: IP65/IP69K, cáp 2-35 mm.",
             "h1": "Hướng Dẫn Chọn Khung KDL & Tấm Màng Luồn Cáp KDP Tủ Điện - T&T Vina (Protools)",
             "content": """
@@ -983,7 +983,7 @@ def generate_snapshots():
         {
             "path": "tai-lieu/huong-dan-chon-thiet-bi-han-esd-siet-luc-bom-keo-smt",
             "schema_type": "TechArticle",
-            "title": "Hướng Dẫn Chọn Trạm Hàn ESD, Bơm Keo & Thiết Bị Phụ Trợ SMT B2B | T&T Vina (Protools)",
+            "title": "Chọn Trạm Hàn ESD, Bơm Keo & Thiết Bị SMT B2B | Protools",
             "desc": "Chọn trạm hàn cao tần Quick 205 ESD 150W, mũi hàn 500/900M-T, máy bơm keo 983A/SP-982, tô vít HIOS CL-3000/4000, quạt ion SL-001/SL-002 và giao MRO 24h tại Hà Nội, Hưng Yên, Bắc Ninh, Hải Phòng.",
             "h1": "Hướng Dẫn Chọn Trạm Hàn Cao Tần ESD, Bơm Keo, Tô Vít Lực & Vật Tư MRO SMT",
             "content": """
@@ -1008,7 +1008,7 @@ def generate_snapshots():
         {
             "path": "tai-lieu/tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw",
             "schema_type": "TechArticle",
-            "title": "Tiêu Chuẩn Ống Luồn Cáp PA12 / Inox V4A, Khớp Nối KFW/D, Kẹp UHE & Grommet KDT | Protools",
+            "title": "Tiêu Chuẩn Ống PA12 / Inox V4A, KFW/D & KDT | Protools",
             "desc": "So sánh ống Polyamide PA12 không Halogen vs inox V4A (1.4404) FDA/EHEDG, khớp nối KFW/D xoay 360, kẹp 1 mảnh UHE P09-P48, giá đỡ FHS-UHE và grommet tách đôi KDT/ZE+ 3-31 mm.",
             "h1": "Tiêu Chuẩn Ống Luồn Cáp PA12 / Inox V4A, Khớp Nối KFW/D, Kẹp UHE & Bóc Tách Grommet KDT",
             "content": """
@@ -1032,7 +1032,7 @@ def generate_snapshots():
         {
             "path": "tai-lieu/huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc",
             "schema_type": "TechArticle",
-            "title": "Hướng Dẫn Chọn Máy Đo Lực Siết HIOS HP-10, Cắt Băng Dính Zcut-9/RT-3700 & Bộ Kiểm Tra QC | Protools",
+            "title": "Chọn Máy Đo Lực HIOS HP-10 & Zcut-9/RT-3700 | Protools",
             "desc": "Quy trình kiểm tra lực siết tô vít HIOS CL-3000/CL-4000 với HP-10, chọn máy cắt băng dính tự động Zcut-9, RT-3700, M1000S, nhiệt kế Hakko FG101 / Quick 191AD và kính hiển vi SM-3TPZ-144-HD2.",
             "h1": "Hướng Dẫn Chọn Máy Đo Lực Siết HIOS HP-10, Cắt Băng Dính Zcut-9/RT-3700 & Bộ Kiểm Tra QC Điện Tử",
             "content": """
@@ -1055,7 +1055,7 @@ def generate_snapshots():
         {
             "path": "tai-lieu/giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur",
             "schema_type": "TechArticle",
-            "title": "Giải Pháp Dresspack Robot Hàn ABB IRB 6700/7600, Fanuc R-2000iC, KUKA, Cobot UR & CNC | Protools",
+            "title": "Dresspack Robot ABB, Fanuc, KUKA, Cobot UR & CNC | Protools",
             "desc": "Bảo vệ bó cáp 6 trục ABB, Fanuc, KUKA, Yaskawa, Cobot Universal Robots (UR5e, UR10e, UR20) và máy CNC bằng R-Tec Liner PA12, FHS-UHE kèm cấu hình 2D/3D CAD & hóa đơn VAT.",
             "h1": "Giải Pháp Dresspack Robot Hàn ABB IRB 6700/7600, Fanuc R-2000iC, KUKA KR QUANTEC, Cobot UR & CNC",
             "content": """

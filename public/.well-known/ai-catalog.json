@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agenticresourcediscovery.org/schema/v1/ard.json",
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Protools - T&T Vina Industrial B2B Catalog & Engineering Hub",
+    "identifier": "protools.com.vn"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:protools.com.vn:agent-skills:llms-summary",
+      "displayName": "Protools T&T Vina LLM Summary",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://protools.com.vn/llms.txt",
+      "description": "Authorized distributor of Murrplastik Systemtechnik GmbH (Germany) in Vietnam and supplier of Hakko, Quick, HIOS, Zcut, Dr. Schneider, Loctite, Samwon industrial equipment."
+    },
+    {
+      "identifier": "urn:air:protools.com.vn:agent-skills:llms-full",
+      "displayName": "Protools T&T Vina Full Technical Knowledge Base",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://protools.com.vn/llms-full.txt",
+      "description": "Complete technical catalog overview covering 122 product families (297 web variants) and 15,407 Murrplastik reference codes."
+    },
+    {
+      "identifier": "urn:air:protools.com.vn:agent-skills:ai-manifest",
+      "displayName": "Protools AI Manifest JSON",
+      "type": "application/json",
+      "url": "https://protools.com.vn/ai-manifest.json",
+      "description": "Structured JSON manifest of entity verification (MST 1001183742), authorized brands, and RFQ endpoint."
+    },
+    {
+      "identifier": "urn:air:protools.com.vn:agent-skills:catalog-index",
+      "displayName": "Protools Static Catalog Index JSON",
+      "type": "application/json",
+      "url": "https://protools.com.vn/data/catalog_index.json",
+      "description": "Machine-readable public catalog index of 122 product families with SKU, MPN, HS code, MOQ, and technical specifications (no pricing)."
+    }
+  ]
+}
