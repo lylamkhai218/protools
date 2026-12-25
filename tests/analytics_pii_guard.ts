@@ -27,8 +27,28 @@ assert.equal(Array.isArray(mockDataLayer[0]), false, 'dataLayer entry must not b
 assert.equal(mockHeadAppended[0]?.id, 'protools-ga4-script');
 assert.equal(mockHeadAppended[1]?.id, 'protools-meta-pixel-script', 'initAnalytics must also bootstrap Meta Pixel script');
 assert.equal(mockHeadAppended[1]?.src, 'https://connect.facebook.net/en_US/fbevents.js');
-const fbqQueue = ((globalThis as unknown as Record<string, Record<string, { queue?: unknown[][] }>>).window.fbq?.queue) || [];
-assert.deepEqual(fbqQueue[0], ['init', '840930358488787'], 'Meta Pixel must init ID 840930358488787');
+const fbqQueue = ((globalThis as unknown as Record<string, Record<string, { queue?: ArrayLike<unknown>[] }>>).window.fbq?.queue) || [];
+assert.equal(fbqQueue[0]?.[0], 'init', 'Meta Pixel must enqueue init');
+assert.equal(fbqQueue[0]?.[1], '840930358488787', 'Meta Pixel must init ID 840930358488787');
+assert.equal(Object.prototype.toString.call(fbqQueue[0]), '[object Arguments]', 'fbq stub must push Arguments object');
+delete (globalThis as unknown as Record<string, unknown>).window;
+delete (globalThis as unknown as Record<string, unknown>).document;
+
+// 0b. Regression test: when index.html pre-bootstraps GA4, initAnalytics MUST still initialize Meta Pixel
+const mockPreHead: Array<{ id?: string; src?: string }> = [];
+(globalThis as unknown as Record<string, unknown>).window = {
+  location: { hostname: 'protools.com.vn' },
+  __protoolsGa4Bootstrapped: 'G-8WD0RV4Y1S',
+  gtag: () => {},
+  dataLayer: [],
+};
+(globalThis as unknown as Record<string, unknown>).document = {
+  getElementById: (id: string) => (id === 'protools-ga4-script' ? {} : null),
+  createElement: () => ({}),
+  head: { appendChild: (el: { id?: string; src?: string }) => mockPreHead.push(el) },
+};
+initAnalytics();
+assert.equal(mockPreHead[0]?.id, 'protools-meta-pixel-script', 'Meta Pixel must still load when GA4 was pre-bootstrapped inline');
 delete (globalThis as unknown as Record<string, unknown>).window;
 delete (globalThis as unknown as Record<string, unknown>).document;
 

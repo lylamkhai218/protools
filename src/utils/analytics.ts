@@ -42,7 +42,6 @@ const ALLOWED_SAFE_STRING_KEYS = new Set([
 ]);
 
 let initializedMeasurementId: string | null = null;
-let initializedMetaPixelId: string | null = null;
 
 export function getConfiguredMetaPixelId(): string {
   try {
@@ -62,20 +61,19 @@ function initMetaPixel(): string {
 
   const pixelId = getConfiguredMetaPixelId();
   if (!pixelId) return '';
-  if (initializedMetaPixelId === pixelId) return pixelId;
-
   const win = window as unknown as Record<string, unknown>;
   if (win.__protoolsMetaPixelBootstrapped === pixelId && typeof window.fbq === 'function') {
-    initializedMetaPixelId = pixelId;
     return pixelId;
   }
 
   if (typeof window.fbq !== 'function') {
-    const fbqStub = function fbq(...args: unknown[]) {
+    const fbqStub = function fbq() {
       if (fbqStub.callMethod) {
-        fbqStub.callMethod(...args);
+        // eslint-disable-next-line prefer-rest-params
+        fbqStub.callMethod.apply(fbqStub, arguments as unknown as unknown[]);
       } else {
-        fbqStub.queue?.push(args);
+        // eslint-disable-next-line prefer-rest-params
+        fbqStub.queue?.push(arguments);
       }
     } as NonNullable<Window['fbq']>;
     fbqStub.push = fbqStub;
@@ -97,7 +95,6 @@ function initMetaPixel(): string {
   }
 
   win.__protoolsMetaPixelBootstrapped = pixelId;
-  initializedMetaPixelId = pixelId;
   return pixelId;
 }
 
@@ -197,12 +194,20 @@ export function initAnalytics(): string {
   if (LOCALHOST_HOSTS.has(window.location.hostname)) return '';
 
   const measurementId = getConfiguredGa4Id();
-  if (!measurementId) return '';
-  if (initializedMeasurementId === measurementId) return measurementId;
+  if (!measurementId) {
+    initMetaPixel();
+    return '';
+  }
 
   const win = window as unknown as Record<string, unknown>;
+  if (initializedMeasurementId === measurementId) {
+    initMetaPixel();
+    return measurementId;
+  }
+
   if (win.__protoolsGa4Bootstrapped === measurementId && typeof window.gtag === 'function') {
     initializedMeasurementId = measurementId;
+    initMetaPixel();
     return measurementId;
   }
 
