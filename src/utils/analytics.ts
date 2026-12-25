@@ -4,11 +4,21 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    fbq?: ((...args: unknown[]) => void) & {
+      callMethod?: (...args: unknown[]) => void;
+      queue?: unknown[];
+      loaded?: boolean;
+      version?: string;
+      push?: (...args: unknown[]) => void;
+    };
+    _fbq?: unknown;
   }
 }
 
 const DEFAULT_GA4_MEASUREMENT_ID = 'G-8WD0RV4Y1S';
+const DEFAULT_META_PIXEL_ID = '840930358488787';
 const GA4_ID_PATTERN = /^G-[A-Z0-9]{6,16}$/;
+const META_PIXEL_ID_PATTERN = /^\d{10,20}$/;
 const LOCALHOST_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
 const PII_KEY_PATTERN = /(email|mail|phone|tel|mobile|contact|company|customer|fullname|address|location|note|tax|mst|zalo_id|ip_address|hp_fax)/i;
 const EMAIL_VALUE_PATTERN = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
@@ -32,6 +42,114 @@ const ALLOWED_SAFE_STRING_KEYS = new Set([
 ]);
 
 let initializedMeasurementId: string | null = null;
+let initializedMetaPixelId: string | null = null;
+
+export function getConfiguredMetaPixelId(): string {
+  try {
+    const env = (import.meta as unknown as { env?: Record<string, unknown> })?.env;
+    const raw = typeof env?.VITE_META_PIXEL_ID === 'string' && env.VITE_META_PIXEL_ID.trim()
+      ? env.VITE_META_PIXEL_ID.trim()
+      : DEFAULT_META_PIXEL_ID;
+    return META_PIXEL_ID_PATTERN.test(raw) ? raw : '';
+  } catch {
+    return DEFAULT_META_PIXEL_ID;
+  }
+}
+
+function initMetaPixel(): string {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return '';
+  if (LOCALHOST_HOSTS.has(window.location.hostname)) return '';
+
+  const pixelId = getConfiguredMetaPixelId();
+  if (!pixelId) return '';
+  if (initializedMetaPixelId === pixelId) return pixelId;
+
+  const win = window as unknown as Record<string, unknown>;
+  if (win.__protoolsMetaPixelBootstrapped === pixelId && typeof window.fbq === 'function') {
+    initializedMetaPixelId = pixelId;
+    return pixelId;
+  }
+
+  if (typeof window.fbq !== 'function') {
+    const fbqStub = function fbq(...args: unknown[]) {
+      if (fbqStub.callMethod) {
+        fbqStub.callMethod(...args);
+      } else {
+        fbqStub.queue?.push(args);
+      }
+    } as NonNullable<Window['fbq']>;
+    fbqStub.push = fbqStub;
+    fbqStub.loaded = true;
+    fbqStub.version = '2.0';
+    fbqStub.queue = [];
+    window.fbq = fbqStub;
+    if (!window._fbq) window._fbq = fbqStub;
+  }
+
+  window.fbq('init', pixelId);
+
+  if (!document.getElementById('protools-meta-pixel-script')) {
+    const script = document.createElement('script');
+    script.id = 'protools-meta-pixel-script';
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(script);
+  }
+
+  win.__protoolsMetaPixelBootstrapped = pixelId;
+  initializedMetaPixelId = pixelId;
+  return pixelId;
+}
+
+function dispatchMetaPixelEvent(eventName: string, cleanParams: Record<string, string | number | boolean>): void {
+  if (typeof window === 'undefined' || typeof window.fbq !== 'function') return;
+  if (LOCALHOST_HOSTS.has(window.location.hostname)) return;
+
+  switch (eventName) {
+    case 'page_view':
+      window.fbq('track', 'PageView');
+      break;
+    case 'view_item':
+      window.fbq('track', 'ViewContent', {
+        ...(cleanParams.item_id ? { content_ids: [String(cleanParams.item_id)] } : {}),
+        ...(cleanParams.item_name ? { content_name: String(cleanParams.item_name) } : {}),
+        content_type: 'product',
+      });
+      break;
+    case 'search':
+      if (cleanParams.search_term) {
+        window.fbq('track', 'Search', { search_string: String(cleanParams.search_term) });
+      }
+      break;
+    case 'add_to_quote':
+      window.fbq('track', 'AddToCart', {
+        ...(cleanParams.item_id ? { content_ids: [String(cleanParams.item_id)] } : {}),
+        ...(cleanParams.item_name ? { content_name: String(cleanParams.item_name) } : {}),
+        content_type: 'product',
+        ...(typeof cleanParams.quantity === 'number' ? { num_items: cleanParams.quantity } : {}),
+      });
+      break;
+    case 'begin_rfq':
+      window.fbq('track', 'InitiateCheckout', {
+        ...(typeof cleanParams.item_count === 'number' ? { num_items: cleanParams.item_count } : {}),
+      });
+      break;
+    case 'generate_lead':
+      window.fbq('track', 'Lead', {
+        ...(typeof cleanParams.item_count === 'number' ? { num_items: cleanParams.item_count } : {}),
+      });
+      break;
+    case 'click_phone':
+    case 'click_zalo':
+    case 'click_email':
+      window.fbq('track', 'Contact', {
+        ...(cleanParams.channel ? { content_category: String(cleanParams.channel) } : {}),
+      });
+      break;
+    default:
+      break;
+  }
+}
 
 export function getConfiguredGa4Id(): string {
   try {
@@ -109,17 +227,25 @@ export function initAnalytics(): string {
 
   win.__protoolsGa4Bootstrapped = measurementId;
   initializedMeasurementId = measurementId;
+  initMetaPixel();
   return measurementId;
 }
 
 export function trackEvent(eventName: string, params: Record<string, unknown> = {}): boolean {
   if (!eventName || typeof window === 'undefined') return false;
   if (LOCALHOST_HOSTS.has(window.location.hostname)) return false;
-  if (typeof window.gtag !== 'function') return false;
 
   const cleanParams = sanitizeAnalyticsParams(params);
-  window.gtag('event', eventName, cleanParams);
-  return true;
+  let sent = false;
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', eventName, cleanParams);
+    sent = true;
+  }
+  if (typeof window.fbq === 'function') {
+    dispatchMetaPixelEvent(eventName, cleanParams);
+    sent = true;
+  }
+  return sent;
 }
 
 export function trackPageView(pagePath: string, pageTitle?: string): void {

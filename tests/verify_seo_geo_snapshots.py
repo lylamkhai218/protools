@@ -107,6 +107,7 @@ def main() -> None:
         assert "G-VEEJQJ53DS" not in mp_txt, f"{mp_page} still references legacy GA4 G-VEEJQJ53DS"
         if "assets/3d/vec26-booth" not in mp_page.as_posix():
             assert "G-8WD0RV4Y1S" in mp_txt, f"{mp_page} missing unified GA4 G-8WD0RV4Y1S"
+            assert "840930358488787" in mp_txt, f"{mp_page} missing Meta Pixel 840930358488787"
             tm = re.search(r"<title[^>]*>(.*?)</title>", mp_txt, re.S)
             assert tm and len(re.sub(r"\s+", " ", tm.group(1)).strip()) <= 68, f"{mp_page} title too long"
     for ard_path in (PUBLIC / "ai-catalog.json", PUBLIC / ".well-known" / "ai-catalog.json"):

@@ -25,6 +25,10 @@ assert.equal(
 );
 assert.equal(Array.isArray(mockDataLayer[0]), false, 'dataLayer entry must not be a plain Array');
 assert.equal(mockHeadAppended[0]?.id, 'protools-ga4-script');
+assert.equal(mockHeadAppended[1]?.id, 'protools-meta-pixel-script', 'initAnalytics must also bootstrap Meta Pixel script');
+assert.equal(mockHeadAppended[1]?.src, 'https://connect.facebook.net/en_US/fbevents.js');
+const fbqQueue = ((globalThis as unknown as Record<string, Record<string, { queue?: unknown[][] }>>).window.fbq?.queue) || [];
+assert.deepEqual(fbqQueue[0], ['init', '840930358488787'], 'Meta Pixel must init ID 840930358488787');
 delete (globalThis as unknown as Record<string, unknown>).window;
 delete (globalThis as unknown as Record<string, unknown>).document;
 
