@@ -148,6 +148,9 @@ export default function DocumentCenter({ onNavigate }: DocumentCenterProps) {
                       'tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw': 'guide-pa12-kdt',
                       'huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc': 'guide-qc-hios-zcut',
                       'giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur': 'guide-robotics-cnc',
+                      'so-sanh-mui-han-t12-900m-t-500-series': 'guide-soldering-tips',
+                      'huong-dan-chon-xilanh-kim-bom-keo-ong-tron-ab': 'guide-dispensing-consumables',
+                      'huong-dan-chon-phu-kien-cap-robot-va-tu-dien-murrplastik': 'guide-mp-cable-accessories',
                     };
                     onNavigate(tabBySlug[guide.slug] || 'guide-robot-dresspack');
                   }}

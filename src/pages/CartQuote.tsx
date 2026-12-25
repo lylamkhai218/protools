@@ -25,6 +25,7 @@ import { openRfqPrintDocument, triggerRfqDownload } from '../utils/rfqBrowserAct
 import { parseSuccessfulRfqSubmission } from '../utils/rfqSubmissionResponse';
 import { isValidVietnamPhone, normalizeVietnamPhone } from '../utils/phoneValidation';
 import { trackBeginRfq, trackContactClick, trackGenerateLead } from '../utils/analytics';
+import { formatAttributionNote } from '../utils/attribution';
 
 interface CartQuoteProps {
   cartItems: CartItem[];
@@ -230,7 +231,7 @@ export default function CartQuote({
       phone: cleanPhone,
       email: cleanEmail,
       factoryLocation: factoryLocation.trim(),
-      projectNote: projectNote.trim(),
+      projectNote: [projectNote.trim(), formatAttributionNote()].filter(Boolean).join('\n'),
       hp_fax: hpFax,
       totalCount: totalItemsCount,
       items: cartItems.map((item, idx) => ({

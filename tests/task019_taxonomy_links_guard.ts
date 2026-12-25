@@ -47,9 +47,9 @@ for (const doc of TECHNICAL_DOCUMENTS) {
   assert.ok(fs.existsSync(diskPath), `Verified PDF file does not exist on disk: ${diskPath}`);
 }
 
-// 3. Verify Technical Guides TC-01..TC-06 references
+// 3. Verify Technical Guides TC-01..TC-09 references
 const skuSet = new Set(PRODUCTS.map(p => p.sku));
-assert.equal(TECHNICAL_GUIDES.length, 6, 'Expected 6 priority technical guides (TC-01..TC-06)');
+assert.equal(TECHNICAL_GUIDES.length, 9, 'Expected 9 priority technical guides (TC-01..TC-09)');
 for (const guide of TECHNICAL_GUIDES) {
   assert.ok(guide.relatedSkus.length >= 2, `Guide ${guide.code} must link >= 2 related SKUs`);
   for (const sku of guide.relatedSkus) {

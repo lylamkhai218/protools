@@ -6,7 +6,7 @@ export interface TechnicalGuideSpecRow {
 
 export interface TechnicalGuideContent {
   slug: string;
-  code: 'TC-01' | 'TC-02' | 'TC-03' | 'TC-04' | 'TC-05' | 'TC-06';
+  code: 'TC-01' | 'TC-02' | 'TC-03' | 'TC-04' | 'TC-05' | 'TC-06' | 'TC-07' | 'TC-08' | 'TC-09';
   groupCode: 'AUR' | 'KDH' | 'SMT' | 'SUV' | 'QC';
   guideBadge?: string;
   title: string;
@@ -435,6 +435,184 @@ export const TECHNICAL_GUIDES: TechnicalGuideContent[] = [
       body: 'Công ty TNHH Công nghiệp T&T Vina (Protools.com.vn, MST 1001183742) là nhà phân phối ủy quyền chính thức của Murrplastik Systemtechnik GmbH tại Việt Nam, cung cấp đầy đủ CO/CQ, hóa đơn VAT và hỗ trợ kỹ thuật cấu hình 2D/3D CAD cho dây chuyền robot ô tô, cobot UR và gia công CNC.',
       docLabel: 'Xem Giải Pháp Robot Ô Tô Body Shop',
       docHref: '/murrplastik/industries/san-xuat-o-to/'
+    }
+  },
+  {
+    slug: 'so-sanh-mui-han-t12-900m-t-500-series',
+    code: 'TC-07',
+    groupCode: 'SMT',
+    guideBadge: 'T&T Vina Soldering Tip Selection Guide',
+    title: 'So Sánh Mũi Hàn T12, 900M-T & 500 Series (Khác Biệt 2C vs 3C, D, K, I)',
+    subtitle: 'Hướng dẫn kỹ thuật chọn đầu mũi hàn thay thế cho Hakko, Quick cao tần & trạm T12 trên dây chuyền SMT',
+    description:
+      'So sánh mũi hàn 900M-T (Φ6.5 mm / lỗ Φ4.0 mm), mũi hàn T12 tích hợp gia nhiệt (70W / 24V DC) và mũi hàn cao tần 500 Series (Φ6.0 mm / lỗ Φ2.2 mm). Giải thích rõ khác biệt giữa mũi vát 2C và 3C, B, I, K, 2.4D.',
+    canonicalUrl: 'https://protools.com.vn/tai-lieu/so-sanh-mui-han-t12-900m-t-500-series/',
+    directAnswer:
+      'Mũi hàn 2C và 3C đều là đầu vát xéo (chisel/bevel) dòng 900M-T hoặc 500 Series, khác nhau ở đường kính mặt vát: mũi 2C có mặt vát 2 mm phù hợp linh kiện SMD cỡ vừa và chân IC pitch hẹp; mũi 3C (900M-T-3C / 500-3C) có mặt vát 3 mm truyền nhiệt nhanh hơn cho pad lớn, dây đồng to và kéo thiếc drag-soldering. Về chuẩn chân lắp, 900M-T dùng thân ngoài Φ6.5 mm / lỗ Φ4.0 mm, T12 tích hợp điện trở 70W (24V DC) hồi nhiệt nhanh, còn 500 Series (Φ6.0 mm / lỗ Φ2.2 mm) tối ưu cho trạm hàn cao tần.',
+    updatedAt: '2026-12-25',
+    specsTableTitle: 'Bảng So Sánh 3 Hệ Mũi Hàn Phổ Biến Sẵn Kho T&T Vina (Protools.com.vn)',
+    specsHeaders: ['Hệ mũi hàn & SKU', 'Kích thước / Thông số kiểm chứng', 'Ứng dụng & Khuyến nghị chọn mã'],
+    specsRows: [
+      {
+        parameter: 'Mũi hàn 900M-T Series (TTV-900MT-SERIES)',
+        value: 'OD Φ6.5 mm | Lỗ Φ4.0 mm | Các mã: SB, I, B, K, SK, 1C, 2C, 3C, 4C, 0.8D, 1.2D, 1.6D, 2.4D, 3.2D',
+        note: 'Phổ thông cho trạm Hakko 936/937, Quick 936A; 2C vát 2 mm cho SMD, 3C vát 3 mm cho pad lớn & kéo thiếc'
+      },
+      {
+        parameter: 'Mũi hàn T12 Series (TTV-T12-SERIES)',
+        value: '70W (24V DC) | Mã sẵn có: B, B2, BC1, BC1.5, BC2, BC3, BL, C4, D12, D16, D24, K, KR, KU, J02, JL02, I, ILS',
+        note: 'Gia nhiệt tích hợp đầu mũi giúp hồi nhiệt nhanh khi hàn liên tục trên dây chuyền điện tử'
+      },
+      {
+        parameter: 'Mũi hàn cao tần 500 Series (TTV-500-SERIES)',
+        value: 'OD Φ6.0 mm | Lỗ Φ2.2 mm | Mã: 500-2.4D, 500-K, 500-3.2D, 500-SK, 500-B, 500-I, 500-3C, 500-4C',
+        note: 'Chuyên cho trạm hàn cao tần chống tụt nhiệt PCB nhiều lớp, chân mass lớn'
+      }
+    ],
+    checklistTitle: 'Quy Trình 4 Bước Chọn Đúng Mũi Hàn Cho Trạm SMT',
+    checklistSteps: [
+      'Xác nhận chuẩn tay hàn đang dùng: trạm điện trở Hakko 936 (900M-T), trạm T12 (70W / 24V DC) hay trạm cao tần Quick 205 (500 Series).',
+      'Chọn hình dạng đầu mũi theo mối hàn: I/SB cho điểm vi mạch siêu nhỏ; B cho đa năng; 2C/3C/4C vát xéo cho kéo thiếc drag-soldering; 0.8D-3.2D dẹt cho pad dài; K/SK đầu dao cho xử lý cầu thiếc.',
+      'So sánh 2C và 3C: ưu tiên 2C khi khe hở giữa hai hàng chân IC hẹp, nâng lên 3C khi cần trữ thiếc và bù nhiệt nhanh cho dây to.',
+      'Đặt mẫu dùng thử hoặc báo giá BOM theo quy cách túi từ T&T Vina Industrial (MST 1001183742, Zalo 0915.168.824).'
+    ],
+    configurators: [
+      { label: 'Xem Danh Mục Thiết Bị Hàn', href: '/danh-muc/thiet-bi-han/', tab: 'home' },
+      { label: 'Mở Giỏ Báo Giá BOM B2B', href: '/gio-bao-gia/', tab: 'cart' }
+    ],
+    relatedSkus: ['TTV-900MT-SERIES', 'TTV-T12-SERIES', 'TTV-500-SERIES'],
+    pdfDocs: [],
+    caseStudySummary: {
+      heading: 'Cung Ứng Vật Tư Mũi Hàn Tiêu Hao Sẵn Kho Miền Bắc — T&T Vina Industrial',
+      body: 'Công ty TNHH Công nghiệp T&T Vina (Protools.com.vn, MST 1001183742) lưu kho đa dạng các hệ mũi hàn 900M-T, T12 và 500 Series phục vụ nhà máy điện tử tại Hà Nội, Hưng Yên, Bắc Ninh, Hải Phòng kèm hóa đơn VAT đầy đủ.',
+      docLabel: 'Liên Hệ Báo Giá Vật Tư Hàn (0915.168.824)',
+      docHref: '/lien-he/'
+    }
+  },
+  {
+    slug: 'huong-dan-chon-xilanh-kim-bom-keo-ong-tron-ab',
+    code: 'TC-08',
+    groupCode: 'SMT',
+    guideBadge: 'T&T Vina Fluid Dispensing Consumables Guide',
+    title: 'Hướng Dẫn Chọn Xilanh Bơm Keo 3cc-300cc, Kim Inox 8G-30G & Ống Trộn AB RM12-26',
+    subtitle: 'Phân biệt chuẩn Nhật vs chuẩn Mỹ (EFD), chọn cỡ kim inox và vòi trộn tĩnh keo 2 thành phần cho dây chuyền lắp ráp',
+    description:
+      'Tài liệu kỹ thuật chọn vật tư bơm keo công nghiệp từ T&T Vina (Protools.com.vn, MST 1001183742): xilanh 3cc-70cc chuẩn Nhật vs chuẩn Mỹ (EFD), bộ xilanh dung tích lớn 100cc/200cc/300cc nắp Blue, kim inox 8G-30G và vòi trộn AB RM12-26.',
+    canonicalUrl: 'https://protools.com.vn/tai-lieu/huong-dan-chon-xilanh-kim-bom-keo-ong-tron-ab/',
+    directAnswer:
+      'Khi chọn xilanh bơm keo công nghiệp, kỹ sư cần kiểm tra đúng chuẩn nắp hơi và van khóa: xilanh 3cc-70cc chuẩn Nhật Bản (TTV-SYR-JP-3-70) và chuẩn Mỹ/EFD (TTV-SYR-US-3-70) dùng nhựa PP cho dung tích nhỏ-trung; với dây chuyền tiêu hao keo lớn chọn bộ xilanh 100cc, 200cc hoặc 300cc kèm nắp Blue và dây hơi (TTV-SYR-BLUE-100-300). Kết hợp kim inox toàn thân 8G-30G (TTV-NEEDLE-SS-SERIES, chiều dài 13 mm hoặc 25 mm) cho keo độ nhớt cao và vòi trộn tĩnh RM12-26 (26 tầng xoắn, ID 12 mm / OD 16 mm) cho keo 2 thành phần AB.',
+    updatedAt: '2026-12-25',
+    specsTableTitle: 'Bảng Tra Cứu Vật Tư Bơm Keo Sẵn Kho T&T Vina (Protools.com.vn)',
+    specsHeaders: ['Nhóm vật tư & SKU chuẩn', 'Thông số kỹ thuật kiểm chứng', 'Ứng dụng khuyến nghị'],
+    specsRows: [
+      {
+        parameter: 'Xilanh chuẩn Nhật 3cc-70cc (TTV-SYR-JP-3-70)',
+        value: '3cc / 5cc / 10cc / 30cc / 50cc / 70cc | Nhựa PP công nghiệp',
+        note: 'Lắp tương thích cụm nắp adapter và pittong tiêu chuẩn Nhật Bản'
+      },
+      {
+        parameter: 'Xilanh chuẩn Mỹ / EFD 3cc-70cc (TTV-SYR-US-3-70)',
+        value: '3cc / 5cc / 10cc / 30cc / 50cc / 70cc | Nhựa PP tiêu chuẩn EFD',
+        note: 'Đồng bộ với máy bơm keo 983A / SP-982 và dây chuyền theo chuẩn Mỹ'
+      },
+      {
+        parameter: 'Bộ Xilanh lớn 100cc-300cc (TTV-SYR-BLUE-100-300)',
+        value: '100cc / 200cc / 300cc | Gồm ống + pittong + nắp vặn Blue Cap + dây hơi',
+        note: 'Giảm tần suất thay ống khi tra keo, mỡ hoặc silicone sản lượng lớn'
+      },
+      {
+        parameter: 'Kim bơm keo toàn thân Inox (TTV-NEEDLE-SS-SERIES)',
+        value: 'Cỡ 8G - 30G (18 cỡ) | Chiều dài 13 mm (1/2") hoặc 25 mm (1")',
+        note: 'Chịu áp cao, tra keo UV, epoxy, mỡ tản nhiệt và linh kiện khe sâu'
+      },
+      {
+        parameter: 'Vòi trộn tĩnh keo AB (TTV-RM12-26)',
+        value: 'Model RM12-26 | 26 tầng cánh xoắn màu đỏ | ID 12 mm / OD 16 mm',
+        note: 'Trộn đều keo 2 thành phần epoxy, PU, silicone nhờ 26 tầng xoắn đảo chiều'
+      }
+    ],
+    checklistTitle: 'Quy Trình 4 Bước Chọn Đúng Bộ Vật Tư Bơm Keo',
+    checklistSteps: [
+      'Xác định dung tích tiêu hao mỗi ca: chọn 3cc-70cc cho điểm keo chính xác hoặc bộ 100cc-300cc nắp Blue cho trạm đổ keo/tra mỡ liên tục.',
+      'Kiểm tra ren nắp hơi đang lắp trên máy (chuẩn Nhật vs chuẩn Mỹ/EFD) trước khi đặt xilanh tránh lệch khớp nối.',
+      'Chọn cỡ kim inox theo độ nhớt và kích thước điểm keo: số Gauge nhỏ (8G-15G) cho keo đặc/lưu lượng lớn, số lớn (22G-30G) cho điểm nhỏ.',
+      'Với keo 2 thành phần AB, dùng vòi trộn tĩnh RM12-26 và gửi BOM về T&T Vina (MST 1001183742) để nhận báo giá theo số lượng.'
+    ],
+    configurators: [
+      { label: 'Xem Danh Mục Bơm Keo', href: '/danh-muc/dung-cu-bom-keo/', tab: 'home' },
+      { label: 'Mở Giỏ Báo Giá BOM B2B', href: '/gio-bao-gia/', tab: 'cart' }
+    ],
+    relatedSkus: ['TTV-SYR-JP-3-70', 'TTV-SYR-US-3-70', 'TTV-SYR-BLUE-100-300', 'TTV-NEEDLE-SS-SERIES', 'TTV-RM12-26'],
+    pdfDocs: [],
+    caseStudySummary: {
+      heading: 'Đồng Bộ Vật Tư Bơm Keo Tiêu Hao — T&T Vina Industrial',
+      body: 'Công ty TNHH Công nghiệp T&T Vina (Protools.com.vn, MST 1001183742) cung ứng đầy đủ xilanh 3cc-300cc, kim inox 8G-30G và vòi trộn keo AB RM12-26 giao nhanh từ kho Hà Nội và Hưng Yên.',
+      docLabel: 'Liên Hệ Phòng Vật Tư (0915.168.824)',
+      docHref: '/lien-he/'
+    }
+  },
+  {
+    slug: 'huong-dan-chon-phu-kien-cap-robot-va-tu-dien-murrplastik',
+    code: 'TC-09',
+    groupCode: 'AUR',
+    guideBadge: 'Murrplastik AUR / KDH / SUV Accessories Guide',
+    title: 'Hướng Dẫn Chọn Phụ Kiện Cáp Robot & Tủ Điện Murrplastik: KFW/D, ZL, EMV, KH & FHS/EWX 20N',
+    subtitle: 'Bóc tách đúng phụ kiện chuyển hướng ống luồn, giảm lực căng, chống nhiễu tiếp địa EMC và thu hồi lực kéo 20N chính hãng Đức',
+    description:
+      'Tài liệu kỹ thuật từ T&T Vina Industrial (Protools.com.vn, MST 1001183742): hướng dẫn chọn khớp nối góc 90 xoay 360 KFW/D, thanh giảm lực căng ZL, kẹp tiếp địa chống nhiễu EMV (MCS/MSCF/SCFJ), đế giữ cáp KH và bộ thu hồi lực kéo FHS/EWX 20N.',
+    canonicalUrl: 'https://protools.com.vn/tai-lieu/huong-dan-chon-phu-kien-cap-robot-va-tu-dien-murrplastik/',
+    directAnswer:
+      'Ngoài ống luồn cáp và xích dẫn hướng, độ bền hệ cáp robot và tủ điện phụ thuộc vào 5 nhóm phụ kiện Murrplastik Đức sẵn kho tại T&T Vina (Protools.com.vn): khớp nối góc 90 xoay 360 KFW/D (10 mã kích thước) tại điểm bẻ góc, bộ thu hồi lực kéo FHS/EWX 20N (MP-1078) cho ống EWX 21/29 trên tay robot, thanh giảm lực căng ZL (7 mã) bên trong tủ điện, kẹp tiếp địa chống nhiễu EMV (MCS/MSCF/SCFJ, dải 3-35 mm, chuẩn EMC EN 50082-2) và đế giữ cáp KH / chốt hãm BFC (6 mã).',
+    updatedAt: '2026-12-25',
+    specsTableTitle: 'Bảng Tra Cứu 5 Nhóm Phụ Kiện Murrplastik Đức Sẵn Kho T&T Vina',
+    specsHeaders: ['Nhóm phụ kiện & SKU', 'Thông số kỹ thuật kiểm chứng', 'Vị trí lắp đặt & Lợi ích'],
+    specsRows: [
+      {
+        parameter: 'Khớp nối góc 90° xoay 360° KFW/D (MP-KFW-SERIES)',
+        value: '10 mã sẵn kho | KFW/D 11, 16, 21, 29, 36 xoay | Xuất xứ CHLB Đức',
+        note: 'Chống gãy gập ống ruột gà tại vị trí vào tủ điện & mặt bích máy CNC'
+      },
+      {
+        parameter: 'Thu hồi lực kéo FHS / EWX 20N (MP-1078)',
+        value: 'Lực hồi 20N | Phiên bản EWX 21 - 20N và EWX 29 - 20N',
+        note: 'Thu hồi gọn ống luồn cáp robot khi cánh tay về vị trí nghỉ'
+      },
+      {
+        parameter: 'Thanh giảm lực căng cáp ZL (MP-ZL-SERIES)',
+        value: '7 mã sẵn kho | ZL 39, ZL 70, ZL 121, ZL 140 | CHLB Đức',
+        note: 'Ghim chặt dây cáp tránh truyền lực kéo vào domino / cầu đấu PLC'
+      },
+      {
+        parameter: 'Kẹp tiếp địa EMV (MP-EMV-SERIES)',
+        value: 'MCSZ / MCS / MSCF / SCFJ | Dải cáp 3-35 mm | Thép lò xo mạ kẽm, EN 50082-2',
+        note: 'Tiếp địa lớp giáp chống nhiễu EMC cho cáp biến tần & cáp servo'
+      },
+      {
+        parameter: 'Đế giữ cáp KH & chốt BFC (MP-KH-SERIES)',
+        value: '6 mã sẵn kho | KH 2 dán keo, KH 25-170/400 M5, BFC 5.5',
+        note: 'Định tuyến gọn bó dây trên khung nhôm định hình & vách tủ điện'
+      }
+    ],
+    checklistTitle: 'Quy Trình 4 Bước Bóc Tách Phụ Kiện Cáp Robot & Tủ Điện',
+    checklistSteps: [
+      'Xác định vị trí chuyển hướng ống ruột gà để chọn đúng cỡ khớp nối xoay KFW/D (11/16/21/29/36).',
+      'Với robot/cobot cần thu gọn ống mà không lắp bộ hồi vị hành trình dài, chọn FHS/EWX 20N (MP-1078) đúng cỡ ống EWX 21 hoặc EWX 29.',
+      'Trong tủ điện điều khiển, bố trí thanh giảm lực căng ZL ngay sau khung KDL và dùng kẹp EMV (3-35 mm) cho dây có giáp chống nhiễu.',
+      'Dùng đế KH / chốt BFC cố định dây đi tuyến và gửi danh sách SKU về T&T Vina (MST 1001183742) để nhận báo giá kèm CO/CQ chính hãng Đức.'
+    ],
+    configurators: [
+      { label: 'Mở Cấu Hình Robot Dresspack 3D CAD', href: '/robot-dresspack/', tab: 'robot-dresspack' },
+      { label: 'Mở Cấu Hình Xích Nhựa 2D CAD', href: '/xich-nhua/', tab: 'mp-chain-configurator' }
+    ],
+    relatedSkus: ['MP-KFW-SERIES', 'MP-1078', 'MP-ZL-SERIES', 'MP-EMV-SERIES', 'MP-KH-SERIES'],
+    pdfDocs: [
+      { label: 'ISO 9001:2015 Certificate - Murrplastik DEKRA (PDF)', href: '/murrplastik/assets/docs/Certificate-ISO%209001_2015-murrplastik_en.PDF' }
+    ],
+    caseStudySummary: {
+      heading: 'Phụ Kiện Murrplastik Chính Hãng Đức — T&T Vina Industrial',
+      body: 'Công ty TNHH Công nghiệp T&T Vina (Protools.com.vn, MST 1001183742) là đại lý ủy quyền chính thức của Murrplastik Systemtechnik GmbH tại Việt Nam, cung cấp đầy đủ phụ kiện KFW/D, FHS/EWX 20N, ZL, EMV và KH kèm CO/CQ và hóa đơn VAT.',
+      docLabel: 'Xem Toàn Bộ Danh Mục Murrplastik',
+      docHref: '/danh-muc/murrplastik/'
     }
   }
 ];

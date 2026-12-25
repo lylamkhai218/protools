@@ -21,6 +21,7 @@ import { isExcludedSku } from './utils/brandNormalizer';
 import { InAppBrowserNotice } from './components/InAppBrowserNotice';
 import { useTranslation } from './i18n/LanguageContext';
 import { initAnalytics, trackAddToQuote, trackPageView } from './utils/analytics';
+import { captureFirstTouch } from './utils/attribution';
 
 const PromoPopup = React.lazy(() => import('./components/PromoPopup'));
 
@@ -97,6 +98,9 @@ function resolveTabFromPath(pathname: string): string {
   if (cleanPath === '/tai-lieu/tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw') return 'guide-pa12-kdt';
   if (cleanPath === '/tai-lieu/huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc') return 'guide-qc-hios-zcut';
   if (cleanPath === '/tai-lieu/giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur') return 'guide-robotics-cnc';
+  if (cleanPath === '/tai-lieu/so-sanh-mui-han-t12-900m-t-500-series') return 'guide-soldering-tips';
+  if (cleanPath === '/tai-lieu/huong-dan-chon-xilanh-kim-bom-keo-ong-tron-ab') return 'guide-dispensing-consumables';
+  if (cleanPath === '/tai-lieu/huong-dan-chon-phu-kien-cap-robot-va-tu-dien-murrplastik') return 'guide-mp-cable-accessories';
   if (cleanPath.startsWith('/san-pham/')) return 'product-detail';
   return 'home';
 }
@@ -156,6 +160,21 @@ const STATIC_ROUTE_SEO: Record<string, { title: string; description: string; can
     title: 'Giải Pháp Dresspack Robot Hàn ABB IRB 6700/7600, Fanuc R-2000iC, KUKA, Cobot UR & CNC | Protools',
     description: 'Bảo vệ bó cáp 6 trục ABB, Fanuc, KUKA, Yaskawa, Cobot Universal Robots (UR5e, UR10e, UR20) và máy CNC bằng R-Tec Liner PA12, FHS-UHE kèm cấu hình 2D/3D CAD & hóa đơn VAT.',
     canonicalUrl: 'https://protools.com.vn/tai-lieu/giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur/'
+  },
+  'guide-soldering-tips': {
+    title: 'So Sánh Mũi Hàn T12, 900M-T & 500 Series (2C/3C) | Protools',
+    description: 'So sánh mũi hàn 900M-T (OD Φ6.5 mm), T12 tích hợp (70W) và 500 Series cao tần (OD Φ6.0 mm). Phân biệt rõ mũi vát 2C vs 3C, B, I, K, 2.4D.',
+    canonicalUrl: 'https://protools.com.vn/tai-lieu/so-sanh-mui-han-t12-900m-t-500-series/'
+  },
+  'guide-dispensing-consumables': {
+    title: 'Chọn Xilanh 3cc-300cc, Kim Inox & Ống Trộn AB | Protools',
+    description: 'Hướng dẫn chọn xilanh bơm keo 3cc-70cc chuẩn Nhật vs chuẩn Mỹ (EFD), bộ 100cc-300cc nắp Blue, kim inox 8G-30G và vòi trộn keo AB RM12-26.',
+    canonicalUrl: 'https://protools.com.vn/tai-lieu/huong-dan-chon-xilanh-kim-bom-keo-ong-tron-ab/'
+  },
+  'guide-mp-cable-accessories': {
+    title: 'Phụ Kiện Cáp Robot & Tủ Điện Murrplastik Đức | Protools',
+    description: 'Hướng dẫn chọn khớp nối góc 90 xoay 360 KFW/D, thanh giảm lực căng ZL, kẹp tiếp địa EMV (3-35 mm), đế giữ cáp KH và bộ thu hồi FHS/EWX 20N.',
+    canonicalUrl: 'https://protools.com.vn/tai-lieu/huong-dan-chon-phu-kien-cap-robot-va-tu-dien-murrplastik/'
   },
   'cart': {
     title: 'Giỏ Báo Giá B2B Hỏa Tốc | T&T VINA Industrial',
@@ -218,6 +237,7 @@ export default function App() {
   });
 
   useEffect(() => {
+    captureFirstTouch();
     initAnalytics();
   }, []);
 
@@ -311,6 +331,12 @@ export default function App() {
         targetPath = '/tai-lieu/huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc/';
       } else if (tab === 'guide-robotics-cnc') {
         targetPath = '/tai-lieu/giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur/';
+      } else if (tab === 'guide-soldering-tips') {
+        targetPath = '/tai-lieu/so-sanh-mui-han-t12-900m-t-500-series/';
+      } else if (tab === 'guide-dispensing-consumables') {
+        targetPath = '/tai-lieu/huong-dan-chon-xilanh-kim-bom-keo-ong-tron-ab/';
+      } else if (tab === 'guide-mp-cable-accessories') {
+        targetPath = '/tai-lieu/huong-dan-chon-phu-kien-cap-robot-va-tu-dien-murrplastik/';
       } else if (tab === 'cart') {
         targetPath = '/gio-bao-gia/';
       } else if (tab === 'robot-dresspack') {
@@ -592,7 +618,7 @@ export default function App() {
               />
             )}
 
-            {(currentTab === 'guide-robot-dresspack' || currentTab === 'guide-kdl-kdp' || currentTab === 'guide-smt-mro' || currentTab === 'guide-pa12-kdt' || currentTab === 'guide-qc-hios-zcut' || currentTab === 'guide-robotics-cnc') && (
+            {(currentTab === 'guide-robot-dresspack' || currentTab === 'guide-kdl-kdp' || currentTab === 'guide-smt-mro' || currentTab === 'guide-pa12-kdt' || currentTab === 'guide-qc-hios-zcut' || currentTab === 'guide-robotics-cnc' || currentTab === 'guide-soldering-tips' || currentTab === 'guide-dispensing-consumables' || currentTab === 'guide-mp-cable-accessories') && (
               <TechnicalGuide
                 slug={
                   currentTab === 'guide-robot-dresspack'
@@ -605,7 +631,13 @@ export default function App() {
                           ? 'tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw'
                           : currentTab === 'guide-qc-hios-zcut'
                             ? 'huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc'
-                            : 'giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur'
+                            : currentTab === 'guide-robotics-cnc'
+                              ? 'giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur'
+                              : currentTab === 'guide-soldering-tips'
+                                ? 'so-sanh-mui-han-t12-900m-t-500-series'
+                                : currentTab === 'guide-dispensing-consumables'
+                                  ? 'huong-dan-chon-xilanh-kim-bom-keo-ong-tron-ab'
+                                  : 'huong-dan-chon-phu-kien-cap-robot-va-tu-dien-murrplastik'
                 }
                 onNavigate={handleNavigate}
                 onSelectProduct={handleSelectProduct}

@@ -69,6 +69,9 @@ def main() -> None:
         DIST / "tai-lieu" / "tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw" / "index.html",
         DIST / "tai-lieu" / "huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc" / "index.html",
         DIST / "tai-lieu" / "giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur" / "index.html",
+        DIST / "tai-lieu" / "so-sanh-mui-han-t12-900m-t-500-series" / "index.html",
+        DIST / "tai-lieu" / "huong-dan-chon-xilanh-kim-bom-keo-ong-tron-ab" / "index.html",
+        DIST / "tai-lieu" / "huong-dan-chon-phu-kien-cap-robot-va-tu-dien-murrplastik" / "index.html",
         DIST / "gio-bao-gia" / "index.html",
         DIST / "lien-he" / "index.html",
     ]:
@@ -92,6 +95,9 @@ def main() -> None:
         "tieu-chuan-vat-lieu-ong-luon-cap-pa12-grommet-kdt-kfw",
         "huong-dan-kiem-tra-luc-siet-hios-cat-bang-dinh-zcut-qc",
         "giai-phap-dresspack-robot-han-abb-fanuc-kuka-cnc-cobot-ur",
+        "so-sanh-mui-han-t12-900m-t-500-series",
+        "huong-dan-chon-xilanh-kim-bom-keo-ong-tron-ab",
+        "huong-dan-chon-phu-kien-cap-robot-va-tu-dien-murrplastik",
     ):
         g_html = read_text(DIST / "tai-lieu" / g_slug / "index.html")
         assert '"TechArticle"' in g_html, f"Guide {g_slug} missing TechArticle JSON-LD"
@@ -148,7 +154,7 @@ def main() -> None:
     img_locs = [el.text.strip() for el in sm_root.findall(".//i:loc", ns)]
     assert len(img_locs) == 122, f"Expected 122 product <image:loc> tags in sitemap.xml, got {len(img_locs)}"
     assert all(img.startswith("https://") for img in img_locs), "All sitemap <image:loc> URLs must use HTTPS"
-    assert len(locs) == 157, f"Expected 157 URLs in sitemap.xml (150 + 6 guides + /xich-nhua/), got {len(locs)}"
+    assert len(locs) == 160, f"Expected 160 URLs in sitemap.xml (150 + 9 guides + /xich-nhua/), got {len(locs)}"
     assert "https://protools.com.vn/xich-nhua/" in locs, "Missing /xich-nhua/ configurator URL in sitemap.xml"
     xich_html = read_text(DIST / "xich-nhua" / "index.html")
     assert 'rel="canonical" href="https://protools.com.vn/xich-nhua/"' in xich_html, "Missing self-canonical on /xich-nhua/"
